@@ -180,8 +180,8 @@ function backButton(nav) {
     h('button', {
       type: 'button',
       class: 'back',
-      onclick: () => (nav.canGoBack ? history.back() : (location.hash = '#/today')),
-    }, nav.canGoBack ? '戻る' : '今日のニュースへ'),
+      onclick: () => (nav.canGoBack ? history.back() : (location.hash = '#/news/all')),
+    }, nav.canGoBack ? '戻る' : 'ニュースへ'),
   );
 }
 
@@ -189,6 +189,6 @@ function notFound(nav) {
   return h('div', { class: 'empty' },
     backButton(nav),
     h('h1', { class: 'page-title' }, '記事が見つかりません'),
-    h('p', {}, 'リンクの記事 ID が正しいかを確かめてください。過去の記事は「過去」のタブから探せます。'),
+    h('p', {}, 'リンクの記事 ID が正しいかを確かめてください。過去の記事は「ニュース」のタブから探せます。'),
   );
 }

@@ -42,7 +42,7 @@ docs/        GitHub Pages で公開するサイト本体
 - ビルド工程を持たない静的サイトにする。素の HTML、CSS、JavaScript (ES Modules) で書く
 - 外部ライブラリや CDN は使わない。グラフも SVG を自前で描く
 - スマホでの表示を最優先にする。ライトモードとダークモードの両方に対応する
-- 画面の切り替えはハッシュルーティング (`#/today` など) で行う
+- 画面の切り替えはハッシュルーティング (`#/news/all` など) で行う
 - 既読データはブラウザの localStorage に保存する。キーと形式は `design/architecture.md` に従う
 - `docs/.nojekyll` を置き、Jekyll の処理を止める
 

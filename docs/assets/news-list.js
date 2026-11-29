@@ -1,0 +1,101 @@
+// ニュース画面の一覧の並べ方、絞り込み、日付ごとの区切り。DOM に触れないので Node.js のテストから読み込める。
+import { addDays, formatDayLabel } from './dates.js';
+
+/** 一度に表示する件数。「もっと見る」を押すたびに同じ件数ずつ足す */
+export const PAGE_SIZE = 10;
+
+/** 「すべて」のタブを表す値。分野 ID の代わりに使う */
+export const ALL = 'all';
+
+/** 絞り込みの初期値 */
+export const DEFAULT_FILTER = Object.freeze({ unreadOnly: false, query: '' });
+
+/** 検索用に文字列をそろえる。全角と半角、大文字と小文字の違いを無視し、空白をまとめる */
+export function normalizeText(value) {
+  return String(value ?? '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+/** 検索語を空白で分ける。すべての語を含む見出しだけを残す */
+export function queryTerms(query) {
+  return normalizeText(query).split(' ').filter(Boolean);
+}
+
+/** 未読のみか検索語で絞り込んでいるか (分野のタブは絞り込みに数えない) */
+export function isFiltered(filter) {
+  return Boolean(filter.unreadOnly) || queryTerms(filter.query).length > 0;
+}
+
+/**
+ * 索引の記事を、号の日付の新しい順に、同じ日の中は記事 ID の順に並べる。
+ * field: 'all' か分野 ID。filter: DEFAULT_FILTER と同じ形。readIds: 既読の記事 ID の Set
+ * 戻り値: { items: [{ date, article }], total }
+ *   items は条件に合う記事、total はそのタブの記事数 (未読のみと検索語で絞る前)
+ */
+export function listArticles(index, field = ALL, filter = DEFAULT_FILTER, readIds = new Set()) {
+  const terms = queryTerms(filter.query);
+  const days = [...(index?.days ?? [])].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  const items = [];
+  let total = 0;
+  for (const day of days) {
+    const articles = (day.articles ?? [])
+      .filter((a) => field === ALL || a.field === field)
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    total += articles.length;
+    for (const article of articles) {
+      if (filter.unreadOnly && readIds.has(article.id)) continue;
+      if (terms.length > 0) {
+        const title = normalizeText(article.title);
+        if (!terms.every((t) => title.includes(t))) continue;
+      }
+      items.push({ date: day.date, article });
+    }
+  }
+  return { items, total };
+}
+
+/** 並べた記事を号の日付ごとにまとめる。戻り値: [{ date, items }] */
+export function groupByDay(items) {
+  const groups = [];
+  for (const item of items) {
+    const last = groups.at(-1);
+    if (last && last.date === item.date) last.items.push(item);
+    else groups.push({ date: item.date, items: [item] });
+  }
+  return groups;
+}
+
+/**
+ * 「もっと見る」で足す記事を、直前に表示していた日付の続きと、新しい日付のまとまりに分ける。
+ * lastDate: 表示している最後の記事の号の日付 (なければ null)
+ * 戻り値: { continued: [{ date, article }], groups: [{ date, items }] }
+ *   continued は直前の区切り見出しの下に足す記事。groups は新しい区切り見出しを付けて足す記事
+ */
+export function splitContinuation(items, lastDate) {
+  let i = 0;
+  while (i < items.length && items[i].date === lastDate) i += 1;
+  return { continued: items.slice(0, i), groups: groupByDay(items.slice(i)) };
+}
+
+/**
+ * 区切り見出しの文字。label は「11月29日 (日)」(今年でなければ年を付ける) 、
+ * relative は今日の号なら「今日」、前日の号なら「昨日」、ほかは null
+ */
+export function dayHeading(date, today) {
+  const label = date.slice(0, 4) === today.slice(0, 4) ? formatDayLabel(date) : `${date.slice(0, 4)}年${formatDayLabel(date)}`;
+  let relative = null;
+  if (date === today) relative = '今日';
+  else if (date === addDays(today, -1)) relative = '昨日';
+  return { label, relative };
+}
+
+/**
+ * 「今週読むべき資料」: 直近7日 (今日を含む) の号にある weekly_materials を、新しい号から順に集める。
+ * 戻り値: [{ ...資料, issue: 号の日付 }]
+ */
+export function weeklyMaterials(index, today) {
+  const from = addDays(today, -6);
+  return (index?.days ?? [])
+    .filter((d) => d.date >= from && d.date <= today && Array.isArray(d.weekly_materials))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    .flatMap((d) => d.weekly_materials.map((m) => ({ ...m, issue: d.date })));
+}

@@ -201,8 +201,7 @@ a {
 }
 
 .masthead-level {
-  margin-left: auto;
-  padding: 0.8rem 0 0.7rem 0.75rem; /* 押せる範囲を広げる */
+  padding: 0.8rem 0 0.7rem 0.5rem; /* 押せる範囲を広げる */
   color: var(--text-2);
   font-size: var(--fs-sm);
   font-weight: 700;
@@ -233,7 +232,7 @@ a {
   inset: auto 0 0 0;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
   padding-inline: max(0px, calc((100% - 40rem) / 2)); /* 広い画面でもタブを中央に寄せる */
   border-top: 1px solid var(--line);
@@ -319,73 +318,299 @@ a {
   color: var(--seal);
 }
 
-/* 今日: トップ記事と記事の一覧。行は画面幅いっぱいに取り、1px の罫線で区切る。
-   新聞社のアプリで写真を置く位置に、分野のイラストを区分の色で置く */
-
-:root[data-route="today"] .view {
-  padding-top: 0.75rem;
-}
-
 :root[data-route="article"] .view {
   padding-top: 0.5rem;
 }
+
+/* ニュース: 固定ヘッダーの「未読のみ」と検索のボタン */
+
+.masthead-tools {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.tool-toggle {
+  min-height: 2rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tool-toggle[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--paper);
+}
+
+.tool-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.tool-icon[aria-expanded="true"] {
+  color: var(--text);
+}
+
+.tool-icon-svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* 狭い画面ではボタンを置く場所が足りないので、ニュース画面ではヘッダーの日付を隠す。今日の日付は区切り見出しの「今日」で分かる */
+@media (max-width: 39.99rem) {
+  :root[data-route="news"] .masthead-date {
+    display: none;
+  }
+}
+
+/* ニュース: 固定ヘッダーの下段に置く検索欄と分野タブ */
+
+.masthead-sub {
+  max-width: var(--page-w);
+  margin: 0 auto;
+}
+
+.masthead-sub:empty {
+  display: none;
+}
+
+.news-search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.1rem 1rem 0.5rem;
+}
+
+.news-search[hidden] {
+  display: none;
+}
+
+.news-search .search-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.news-search .search-input {
+  min-height: 2.5rem;
+}
+
+.news-search-close {
+  flex: none;
+}
+
+/* 分野タブ: 横にスクロールする。選んだタブは文字を太くし、下線を引く (「すべて」は黒、分野は区分の色) */
+
+.field-tabs {
+  position: relative;
+}
+
+.field-tabs-scroll {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0 0.4rem;
+  scrollbar-width: none;
+}
+
+.field-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.field-tab {
+  flex: none;
+  padding: 0.5rem 0.6rem 0.55rem;
+  color: var(--text-3);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.field-tab[aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--accent, var(--text));
+}
+
+.field-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .field-tab:hover {
+    color: var(--text);
+  }
+}
+
+/* 区分①と区分②のタブの間の区切り */
+.field-tabs-sep {
+  flex: none;
+  width: 1px;
+  height: 1.1rem;
+  margin: 0 0.4rem;
+  background: var(--text-3);
+}
+
+/* 列の端に隠れたタブがあるときは、その端を薄くする */
+.field-tabs::before,
+.field-tabs::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 1.75rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.field-tabs::before {
+  left: 0;
+  background: linear-gradient(to right, var(--paper), transparent);
+}
+
+.field-tabs::after {
+  right: 0;
+  background: linear-gradient(to left, var(--paper), transparent);
+}
+
+.field-tabs.has-before::before,
+.field-tabs.has-after::after {
+  opacity: 1;
+}
+
+/* ニュース: 「すべて」タブの最上部 (最新の号の総括と今週読むべき資料) と、日付ごとの一覧 */
+
+:root[data-route="news"] .view {
+  padding-top: 1rem;
+}
+
+.news-summary,
+.news-materials {
+  margin-bottom: 1.25rem;
+}
+
+.news-summary .issue-note {
+  padding-bottom: 0;
+}
+
+.news-materials-head {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line-strong);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.news-materials .material {
+  padding-block: 0.7rem;
+}
+
+.news-materials .material-title {
+  -webkit-line-clamp: 2;
+  font-size: 0.9375rem;
+}
+
+.news-materials .story-meta {
+  margin-top: 0.25rem;
+}
+
+.material-more summary {
+  width: fit-content;
+  margin-top: 0.3rem;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.material-more .material-why,
+.material-more .material-focus {
+  font-size: 0.875rem;
+}
+
+.news-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+}
+
+.news-empty {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  text-align: center;
+}
+
+.news-empty .text-button {
+  margin-top: 0.5rem;
+}
+
+/* 日付の区切り見出し。スクロールしても固定ヘッダーのすぐ下に残す (--masthead-h は app.js が測る) */
+.news-day-head {
+  position: sticky;
+  top: var(--masthead-h, 0px);
+  z-index: 5;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-block: 0.55rem 0.45rem;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.news-day-rel {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+
+.news-day + .news-day {
+  margin-top: 0.75rem;
+}
+
+/* 記事の行。行は画面幅いっぱいに取り、1px の罫線で区切る。
+   新聞社のアプリで写真を置く位置に、分野のイラストを区分の色で置く */
 
 .issue-note {
   padding: 0.55rem 0 0.65rem;
   color: var(--text-2);
   font-size: var(--fs-sm);
   line-height: 1.7;
-}
-
-.issue-note-head {
-  margin-right: 0.3em;
-  color: var(--text);
-  font-weight: 700;
-}
-
-/* 号の記事を何本読んだか */
-
-.issue-progress {
-  display: grid;
-  gap: 0.4rem;
-  padding: 0.25rem 0 0.5rem;
-}
-
-.issue-progress-text {
-  color: var(--text-2);
-  font-size: var(--fs-sm);
-  line-height: 1.4;
-}
-
-.issue-progress-num {
-  margin: 0 0.2em;
-  color: var(--text);
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.issue-progress-bar {
-  display: flex;
-  gap: 3px;
-}
-
-.issue-progress-tick {
-  flex: 1;
-  height: 6px;
-  background: var(--line);
-}
-
-.issue-progress-tick.is-read {
-  background: var(--accent);
-}
-
-.today-section {
-  margin-top: 2.25rem;
-}
-
-.today-grid > .today-section:first-child {
-  margin-top: 1rem;
 }
 
 .section-rule {
@@ -469,8 +694,7 @@ a {
     align-self: start;
   }
 
-  .story-meta,
-  .story-lead {
+  .story-meta {
     grid-column: 1;
   }
 }
@@ -573,22 +797,6 @@ a {
   opacity: 0.45;
 }
 
-/* トップ記事: 区分①の1本目。イラストはほかの記事と同じ大きさにし、見出しを大きくして「なぜ重要か」を添える */
-
-.story-top .story-title {
-  display: block;
-  font-size: 1.375rem;
-  line-height: 1.4;
-}
-
-.story-lead {
-  grid-column: 1 / -1;
-  margin-top: 0.6rem;
-  color: var(--text-2);
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
 .summary-text {
   margin-top: 0.75rem;
   font-size: 1rem;
@@ -613,70 +821,18 @@ a {
   line-height: 1.8;
 }
 
-.today .material-focus-label {
+.material-focus-label {
   color: var(--text-3);
 }
 
-/* 狭い画面では、一覧の行と罫線、トップ記事のイラストを画面の端まで伸ばす */
+/* 狭い画面では、一覧の行と罫線、区切り見出しを画面の端まで伸ばす */
 @media (max-width: 59.99rem) {
   .story,
   .material,
-  .weak-item {
+  .weak-item,
+  .news-day-head {
     margin-inline: -1rem;
     padding-inline: 1rem;
-  }
-
-}
-
-/* 広い画面: 左の列に区分①、右の列に今日の総括と区分② */
-@media (min-width: 60rem) {
-  :root[data-route="today"] {
-    --page-w: 72rem;
-  }
-
-  :root[data-route="today"] .view {
-    padding-top: 1.5rem;
-  }
-
-  .issue-progress {
-    max-width: 24rem;
-  }
-
-  .today-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas:
-      "ict summary"
-      "ict gov";
-    align-items: start;
-    column-gap: 3rem;
-  }
-
-  .today-ict {
-    grid-area: ict;
-  }
-
-  .today-summary {
-    grid-area: summary;
-  }
-
-  .today-gov {
-    grid-area: gov;
-  }
-
-  .today-grid > .today-ict,
-  .today-grid > .today-summary {
-    margin-top: 1rem;
-  }
-
-  .story-top .story-title {
-    font-size: 1.75rem;
-    line-height: 1.4;
-  }
-
-  .story-lead {
-    font-size: 1.0625rem;
   }
 }
 
@@ -1745,8 +1901,7 @@ a {
   pointer-events: none;
 }
 
-.search-input,
-.select {
+.search-input {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
@@ -1762,31 +1917,6 @@ a {
   padding-left: 2.5rem;
 }
 
-.select {
-  flex: 1;
-  min-width: 0;
-  width: auto;
-  padding-right: 0.5rem;
-}
-
-.check {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex: none;
-  min-height: 2.75rem;
-  color: var(--text-2);
-  font-size: 0.9375rem;
-  cursor: pointer;
-}
-
-.check input {
-  width: 1.15rem;
-  height: 1.15rem;
-  margin: 0;
-  accent-color: var(--text);
-}
-
 .text-button {
   padding: 0;
   border: 0;
@@ -1797,49 +1927,6 @@ a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
-}
-
-/* 過去 */
-
-.archive-filters {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr); /* 分野の選択肢の長い名前で幅が広がらないようにする */
-  gap: 0.6rem;
-}
-
-.filter-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.archive-count {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.75rem;
-  margin-top: 0.9rem;
-  color: var(--text-3);
-  font-size: var(--fs-sm);
-}
-
-/* 区分の切り替え: 新聞社のアプリの面の切り替えのように、選んだ項目に下線を引く */
-.archive .archive-count {
-  margin-top: 0.75rem;
-  color: var(--text-3);
-  font-size: var(--fs-xs);
-}
-
-.archive-day {
-  margin-top: 1.75rem;
-}
-
-.archive-empty {
-  margin-top: 1.5rem;
-  padding: 2.5rem 0;
-  border-top: 1px solid var(--line);
-  color: var(--text-2);
-  text-align: center;
 }
 
 .more-button {

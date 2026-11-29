@@ -1,10 +1,9 @@
 // エントリポイント。ハッシュルーティングと初期化を受け持つ。
-import { h } from './dom.js';
+import { h, setChildren } from './dom.js';
 import { isSample, loadFields, loadIndex, indexFields } from './data.js';
-import { renderToday } from './views/today.js';
+import { renderNews } from './views/news.js';
 import { renderArticle } from './views/article.js';
 import { renderStats } from './views/stats.js';
-import { renderArchive } from './views/archive.js';
 import { renderSettings } from './views/settings.js';
 import { loadReads, loadSettings } from './store.js';
 import { applyTheme } from './theme.js';
@@ -29,23 +28,32 @@ if (window.kdBoot) {
 const APP_NAME = 'Kasumigaseki Daily';
 
 const routes = {
-  today: { render: renderToday, title: '今日' },
+  news: { render: renderNews, title: 'ニュース' },
   article: { render: renderArticle, title: '記事' },
-  archive: { render: renderArchive, title: '過去' },
   stats: { render: renderStats, title: '記録' },
   settings: { render: renderSettings, title: '設定' },
 };
 
+/** 最初に開く画面。旧 URL (#/today、#/archive) と、どの画面にも当たらない URL もここへ移す */
+const HOME = '#/news/all';
+
 const view = document.getElementById('view');
+const mastheadTools = document.getElementById('masthead-tools');
+const mastheadSub = document.getElementById('masthead-sub');
 let base = null;
 let renderToken = 0;
 let renderCount = 0;
+/** 直前に表示した画面の名前。ニュース画面が、記事詳細から戻ったかどうかを知るのに使う */
+let previousRoute = null;
+/** 最後に開いた分野タブ。下部の「ニュース」はこのタブへ移る */
+let lastNewsField = 'all';
 
 function parseRoute(hash) {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts.length === 0) return null;
-  if (parts[0] === 'article' && parts[1]) return { name: 'article', id: decodeURIComponent(parts[1]), tab: null };
-  if (parts.length === 1 && parts[0] in routes && parts[0] !== 'article') return { name: parts[0], tab: parts[0] };
+  if (parts[0] === 'article' && parts.length === 2) return { name: 'article', id: decodeURIComponent(parts[1]), tab: null };
+  if (parts[0] === 'news' && parts.length <= 2) return { name: 'news', field: parts[1] ? decodeURIComponent(parts[1]) : 'all', tab: 'news' };
+  if (parts.length === 1 && (parts[0] === 'stats' || parts[0] === 'settings')) return { name: parts[0], tab: parts[0] };
   return null;
 }
 
@@ -72,6 +80,7 @@ function updateMasthead(progress) {
 }
 
 function updateTabs(activeTab) {
+  document.querySelector('.tab[data-tab="news"]')?.setAttribute('href', `#/news/${encodeURIComponent(lastNewsField)}`);
   for (const tab of document.querySelectorAll('.tab')) {
     if (tab.dataset.tab === activeTab) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
@@ -108,9 +117,10 @@ function makeContext(b) {
 async function render() {
   const route = parseRoute(location.hash);
   if (!route) {
-    location.replace('#/today');
+    location.replace(HOME);
     return;
   }
+  if (route.name === 'news') lastNewsField = route.field;
   renderCount += 1;
   updateTabs(route.tab);
   // 画面ごとに CSS を変えるための印 (style.css の :root[data-route])
@@ -126,7 +136,7 @@ async function render() {
     base ??= await loadBase();
     const ctx = makeContext(base);
     progress = ctx.progress;
-    node = await routes[route.name].render(ctx, route, { canGoBack: renderCount > 1 });
+    node = await routes[route.name].render(ctx, route, { canGoBack: renderCount > 1, from: previousRoute });
   } catch (err) {
     console.error(err);
     node = errorView(err);
@@ -137,11 +147,22 @@ async function render() {
 
   updateMasthead(progress);
   view.replaceChildren(node);
+  // ニュース画面は、固定ヘッダーに「未読のみ」と検索のボタン、分野タブを置く。ほかの画面では空にする
+  setChildren(mastheadTools, node.kdMasthead?.tools ?? null);
+  setChildren(mastheadSub, node.kdMasthead?.sub ?? null);
+  previousRoute = route.name;
   const pageTitle = node.dataset?.title ?? routes[route.name].title;
   document.title = `${pageTitle} | ${APP_NAME}`;
-  window.scrollTo(0, 0);
+  // 記事詳細から戻ったニュース画面は、画面が指定した位置まで戻す。ほかは先頭から表示する
+  window.scrollTo(0, node.kdScrollY ?? 0);
   view.focus({ preventScroll: true });
+  node.kdMounted?.();
 }
+
+// 固定ヘッダーの高さ。ニュース画面の区切り見出しを、ヘッダーのすぐ下に貼り付けるのに使う (style.css の --masthead-h)
+new ResizeObserver(([entry]) => {
+  document.documentElement.style.setProperty('--masthead-h', `${entry.target.offsetHeight}px`);
+}).observe(document.getElementById('masthead'));
 
 function errorView(err) {
   return h('div', { class: 'error-box', role: 'alert' },
