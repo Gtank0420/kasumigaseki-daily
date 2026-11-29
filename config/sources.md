@@ -23,7 +23,7 @@
 | 財務省 | https://www.mof.go.jp/ | free |
 | 人事院 | https://www.jinji.go.jp/ | free |
 | デジタル庁 | https://www.digital.go.jp/ | free |
-| 国家サイバー統括室 (旧NISC) | https://www.nisc.go.jp/ (組織改編後のドメインは要確認) | free |
+| 国家サイバー統括室 (旧NISC) | https://www.cyber.go.jp/ | free |
 | 個人情報保護委員会 | https://www.ppc.go.jp/ | free |
 | 公正取引委員会 | https://www.jftc.go.jp/ | free |
 | NICT | https://www.nict.go.jp/ | free |
@@ -76,43 +76,49 @@
 
 定期タスクのクラウド環境は、初期設定では許可リストにないサイトへの接続を拒否する。ページの読み込みが拒否される場合は、環境のネットワーク設定を Custom にし、以下を Allowed domains に追加する (または Full にする) 。
 
+先頭の `*.` はそのドメインのすべてのサブドメイン (`www.soumu.go.jp`、`www3.nhk.or.jp` など) に一致させるためのものである。入口の URL に `www` などが付かないドメインは、`*.` なしでも並べている。
+
 ```
-soumu.go.jp
-stat.go.jp
-e-gov.go.jp
-kantei.go.jp
-cao.go.jp
-mof.go.jp
-jinji.go.jp
-digital.go.jp
-nisc.go.jp
-ppc.go.jp
-jftc.go.jp
-nict.go.jp
-ndl.go.jp
-shugiin.go.jp
-sangiin.go.jp
-itu.int
-3gpp.org
-oecd.org
-fcc.gov
-ofcom.org.uk
-europa.eu
-nhk.or.jp
-jiji.com
-kyodo.co.jp
-nikkei.com
-nikkan.co.jp
+*.soumu.go.jp
+*.stat.go.jp
+*.e-gov.go.jp
+*.kantei.go.jp
+*.cao.go.jp
+*.mof.go.jp
+*.jinji.go.jp
+*.digital.go.jp
+*.cyber.go.jp
+*.nisc.go.jp
+*.ppc.go.jp
+*.jftc.go.jp
+*.nict.go.jp
+*.ndl.go.jp
+*.shugiin.go.jp
+*.sangiin.go.jp
+*.itu.int
+*.3gpp.org
+*.oecd.org
+*.fcc.gov
+*.ofcom.org.uk
+*.europa.eu
+*.nhk.or.jp
+*.jiji.com
+*.kyodo.co.jp
+*.nikkei.com
+*.nikkan.co.jp
 dempa-digital.com
-itmedia.co.jp
-impress.co.jp
-asahi.com
-yomiuri.co.jp
+*.dempa-digital.com
+*.itmedia.co.jp
+*.impress.co.jp
+*.asahi.com
+*.yomiuri.co.jp
 mainichi.jp
-sankei.com
+*.mainichi.jp
+*.sankei.com
 group.ntt
-kddi.com
-softbank.jp
-rakuten.co.jp
-japanpost.jp
+*.group.ntt
+*.kddi.com
+*.softbank.jp
+*.rakuten.co.jp
+*.japanpost.jp
 ```

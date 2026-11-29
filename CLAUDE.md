@@ -27,10 +27,12 @@ config/      選定基準と情報源 (ニュース生成の入力)
 design/      設計書
 prompts/     定期タスクの手順
 scripts/     データ検証などの補助スクリプト (Node.js)
+tests/       計算部分のテスト (node --test)
 docs/        GitHub Pages で公開するサイト本体
   index.html
   assets/    CSS と JavaScript
-  data/      fields.json, index.json, history.json, daily/YYYY-MM-DD.json
+  data/      本番のデータ: fields.json, index.json, history.json, daily/YYYY-MM-DD.json
+  data-sample/  画面確認用のサンプルデータ (data/ と同じ構成)
 ```
 
 `docs/` の中身はすべて公開される。公開して困るものは置かない。
@@ -50,11 +52,15 @@ docs/        GitHub Pages で公開するサイト本体
 python3 -m http.server 8000 -d docs
 ```
 
+サンプルデータで確認するときは `http://localhost:8000/?sample=1` を開く。テストは `node --test tests/` で実行する。
+
 ## データのルール
 
 - JSON の形式は `design/data-schema.md` に従う。形式を変えるときは、先に設計書を更新し、`schema_version` を上げる
-- 分野 ID は `docs/data/fields.json` にあるものだけを使う
+- 分野 ID は `docs/data/fields.json` にあるものだけを使う。一度使った分野 ID は変えない。過去の日次ファイルと索引がこの ID を使っているため
 - 記事 ID は `YYYY-MM-DD-NN` (NN は 01 から始まる2桁の連番) 。一度公開した ID は変えない。既読データがこの ID に紐づいているため
+- 公開した記事を直すときは、ID を変えず、`design/data-schema.md` の「訂正」に従う
+- `docs/data/` には本番のデータだけを置く。画面確認用のデータは `docs/data-sample/` に置く
 - 日付はすべて日本時間 (Asia/Tokyo) で扱う
 
 ## 文章のルール
