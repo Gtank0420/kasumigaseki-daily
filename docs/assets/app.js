@@ -3,7 +3,11 @@ import { h } from './dom.js';
 import { isSample, loadFields, loadIndex, indexFields } from './data.js';
 import { renderToday } from './views/today.js';
 import { renderArticle } from './views/article.js';
+import { renderStats } from './views/stats.js';
 import { renderPlaceholder } from './views/placeholder.js';
+import { loadReads } from './store.js';
+import { computeProgress } from './progress.js';
+import { jstDate } from './dates.js';
 
 const APP_NAME = 'Kasumigaseki Daily';
 const SETTINGS_KEY = 'kd:v1:settings';
@@ -12,12 +16,12 @@ const routes = {
   today: { render: renderToday, title: '今日' },
   article: { render: renderArticle, title: '記事' },
   archive: { render: renderPlaceholder('過去の記事', '過去の記事の一覧は準備中です。'), title: '過去' },
-  stats: { render: renderPlaceholder('学習記録', 'レベルと分野別の記録は準備中です。'), title: '記録' },
+  stats: { render: renderStats, title: '記録' },
   settings: { render: renderPlaceholder('設定', '既読データの移行と表示テーマの設定は準備中です。'), title: '設定' },
 };
 
 const view = document.getElementById('view');
-let context = null;
+let base = null;
 let renderToken = 0;
 let renderCount = 0;
 
@@ -47,14 +51,25 @@ function updateTabs(activeTab) {
   }
 }
 
-async function loadContext() {
+async function loadBase() {
   const [fields, index] = await Promise.all([loadFields(), loadIndex()]);
+  return { index, fields: indexFields(fields) };
+}
+
+/**
+ * 画面に渡す情報。既読データは画面を描くたびに読み直し、記録 (経験値・レベルなど) もそのつど計算する。
+ * 既読を付け外しした画面は refresh() で最新の状態を取り直す。
+ */
+function makeContext(b) {
+  const reads = loadReads();
+  const progress = computeProgress({ reads, index: b.index, fields: b.fields, today: jstDate() });
   return {
-    index,
-    fields: indexFields(fields),
-    // 既読と「おすすめ」は Phase 3 で既読データから求める
-    isRead: () => false,
-    isRecommended: () => false,
+    ...b,
+    reads,
+    progress,
+    isRead: (id) => progress.readIds.has(id),
+    isRecommended: (article) => progress.recommendedIds.has(article.id),
+    refresh: () => makeContext(b),
   };
 }
 
@@ -73,8 +88,8 @@ async function render() {
 
   let node;
   try {
-    context ??= await loadContext();
-    node = await routes[route.name].render(context, route, { canGoBack: renderCount > 1 });
+    base ??= await loadBase();
+    node = await routes[route.name].render(makeContext(base), route, { canGoBack: renderCount > 1 });
   } catch (err) {
     console.error(err);
     node = errorView(err);
@@ -99,7 +114,7 @@ function errorView(err) {
       type: 'button',
       class: 'button',
       onclick: () => {
-        context = null;
+        base = null;
         render();
       },
     }, 'もう一度読み込む'),

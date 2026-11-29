@@ -4,6 +4,11 @@ import { dateOfArticleId, formatDayLabel, formatFullDate, formatDateTime } from 
 import { EXPLAINER_SECTIONS, SOURCE_GROUPS, SOURCE_KIND_LABELS, ACCESS_LABELS } from '../labels.js';
 import { policyStage, legalBasis } from '../components/stage.js';
 import { thumbnail } from '../components/card.js';
+import { celebrate } from '../components/level.js';
+import { showToast } from '../components/toast.js';
+import { markRead, unmarkRead } from '../store.js';
+import { indexArticles, articleXp, xpOfRead, diffProgress } from '../progress.js';
+import { jstIsoString } from '../dates.js';
 
 /** 記事詳細 #/article/<記事ID> */
 export async function renderArticle(ctx, route, nav) {
@@ -19,12 +24,13 @@ export async function renderArticle(ctx, route, nav) {
   const field = fields.fieldsById.get(article.field);
   const previous = article.follow_up_of ? findIndexArticle(index, article.follow_up_of) : null;
   const hasCorrections = !isEmpty(article.corrections);
+  const thumb = thumbnail(article.field, ctx.isRead(article.id));
 
   const node = h('article', { class: `article division-${article.division}` },
     backButton(nav),
     h('header', { class: 'article-head' },
       h('div', { class: 'article-banner' },
-        thumbnail(article.field),
+        thumb,
         h('p', { class: 'article-meta' },
           h('span', { class: 'division-label' }, `${division?.label ?? article.division} ${division?.short ?? ''}`),
           h('span', { class: 'field-name' }, field?.name ?? article.field),
@@ -48,9 +54,69 @@ export async function renderArticle(ctx, route, nav) {
     hasCorrections ? section('訂正',
       h('ul', { class: 'corrections' }, article.corrections.map((c) =>
         h('li', {}, h('span', { class: 'correction-at' }, formatDateTime(c.at)), c.note)))) : null,
+    readPanel(ctx, article, thumb),
   );
   node.dataset.title = article.title;
   return node;
+}
+
+/**
+ * 末尾の「読んだ」ボタン。押すと既読になり、得た経験値を短く表示する。もう一度押すと取り消せる。
+ * 画面全体は描き直さず、この欄とサムネイルの印だけを更新する (ボタンのフォーカスを保つため) 。
+ */
+function readPanel(ctx, article, initialThumb) {
+  const id = article.id;
+  let current = ctx;
+  let thumb = initialThumb;
+  const status = h('div', { class: 'read-status' });
+  const button = h('button', { type: 'button', class: 'read-button' });
+  const panel = h('section', { class: 'read-panel', 'aria-label': '既読' }, status, button);
+
+  const update = () => {
+    const read = current.isRead(id);
+    panel.classList.toggle('is-read', read);
+    const nextThumb = thumbnail(article.field, read);
+    thumb.replaceWith(nextThumb);
+    thumb = nextThumb;
+    if (read) {
+      const xp = xpOfRead(id, current.reads, current.index);
+      status.replaceChildren(
+        h('span', { class: 'seal', 'aria-hidden': 'true' }, '済'),
+        h('span', { class: 'read-status-text' },
+          h('span', { class: 'read-status-head' }, `${formatDateTime(current.reads[id].readAt)} に読んだ`),
+          xp ? h('span', { class: 'read-status-xp' }, `${xp.total} XP`, xp.bonus ? ` (最新号ボーナス +${xp.bonus} を含む)` : null) : null,
+        ),
+      );
+      button.textContent = '既読を取り消す';
+    } else {
+      const info = indexArticles(current.index).get(id);
+      const xp = info ? articleXp(info, jstIsoString()) : null;
+      status.replaceChildren(
+        h('span', { class: 'read-status-text' },
+          h('span', { class: 'read-status-head' }, '読み終えたら押す'),
+          xp ? h('span', { class: 'read-status-xp' }, `今読むと ${xp.total} XP`, xp.bonus ? ` (最新号ボーナス +${xp.bonus} を含む)` : null) : null,
+        ),
+      );
+      button.textContent = '読んだ';
+    }
+  };
+
+  button.addEventListener('click', () => {
+    const before = current.refresh();
+    const wasRead = before.isRead(id);
+    const lostXp = wasRead ? xpOfRead(id, before.reads, before.index)?.total ?? 0 : 0;
+    const { saved } = wasRead ? unmarkRead(id) : markRead(id);
+    current = current.refresh();
+    update();
+    if (wasRead) {
+      showToast(`既読を取り消した (−${lostXp} XP)`, { kind: 'info' });
+    } else {
+      celebrate(diffProgress(before.progress, current.progress), { saved });
+    }
+  });
+
+  update();
+  return panel;
 }
 
 function section(title, ...body) {

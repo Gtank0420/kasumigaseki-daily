@@ -63,10 +63,11 @@ export async function loadDaily(day) {
   return dailyCache.get(key);
 }
 
-/** 分野マスタを引きやすい形にする */
+/** 分野マスタを引きやすい形にする。divisions と fields は fields.json のまま残す (progress.js が使う) */
 export function indexFields(fields) {
   return {
     divisions: fields.divisions,
+    fields: fields.fields,
     divisionsById: new Map(fields.divisions.map((d) => [d.id, d])),
     fieldsById: new Map(fields.fields.map((f) => [f.id, f])),
   };
