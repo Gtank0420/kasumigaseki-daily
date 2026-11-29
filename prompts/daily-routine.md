@@ -62,8 +62,7 @@
 
 ## 5. 確認する
 
-- `scripts/validate-data.mjs` があれば `node scripts/validate-data.mjs` を実行し、エラーがなくなるまで直す
-- なければ、少なくとも書いた JSON がすべて読めることを `node -e` などで確かめる
+- `node scripts/validate-data.mjs` を実行し、エラーがなくなるまで直す
 - 各記事の出典 URL が、検索結果か実際に開いたページから得たものであることを確かめる。URL を推測で作らない
 
 ## 6. コミットする

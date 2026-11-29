@@ -190,7 +190,7 @@
 
 ## 7. 検証
 
-`scripts/validate-data.mjs` (Phase 4 で実装) が次を確認する。`node scripts/validate-data.mjs` で本番のデータを、`node scripts/validate-data.mjs --dir docs/data-sample` でサンプルデータを確かめる。
+`scripts/validate-data.mjs` が次を確認する。`node scripts/validate-data.mjs` で本番のデータを、`node scripts/validate-data.mjs --dir docs/data-sample` でサンプルデータを確かめる。
 
 - JSON として読める
 - 必須項目がそろっている
@@ -204,3 +204,15 @@
 - `index.json` と日次ファイルで、記事数・ID・`generated_at`・`updated_at`・`weekly_materials` が一致する
 - `index.json` の `days` が新しい日付の順に並び、`latest` が先頭の日付と一致する
 - 文章の項目に全角の括弧「（」「）」がない
+
+上の項目に加えて、次も確認する。
+
+- 各項目の型と書式が表どおりである (日付は `YYYY-MM-DD`、日時は `+09:00` 付き、`read_minutes` は正の数など)
+- `legal_basis.levels` が空でなく、重複がなく、決められた順に並んでいる
+- `index.json` の記事の `division`、`field`、`title`、`read_minutes` と、その日の `headline` が日次ファイルと一致する
+- `daily/` にあるすべての日次ファイルの日付が `index.json` にある
+- 訂正した記事がある日次ファイルは、`updated_at` が `null` でない
+- `history.json` の `items` の記事 ID が `index.json` にあり、タイトルが一致する
+- `fields.json` の区分 ID と分野 ID が重複せず、分野の区分が `divisions` にある
+
+問題があれば、ファイルと JSON の中の位置 (`articles[0].explainer.points` など) と直し方を表示し、終了コード 1 で終わる。
