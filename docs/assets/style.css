@@ -335,13 +335,17 @@ a {
 /* 今日: トップ記事と記事の一覧。行は画面幅いっぱいに取り、1px の罫線で区切る。
    新聞社のアプリで写真を置く位置に、分野のイラストを区分の色で置く */
 
-:root[data-route="today"] body {
+:root:is([data-route="today"], [data-route="article"]) body {
   background: var(--paper);
   color: var(--text);
 }
 
 :root[data-route="today"] .view {
   padding-top: 0.75rem;
+}
+
+:root[data-route="article"] .view {
+  padding-top: 0.5rem;
 }
 
 .issue-note {
@@ -815,8 +819,7 @@ a {
   outline-offset: -2px;
 }
 
-.card-meta,
-.article-meta {
+.card-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -896,8 +899,7 @@ a {
 }
 
 .material-focus-label,
-.laws-label,
-.why-label {
+.laws-label {
   display: inline-block;
   margin-right: 0.6rem;
   font-size: var(--fs-sm);
@@ -905,17 +907,18 @@ a {
   color: var(--ink-faint);
 }
 
-/* 記事詳細 */
+/* 記事詳細: 「今日」と同じく白地に罫線で区切る。区分の色はイラスト、区分名、小見出し、図にだけ使う */
 
 .article-nav {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .back {
+  min-height: 2.75rem;
   padding: 0.35rem 0;
   border: 0;
   background: none;
-  color: var(--ink-soft);
+  color: var(--text-2);
   font: inherit;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -932,108 +935,141 @@ a {
   gap: 1rem;
 }
 
-.article-banner .thumb {
-  width: 5rem;
-  height: 5rem;
-  padding: 0.75rem;
-  border-radius: 16px;
+.article-meta {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  line-height: 1.5;
 }
 
-.article-banner .article-meta {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.1rem;
-}
-
-.field-name {
-  font-size: 0.9375rem;
+.article-division {
+  color: var(--accent);
+  font-size: var(--fs-sm);
   font-weight: 700;
-  color: var(--ink);
+}
+
+.article-field {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.article-sub {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.article-minutes {
+  margin-left: 0.7rem;
 }
 
 .article-title {
-  margin-top: 1rem;
+  margin-top: 1.1rem;
   font-family: var(--font-serif);
-  font-size: var(--fs-lg);
+  font-size: 1.625rem;
   font-weight: 700;
-  line-height: 1.55;
+  line-height: 1.4;
+  font-feature-settings: "palt";
 }
 
-.why {
-  margin-top: 1rem;
-  padding: 0.7rem 0.9rem;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 6px 6px 0;
-  background: var(--accent-tint);
+.article-why {
+  margin-top: 1.1rem;
+  padding: 0.85rem 0 0.9rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
-.why-label {
-  display: block;
-  margin: 0 0 0.1rem;
+.article-why-label {
   color: var(--accent);
-}
-
-.article-issue {
-  margin-top: 0.75rem;
   font-size: var(--fs-sm);
-  color: var(--ink-faint);
+  font-weight: 700;
+  line-height: 1.5;
 }
 
-.follow-up,
-.correction-flag {
+.article-why-text {
+  margin-top: 0.2rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.article-flag {
   margin-top: 0.75rem;
-  padding: 0.55rem 0.8rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 6px;
-  background: var(--surface);
+  color: var(--text-2);
   font-size: 0.875rem;
+  line-height: 1.7;
 }
 
-.follow-up a {
+.article-flag a {
+  color: var(--text);
   text-underline-offset: 0.2em;
 }
 
-.article-section {
-  margin-top: 2.25rem;
+.article-flag-label {
+  margin-right: 0.6rem;
+  color: var(--text);
+  font-weight: 700;
 }
 
-.article-section > h2 {
-  padding-bottom: 0.4rem;
-  margin-bottom: 0.75rem;
-  border-bottom: 1px solid var(--rule);
-  font-family: var(--font-serif);
-  font-size: var(--fs-md);
-  font-weight: 600;
+.article-section {
+  margin-top: 2.75rem;
+}
+
+.article-section > .section-rule {
+  margin-bottom: 0.9rem;
+}
+
+.article-section p,
+.article-section li,
+.article-section dd {
+  font-size: 1rem;
+  line-height: 1.9;
 }
 
 .article-section h3 {
-  margin: 1.5rem 0 0.4rem;
-  font-size: 0.9375rem;
-  font-weight: 700;
+  margin: 1.9rem 0 0.45rem;
   color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
-.explainer-item:first-of-type h3 {
-  margin-top: 0.5rem;
+.explainer-item:first-of-type h3,
+.source-group:first-of-type h3 {
+  margin-top: 0.25rem;
 }
 
-.article-section p {
-  line-height: 1.85;
-}
-
+/* 論点: 区分の色の四角を目印にする */
 .points {
   margin: 0;
-  padding-left: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--accent);
 }
 
 .points li + li {
-  margin-top: 0.35rem;
+  margin-top: 0.5rem;
 }
 
 /* 政策の段階 */
 
 .stages {
-  margin: 0.25rem 0 0;
+  margin: 0.35rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1043,10 +1079,10 @@ a {
   display: grid;
   grid-template-columns: 1.25rem 1fr auto;
   align-items: center;
-  gap: 0.6rem;
-  min-height: 2rem;
+  gap: 0.7rem;
+  min-height: 2.25rem;
+  color: var(--text-2);
   font-size: 0.9375rem;
-  color: var(--ink-soft);
 }
 
 .stage::before {
@@ -1056,7 +1092,7 @@ a {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--rule);
+  background: var(--line);
 }
 
 .stage:first-child::before {
@@ -1072,9 +1108,9 @@ a {
   justify-self: center;
   width: 0.75rem;
   height: 0.75rem;
-  border: 2px solid var(--rule-strong);
+  border: 2px solid var(--text-3);
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--paper);
 }
 
 .stage.is-done .stage-dot {
@@ -1083,20 +1119,20 @@ a {
 }
 
 .stage.is-current {
-  color: var(--ink);
+  color: var(--text);
   font-weight: 700;
 }
 
 .stage.is-current .stage-dot {
-  width: 1rem;
-  height: 1rem;
+  width: 1.1rem;
+  height: 1.1rem;
   border-color: var(--accent);
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-tint);
 }
 
 .stage.is-skipped {
-  color: var(--ink-faint);
+  color: var(--text-3);
 }
 
 .stage.is-skipped .stage-dot {
@@ -1106,23 +1142,24 @@ a {
 
 .stage-tag {
   padding: 0 0.5rem;
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--accent);
-  color: var(--surface);
+  color: var(--paper);
   font-size: var(--fs-xs);
   font-weight: 700;
 }
 
 .stage-skip {
+  color: var(--text-3);
   font-size: var(--fs-xs);
-  color: var(--ink-faint);
 }
 
-.stage-note,
-.legal-note {
-  margin-top: 0.5rem;
+.article-section .stage-note,
+.article-section .legal-note {
+  margin-top: 0.6rem;
+  color: var(--text-2);
   font-size: 0.9375rem;
-  color: var(--ink-soft);
+  line-height: 1.8;
 }
 
 /* 法令の階層 */
@@ -1130,30 +1167,35 @@ a {
 .levels {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
-  margin: 0.25rem 0 0;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.level {
-  padding: 0.1rem 0.55rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 4px;
+.article-section .level {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--text-3);
   font-size: var(--fs-sm);
-  color: var(--ink-faint);
+  line-height: 1.6;
 }
 
-.level.is-active {
+.article-section .level.is-active {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--surface);
+  color: var(--paper);
   font-weight: 700;
 }
 
-.laws {
-  margin-top: 0.6rem;
+.article-section .laws {
+  margin-top: 0.7rem;
   font-size: 0.9375rem;
+}
+
+.laws-label {
+  color: var(--text-3);
 }
 
 /* 利害関係者・用語・出典・訂正 */
@@ -1165,13 +1207,14 @@ a {
 
 .stakeholders dt,
 .terms dt {
+  color: var(--text);
   font-weight: 700;
 }
 
 .stakeholders dd,
 .terms dd {
-  margin: 0.1rem 0 0.75rem;
-  color: var(--ink-soft);
+  margin: 0.1rem 0 0.9rem;
+  color: var(--text-2);
 }
 
 .terms dt {
@@ -1179,7 +1222,7 @@ a {
 }
 
 .source-group + .source-group {
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
 }
 
 .sources {
@@ -1189,22 +1232,33 @@ a {
 }
 
 .source {
-  padding: 0.55rem 0;
+  padding: 0.7rem 0;
 }
 
 .source + .source {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--line);
 }
 
 .source-title {
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+}
+
+.article-section .source-meta {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
 }
 
 .access-badge {
   padding: 0 0.4rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 4px;
-  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--text-2);
 }
 
 .corrections {
@@ -1214,13 +1268,19 @@ a {
 }
 
 .corrections li + li {
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
 }
 
 .correction-at {
   display: block;
+  color: var(--text-3);
   font-size: var(--fs-sm);
-  color: var(--ink-faint);
+}
+
+@media (min-width: 48rem) {
+  .article-title {
+    font-size: 2rem;
+  }
 }
 
 /* 経験値バー */
@@ -1255,34 +1315,35 @@ a {
   color: var(--ink-faint);
 }
 
-/* 記事詳細の「読んだ」 */
-
-.read-status .seal {
-  position: static;
-  flex: none;
-}
-
-/* 記事詳細の「読んだ」 */
+/* 記事詳細の「読んだ」: 既読にすると「済」の朱印を押す (朱を使うのはここだけ) */
 
 .read-panel {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.9rem 1rem;
-  margin-top: 2.5rem;
-  padding: 1rem;
-  border: 1px solid var(--rule);
-  border-top: 3px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--surface);
+  gap: 1rem;
+  margin-top: 3rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
 }
 
 .read-status {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1rem;
   min-width: 0;
+}
+
+.read-status .seal {
+  position: static;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3.4px var(--seal);
+  font-size: 1.2rem;
 }
 
 .read-status-text {
@@ -1291,22 +1352,23 @@ a {
 }
 
 .read-status-head {
+  color: var(--text);
   font-weight: 700;
 }
 
 .read-status-xp {
+  color: var(--text-3);
   font-size: var(--fs-sm);
-  color: var(--ink-faint);
 }
 
 .read-button {
-  min-width: 7.5rem;
-  min-height: 2.75rem;
-  padding: 0.55rem 1.2rem;
+  min-width: 8rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.4rem;
   border: 1px solid var(--accent);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--accent);
-  color: var(--surface);
+  color: var(--paper);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -1314,9 +1376,10 @@ a {
 
 .read-panel.is-read .read-button {
   min-width: 0;
-  border-color: var(--rule-strong);
+  min-height: 2.75rem;
+  border-color: var(--line);
   background: transparent;
-  color: var(--ink-soft);
+  color: var(--text-2);
   font-size: 0.875rem;
   font-weight: 400;
 }

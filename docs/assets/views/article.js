@@ -3,7 +3,7 @@ import { findIndexArticle, loadDaily } from '../data.js';
 import { dateOfArticleId, formatDayLabel, formatFullDate, formatDateTime } from '../dates.js';
 import { EXPLAINER_SECTIONS, SOURCE_GROUPS, SOURCE_KIND_LABELS, ACCESS_LABELS } from '../labels.js';
 import { policyStage, legalBasis } from '../components/stage.js';
-import { thumbnail } from '../components/card.js';
+import { fieldIcon } from '../components/illustrations.js';
 import { celebrate } from '../components/level.js';
 import { showToast } from '../components/toast.js';
 import { markRead, unmarkRead } from '../store.js';
@@ -24,27 +24,29 @@ export async function renderArticle(ctx, route, nav) {
   const field = fields.fieldsById.get(article.field);
   const previous = article.follow_up_of ? findIndexArticle(index, article.follow_up_of) : null;
   const hasCorrections = !isEmpty(article.corrections);
-  const thumb = thumbnail(article.field, ctx.isRead(article.id));
 
+  // 冒頭: 「今日」の一覧と同じ大きさの分野のイラストと、区分・分野・号・読了目安
   const node = h('article', { class: `article division-${article.division}` },
     backButton(nav),
     h('header', { class: 'article-head' },
       h('div', { class: 'article-banner' },
-        thumb,
+        h('span', { class: 'story-thumb', 'aria-hidden': 'true' }, fieldIcon(article.field)),
         h('p', { class: 'article-meta' },
-          h('span', { class: 'division-label' }, `${division?.label ?? article.division} ${division?.short ?? ''}`),
-          h('span', { class: 'field-name' }, field?.name ?? article.field),
-          h('span', { class: 'minutes' }, `読了の目安 ${article.read_minutes}分`),
+          h('span', { class: 'article-division' }, `${division?.label ?? article.division} ${division?.short ?? ''}`),
+          h('span', { class: 'article-field' }, field?.name ?? article.field),
+          h('span', { class: 'article-sub' }, `${formatFullDate(daily.date)}の号`, h('span', { class: 'article-minutes' }, `読了の目安 ${article.read_minutes}分`)),
         ),
       ),
       h('h1', { class: 'article-title' }, article.title),
-      h('p', { class: 'why' }, h('span', { class: 'why-label' }, 'なぜ重要か'), article.why_important),
-      h('p', { class: 'article-issue' }, `${formatFullDate(daily.date)}の号`),
+      h('div', { class: 'article-why' },
+        h('p', { class: 'article-why-label' }, 'なぜ重要か'),
+        h('p', { class: 'article-why-text' }, article.why_important),
+      ),
       previous
-        ? h('p', { class: 'follow-up' }, `続報です。前回は${formatDayLabel(previous.day.date)}の記事: `,
+        ? h('p', { class: 'article-flag' }, h('span', { class: 'article-flag-label' }, '続報'), `前回は${formatDayLabel(previous.day.date)}の記事: `,
             h('a', { href: `#/article/${encodeURIComponent(previous.article.id)}` }, previous.article.title))
         : null,
-      hasCorrections ? h('p', { class: 'correction-flag' }, '訂正があります。内容は末尾に載せています。') : null,
+      hasCorrections ? h('p', { class: 'article-flag' }, h('span', { class: 'article-flag-label' }, '訂正あり'), '内容は末尾に載せています。') : null,
     ),
     section('要約', h('p', {}, article.summary)),
     explainer(article.explainer),
@@ -54,7 +56,7 @@ export async function renderArticle(ctx, route, nav) {
     hasCorrections ? section('訂正',
       h('ul', { class: 'corrections' }, article.corrections.map((c) =>
         h('li', {}, h('span', { class: 'correction-at' }, formatDateTime(c.at)), c.note)))) : null,
-    readPanel(ctx, article, thumb),
+    readPanel(ctx, article),
   );
   node.dataset.title = article.title;
   return node;
@@ -62,12 +64,11 @@ export async function renderArticle(ctx, route, nav) {
 
 /**
  * 末尾の「読んだ」ボタン。押すと既読になり、得た経験値を短く表示する。もう一度押すと取り消せる。
- * 画面全体は描き直さず、この欄とサムネイルの印だけを更新する (ボタンのフォーカスを保つため) 。
+ * 画面全体は描き直さず、この欄だけを更新する (ボタンのフォーカスを保つため) 。既読にすると「済」の朱印を押す。
  */
-function readPanel(ctx, article, initialThumb) {
+function readPanel(ctx, article) {
   const id = article.id;
   let current = ctx;
-  let thumb = initialThumb;
   const status = h('div', { class: 'read-status' });
   const button = h('button', { type: 'button', class: 'read-button' });
   const panel = h('section', { class: 'read-panel', 'aria-label': '既読' }, status, button);
@@ -75,9 +76,6 @@ function readPanel(ctx, article, initialThumb) {
   const update = () => {
     const read = current.isRead(id);
     panel.classList.toggle('is-read', read);
-    const nextThumb = thumbnail(article.field, read);
-    thumb.replaceWith(nextThumb);
-    thumb = nextThumb;
     if (read) {
       const xp = xpOfRead(id, current.reads, current.index);
       status.replaceChildren(
@@ -120,7 +118,7 @@ function readPanel(ctx, article, initialThumb) {
 }
 
 function section(title, ...body) {
-  return h('section', { class: 'article-section' }, h('h2', {}, title), body);
+  return h('section', { class: 'article-section' }, h('h2', { class: 'section-rule' }, title), body);
 }
 
 function explainer(ex) {
