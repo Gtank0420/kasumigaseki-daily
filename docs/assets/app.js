@@ -5,6 +5,7 @@ import { renderNews } from './views/news.js';
 import { renderArticle } from './views/article.js';
 import { renderStats } from './views/stats.js';
 import { renderSettings } from './views/settings.js';
+import { renderMaterials } from './views/materials.js';
 import { loadReads, loadSettings } from './store.js';
 import { applyTheme } from './theme.js';
 import { computeProgress } from './progress.js';
@@ -30,6 +31,7 @@ const APP_NAME = 'Kasumigaseki Daily';
 const routes = {
   news: { render: renderNews, title: 'ニュース' },
   article: { render: renderArticle, title: '記事' },
+  materials: { render: renderMaterials, title: '今週読むべき資料' },
   stats: { render: renderStats, title: '記録' },
   settings: { render: renderSettings, title: '設定' },
 };
@@ -53,6 +55,8 @@ function parseRoute(hash) {
   if (parts.length === 0) return null;
   if (parts[0] === 'article' && parts.length === 2) return { name: 'article', id: decodeURIComponent(parts[1]), tab: null };
   if (parts[0] === 'news' && parts.length <= 2) return { name: 'news', newsTab: parts[1] ? decodeURIComponent(parts[1]) : 'all', tab: 'news' };
+  // 今週読むべき資料はニュース画面から移るので、下部のタブは「ニュース」を選んだままにする
+  if (parts.length === 1 && parts[0] === 'materials') return { name: 'materials', tab: 'news' };
   if (parts.length === 1 && (parts[0] === 'stats' || parts[0] === 'settings')) return { name: parts[0], tab: parts[0] };
   return null;
 }

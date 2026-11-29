@@ -506,7 +506,7 @@ a {
   opacity: 1;
 }
 
-/* ニュース: 「すべて」タブの最上部 (最新の号の総括と今週読むべき資料) と、日付ごとの一覧 */
+/* ニュース: 「すべて」タブの最上部 (最新の号の総括と今週読むべき資料への入口) と、日付ごとの一覧 */
 
 :root[data-route="news"] .view {
   padding-top: 1rem;
@@ -527,8 +527,7 @@ a {
   line-height: 1.6;
 }
 
-.news-summary,
-.news-materials {
+.news-summary {
   margin-bottom: 1.25rem;
 }
 
@@ -536,39 +535,55 @@ a {
   padding-bottom: 0;
 }
 
-.news-materials-head {
-  padding-top: 0.5rem;
+/* 今週読むべき資料の画面への入口。総括の下に1行だけ置く */
+.news-materials-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin-bottom: 1.25rem;
   border-top: 1px solid var(--line-strong);
   color: var(--text-2);
   font-size: var(--fs-sm);
   font-weight: 700;
-  line-height: 1.4;
+  text-decoration: none;
 }
 
-.news-materials .material {
-  padding-block: 0.7rem;
-}
-
-.news-materials .material-title {
-  -webkit-line-clamp: 2;
-  font-size: 0.9375rem;
-}
-
-.news-materials .story-meta {
-  margin-top: 0.25rem;
-}
-
-.material-more summary {
-  width: fit-content;
-  margin-top: 0.3rem;
+.news-materials-count {
   color: var(--text-3);
-  font-size: var(--fs-xs);
-  cursor: pointer;
+  font-weight: 400;
 }
 
-.material-more .material-why,
-.material-more .material-focus {
-  font-size: 0.875rem;
+.news-materials-link::after {
+  content: "›";
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+@media (hover: hover) {
+  .news-materials-link:hover .news-materials-label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* 今週読むべき資料 #/materials */
+.materials-lead,
+.materials-empty {
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.materials-lead {
+  margin-bottom: 0.5rem;
+}
+
+.materials-empty {
+  padding-block: 1.5rem;
 }
 
 .news-count {

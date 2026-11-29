@@ -1,5 +1,5 @@
-import { h, setChildren, externalLink } from '../dom.js';
-import { jstDate, formatMonthDay } from '../dates.js';
+import { h, setChildren } from '../dom.js';
+import { jstDate } from '../dates.js';
 import { storyItem } from '../components/story.js';
 import {
   ALL, NEWS_TABS, PAGE_SIZE, DEFAULT_FILTER, findNewsTab, newsTabOfField, isFiltered, queryTerms, listArticles, groupByDay,
@@ -298,7 +298,7 @@ export async function renderNews(ctx, route, nav) {
     );
   }
 
-  /** 「すべて」タブの最上部: 最新の号の総括と、今週読むべき資料 */
+  /** 「すべて」タブの最上部: 最新の号の総括と、今週読むべき資料の画面への入口 */
   function topBlock() {
     const day = index.latest ? index.days.find((d) => d.date === index.latest) : null;
     const materials = weeklyMaterials(index, today);
@@ -310,10 +310,11 @@ export async function renderNews(ctx, route, nav) {
           day.date !== today ? h('p', { class: 'issue-note' }, '今日の号はまだ届いていない。毎朝6時台に届く。') : null,
         )
         : null,
+      // 資料は別の画面 (#/materials) に並べ、ここには件数付きの入口を1行だけ置く
       materials.length > 0
-        ? h('section', { class: 'news-materials', 'aria-labelledby': 'news-materials-head' },
-          h('h2', { class: 'news-materials-head', id: 'news-materials-head' }, '今週読むべき資料'),
-          h('ul', { class: 'material-list' }, materials.map(materialItem)),
+        ? h('a', { class: 'news-materials-link', href: '#/materials' },
+          h('span', { class: 'news-materials-label' }, '今週読むべき資料'),
+          h('span', { class: 'news-materials-count' }, `${materials.length}件`),
         )
         : null,
     ];
@@ -333,26 +334,6 @@ export async function renderNews(ctx, route, nav) {
     }
   };
   return node;
-}
-
-/** 今週読むべき資料の1件。資料名と「発信元・読了目安・号」の2行にし、読む理由と読む箇所は折りたたむ */
-function materialItem(m) {
-  const more = [m.why ? '読む理由' : null, m.focus ? '読む箇所' : null].filter(Boolean).join('と');
-  return h('li', { class: 'material' },
-    externalLink(m.url, m.title, { class: 'material-title' }),
-    h('p', { class: 'story-meta' },
-      m.publisher ? h('span', { class: 'story-publisher' }, m.publisher) : null,
-      m.read_minutes ? h('span', {}, `${m.read_minutes}分`) : null,
-      h('span', {}, `${formatMonthDay(m.issue)}の号`),
-    ),
-    more
-      ? h('details', { class: 'material-more' },
-        h('summary', {}, more),
-        m.why ? h('p', { class: 'material-why' }, m.why) : null,
-        m.focus ? h('p', { class: 'material-focus' }, h('span', { class: 'material-focus-label' }, '読む箇所'), m.focus) : null,
-      )
-      : null,
-  );
 }
 
 /** 虫眼鏡のアイコン。下部のタブのアイコンと同じく線の太さ 1.6 で描く */
