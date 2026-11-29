@@ -7,6 +7,7 @@ import { renderStats } from './views/stats.js';
 import { renderSettings } from './views/settings.js';
 import { renderMaterials } from './views/materials.js';
 import { loadReads, loadSettings } from './store.js';
+import { startSync, onRemoteReads } from './sync.js';
 import { applyTheme } from './theme.js';
 import { computeProgress } from './progress.js';
 import { jstDate, formatDayLabel } from './dates.js';
@@ -118,14 +119,21 @@ function makeContext(b) {
   };
 }
 
-async function render() {
+/**
+ * 今の URL の画面を描く。
+ * rerender: 同期で既読が変わったときに、同じ画面を描き直す。履歴の数を数えず、スクロール位置とフォーカスを動かさない。
+ * ニュース画面は kdSnapshot で、表示している件数とスクロール位置を引き継ぐ
+ */
+async function render({ rerender = false } = {}) {
   const route = parseRoute(location.hash);
   if (!route) {
     location.replace(HOME);
     return;
   }
   if (route.name === 'news') lastNewsTab = route.newsTab;
-  renderCount += 1;
+  if (!rerender) renderCount += 1;
+  const snapshot = rerender ? view.firstElementChild?.kdSnapshot?.() ?? null : null;
+  const keepY = window.scrollY;
   updateTabs(route.tab);
   // 画面ごとに CSS を変えるための印 (style.css の :root[data-route])
   document.documentElement.dataset.route = route.name;
@@ -140,7 +148,7 @@ async function render() {
     base ??= await loadBase();
     const ctx = makeContext(base);
     progress = ctx.progress;
-    node = await routes[route.name].render(ctx, route, { canGoBack: renderCount > 1, from: previousRoute });
+    node = await routes[route.name].render(ctx, route, { canGoBack: renderCount > 1, from: previousRoute, snapshot });
   } catch (err) {
     console.error(err);
     node = errorView(err);
@@ -157,9 +165,9 @@ async function render() {
   previousRoute = route.name;
   const pageTitle = node.dataset?.title ?? routes[route.name].title;
   document.title = `${pageTitle} | ${APP_NAME}`;
-  // 記事詳細から戻ったニュース画面は、画面が指定した位置まで戻す。ほかは先頭から表示する
-  window.scrollTo(0, node.kdScrollY ?? 0);
-  view.focus({ preventScroll: true });
+  // 記事詳細から戻ったニュース画面は、画面が指定した位置まで戻す。ほかは先頭から表示する。描き直しでは位置を保つ
+  window.scrollTo(0, node.kdScrollY ?? (rerender ? keepY : 0));
+  if (!rerender) view.focus({ preventScroll: true });
   node.kdMounted?.();
 }
 
@@ -184,7 +192,24 @@ function errorView(err) {
   );
 }
 
+/**
+ * 同期で既読が変わったら、今の画面を描き直す。
+ * 設定の画面は描き直さず (インポートの結果などの表示を消さないため) 、画面が自分で件数を直す。
+ * 入力欄に文字を入れている間も描き直さない (フォーカスが外れるため) 。どちらもヘッダーの総合レベルだけは直す
+ */
+function onRemoteChange() {
+  const route = parseRoute(location.hash);
+  const typing = document.activeElement?.matches?.('input, textarea');
+  if (!route || route.name === 'settings' || typing) {
+    if (base) updateMasthead(makeContext(base).progress);
+    return;
+  }
+  render({ rerender: true });
+}
+
 applyTheme(loadSettings().theme);
 if (isSample) document.getElementById('sample-banner').hidden = false;
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => render());
 render();
+onRemoteReads(onRemoteChange);
+startSync();

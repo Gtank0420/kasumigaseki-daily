@@ -2,6 +2,7 @@
 import { isSample } from './data.js';
 import { jstIsoString } from './dates.js';
 import { mergeReads } from './transfer.js';
+import { changesBetween } from './sync-merge.js';
 
 /** 既読データのキー。サンプルを表示している間は別のキーを使い、本番の記録に混ぜない */
 export const READS_KEY = isSample ? 'kd:v1:sample:reads' : 'kd:v1:reads';
@@ -11,6 +12,21 @@ export const SETTINGS_KEY = 'kd:v1:settings';
 
 // localStorage が使えないとき (プライベートブラウズの制限など) は、このページを開いている間だけメモリに残す
 let memory = null;
+
+// 既読を付け外ししたときに呼ぶ関数 (既読の同期が、まだ送っていない変更に積むのに使う)
+const listeners = new Set();
+
+/** 端末で既読が変わったら呼ぶ関数を登録する。関数は { 記事ID: 既読にした日時 (外したなら null) } を受け取る */
+export function onReadsChanged(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+function notify(before, after) {
+  const changes = changesBetween(before, after);
+  if (Object.keys(changes).length === 0) return;
+  for (const fn of listeners) fn(changes);
+}
 
 function storage() {
   try {
@@ -64,17 +80,23 @@ function saveReads(reads) {
 
 /** 既読にする。すでに既読なら readAt は変えない (読めない readAt だけは付け直す) */
 export function markRead(id, date = new Date()) {
-  const reads = loadReads();
+  const before = loadReads();
+  const reads = { ...before };
   const current = reads[id]?.readAt;
   if (typeof current !== 'string' || Number.isNaN(Date.parse(current))) reads[id] = { readAt: jstIsoString(date) };
-  return { reads, saved: saveReads(reads) };
+  const saved = saveReads(reads);
+  notify(before, reads);
+  return { reads, saved };
 }
 
 /** 既読を取り消す */
 export function unmarkRead(id) {
-  const reads = loadReads();
+  const before = loadReads();
+  const reads = { ...before };
   delete reads[id];
-  return { reads, saved: saveReads(reads) };
+  const saved = saveReads(reads);
+  notify(before, reads);
+  return { reads, saved };
 }
 
 /**
@@ -82,23 +104,35 @@ export function unmarkRead(id) {
  * 戻り値: mergeReads の結果に saved (保存できたか) を足したもの
  */
 export function importReads(incoming) {
-  const result = mergeReads(loadReads(), incoming);
-  return { ...result, saved: saveReads(result.reads) };
+  const before = loadReads();
+  const result = mergeReads(before, incoming);
+  const saved = saveReads(result.reads);
+  notify(before, result.reads);
+  return { ...result, saved };
+}
+
+/** 同期で取り込んだ既読を書く。取り込んだ変更を送り返さないよう、onReadsChanged の関数は呼ばない */
+export function saveSyncedReads(reads) {
+  return saveReads(reads);
 }
 
 /** 既読データをすべて消す。設定は消さない。消せたら true */
 export function clearReads() {
+  const before = loadReads();
   const ls = storage();
+  let ok;
   try {
     if (!ls) throw new Error('localStorage を使えません');
     ls.removeItem(READS_KEY);
     memory = null;
-    return true;
+    ok = true;
   } catch (err) {
     console.warn('既読データを消せませんでした', err);
     memory = {};
-    return false;
+    ok = false;
   }
+  notify(before, {});
+  return ok;
 }
 
 /** 設定を読む。読めなければ空のオブジェクト */

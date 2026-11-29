@@ -38,7 +38,10 @@ export async function renderNews(ctx, route, nav) {
   const fieldIds = tab ? tab.fields : ALL;
 
   const today = jstDate();
-  const restore = nav.from === 'article' && state.saved?.tab === tabId ? state.saved : null;
+  // 同期で描き直したときは nav.snapshot を、記事詳細から戻ったときは記事へ移る直前に覚えた値を使う
+  const restore = nav.snapshot?.tab === tabId
+    ? nav.snapshot
+    : nav.from === 'article' && state.saved?.tab === tabId ? state.saved : null;
   state.saved = null;
 
   let limit = restore?.limit ?? PAGE_SIZE;
@@ -324,6 +327,8 @@ export async function renderNews(ctx, route, nav) {
 
   node.kdMasthead = { tools: [unreadButton, searchButton], sub: [searchRow, tabsNav] };
   node.kdScrollY = restore?.scrollY ?? 0;
+  // 同期で描き直すときに、表示している件数とスクロール位置を引き継ぐ (app.js)
+  node.kdSnapshot = () => ({ tab: tabId, limit: shown, scrollY: window.scrollY });
   node.kdMounted = () => {
     scroller.scrollLeft = state.tabsScrollLeft;
     revealCurrentTab(nav.from === 'news');

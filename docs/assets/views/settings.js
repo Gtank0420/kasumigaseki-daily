@@ -6,16 +6,32 @@ import { loadSettings, saveSettings, importReads, clearReads } from '../store.js
 import { buildExport, exportFileName, parseImport, ImportError } from '../transfer.js';
 import { indexArticles } from '../progress.js';
 import { showToast } from '../components/toast.js';
+import { syncStatus, onSyncStatus, onRemoteReads, login, logout, syncNow } from '../sync.js';
 
 const num = (n) => n.toLocaleString('ja-JP');
 
-/** 設定 #/settings: 表示テーマ、既読データのエクスポート・インポート・全削除 */
+/** 設定 #/settings: 表示テーマ、既読データのエクスポート・インポート・全削除、既読の同期 */
 export async function renderSettings(ctx) {
-  return h('div', { class: 'settings' },
+  const node = h('div', { class: 'settings' },
     h('h1', { class: 'page-title' }, '設定'),
     themeSection(),
-    readsSection(ctx),
   );
+  node.append(readsSection(ctx, node), syncSection(node));
+  return node;
+}
+
+/**
+ * 画面を離れるまでだけ、変化を受け取る。owner が画面から外れたら登録を外す。
+ * subscribe は登録を外す関数を返すもの (onSyncStatus、onRemoteReads)
+ */
+function whileShown(owner, subscribe, fn) {
+  const off = subscribe((...args) => {
+    if (!owner.isConnected) {
+      off();
+      return;
+    }
+    fn(...args);
+  });
 }
 
 function themeSection() {
@@ -45,7 +61,7 @@ function themeSection() {
   );
 }
 
-function readsSection(ctx) {
+function readsSection(ctx, owner) {
   let current = ctx;
   const summary = h('p', { class: 'reads-summary' });
   const exportResult = resultArea();
@@ -119,6 +135,7 @@ function readsSection(ctx) {
       return;
     }
     const count = Object.keys(current.reads).length;
+    const { loggedIn, needsLogin } = syncStatus();
     const cancel = h('button', { type: 'button', class: 'button button-secondary', onclick: () => {
       drawClear(false);
       clearArea.querySelector('button')?.focus();
@@ -127,6 +144,7 @@ function readsSection(ctx) {
       h('div', { class: 'confirm-box', role: 'alertdialog', 'aria-labelledby': 'confirm-text' },
         h('p', { id: 'confirm-text' },
           `既読 ${num(count)}件をすべて消す。経験値とレベルも最初に戻り、元には戻せない。`,
+          loggedIn || needsLogin ? '同期しているほかの端末の既読も消える。' : null,
           count > 0 ? '残しておくなら、先にファイルに書き出す。' : null),
         h('div', { class: 'confirm-actions' },
           h('button', { type: 'button', class: 'button button-danger', onclick: () => {
@@ -144,12 +162,14 @@ function readsSection(ctx) {
 
   drawSummary();
   drawClear(false);
+  // 同期で既読が変わったら件数を直す
+  whileShown(owner, onRemoteReads, refresh);
 
   return h('section', { class: 'settings-section', 'aria-labelledby': 'reads-head' },
     h('h2', { class: 'section-rule', id: 'reads-head' }, '既読データ'),
     summary,
     isSample ? h('p', { class: 'settings-note' }, 'サンプルを表示している間は、サンプル用の既読データを扱う。本番の既読データには触れない。') : null,
-    h('p', { class: 'settings-note' }, '既読データはこのブラウザの中にだけ保存される。スマホと PC の間で記録を移すときは、ファイルに書き出し、移したい先のブラウザで読み込む。'),
+    h('p', { class: 'settings-note' }, '既読データはこのブラウザに保存される。ほかの端末やブラウザと共有するには、下の「既読の同期」でログインする。同期を使わないときは、ファイルに書き出し、移したい先のブラウザで読み込む。'),
 
     h('h3', { class: 'settings-subhead' }, 'エクスポート'),
     h('div', { class: 'settings-actions' }, exportButton),
@@ -164,6 +184,102 @@ function readsSection(ctx) {
     h('p', { class: 'settings-note' }, '消すのは既読データだけで、表示テーマの設定は残る。'),
     clearArea,
     clearResult,
+  );
+}
+
+/** 既読の同期: ログイン、同期の状態、今すぐ同期、ログアウト */
+function syncSection(owner) {
+  const body = h('div', { class: 'sync-body' });
+  const result = resultArea();
+  let busy = false;
+
+  const draw = () => {
+    const status = syncStatus();
+    if (!status.configured) {
+      setChildren(body,
+        h('p', { class: 'settings-note' }, '同期の接続先がまだ設定されていない。Firebase のプロジェクトを作り、docs/assets/firebase-config.js に接続先を書くと使える。'),
+      );
+      return;
+    }
+    if (!status.available) {
+      setChildren(body, h('p', { class: 'settings-note' }, 'サンプルを表示している間は同期しない。'));
+      return;
+    }
+    if (!status.loggedIn) {
+      setChildren(body, loginForm(status));
+      return;
+    }
+    setChildren(body,
+      h('dl', { class: 'sync-info' },
+        h('dt', {}, 'アカウント'), h('dd', {}, status.email ?? '-'),
+        h('dt', {}, '最後に同期した日時'), h('dd', {}, status.syncing ? '同期しています' : status.lastSyncedAt ? formatDateTime(status.lastSyncedAt) : 'まだ同期していない'),
+        h('dt', {}, 'まだ送っていない変更'), h('dd', {}, `${num(status.pendingCount)}件`),
+      ),
+      status.error ? h('div', { class: 'settings-result is-error', role: 'status' },
+        h('p', {}, '同期できなかった。'),
+        h('p', {}, status.error.message),
+        status.pendingCount > 0 ? h('p', {}, '送っていない変更は残してあり、次に同期するときに送る。') : null,
+      ) : null,
+      h('div', { class: 'settings-actions sync-actions' },
+        h('button', { type: 'button', class: 'button', disabled: status.syncing, onclick: () => syncNow() }, '今すぐ同期'),
+        h('button', { type: 'button', class: 'button button-secondary', onclick: () => {
+          logout();
+          showResult(result, 'ok', 'ログアウトした。このブラウザの既読データは残してある。');
+        } }, 'ログアウト'),
+      ),
+    );
+  };
+
+  const loginForm = (status) => {
+    const email = h('input', { type: 'email', class: 'text-input', id: 'sync-email', name: 'email', autocomplete: 'username', required: true, value: status.email ?? '' });
+    const password = h('input', { type: 'password', class: 'text-input', id: 'sync-password', name: 'password', autocomplete: 'current-password', required: true });
+    const submit = h('button', { type: 'submit', class: 'button' }, 'ログイン');
+    const form = h('form', {
+      class: 'sync-form',
+      onsubmit: async (event) => {
+        event.preventDefault();
+        if (busy) return;
+        busy = true;
+        submit.disabled = true;
+        submit.textContent = 'ログインしています';
+        try {
+          await login(email.value.trim(), password.value);
+          busy = false;
+          setChildren(result);
+          draw();
+          showToast('ログインした');
+        } catch (err) {
+          if (!err?.code) console.error(err);
+          showResult(result, 'error', 'ログインできなかった。', err?.message ?? String(err));
+          submit.disabled = false;
+          submit.textContent = 'ログイン';
+        } finally {
+          busy = false;
+        }
+      },
+    },
+    status.needsLogin
+      ? h('p', { class: 'settings-note sync-relogin' }, 'ログインの期限が切れた。もう一度ログインする。送っていない変更は、ログインし直したら送る。')
+      : h('p', { class: 'settings-note' }, 'ログインすると、同じアカウントでログインしたほかの端末やブラウザと既読を共有できる。iPhone では、ホーム画面のアプリと Safari のそれぞれでログインする。'),
+    h('label', { class: 'field-label', for: 'sync-email' }, 'メールアドレス'),
+    email,
+    h('label', { class: 'field-label', for: 'sync-password' }, 'パスワード'),
+    password,
+    h('div', { class: 'settings-actions' }, submit),
+    );
+    return form;
+  };
+
+  draw();
+  // ログインの処理中は、フォームを描き直さない (入力とボタンの表示を保つため)
+  whileShown(owner, onSyncStatus, () => {
+    if (!busy) draw();
+  });
+
+  return h('section', { class: 'settings-section', 'aria-labelledby': 'sync-head' },
+    h('h2', { class: 'section-rule', id: 'sync-head' }, '既読の同期'),
+    body,
+    result,
   );
 }
 

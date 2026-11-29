@@ -134,7 +134,7 @@ WebFetch と WebSearch が Limited の制限を受けるかは、ドキュメン
 
 ### 完了条件
 
-- `node --test` が通る。反映の規則 (`sync-merge.js`) と REST API の呼び出し (`sync-api.js`) のテストがある
+- `node --test` が通る。反映の規則 (`sync-merge.js`) 、REST API の呼び出し (`sync-api.js`) 、同期の流れ (`sync-engine.js`) のテストがある
 - 設定画面でログインでき、PC で付けた既読がスマホに届く。スマホで取り消した既読が PC でも取り消される
 - 通信を切って既読を付け、つなぎ直すと送られる
 - 2台で別々の記事を既読にしてから同期すると、両方の既読が残る
