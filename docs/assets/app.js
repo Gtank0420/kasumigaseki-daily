@@ -9,6 +9,21 @@ import { loadReads } from './store.js';
 import { computeProgress } from './progress.js';
 import { jstDate } from './dates.js';
 
+// index.html の起動を確かめるスクリプトに、モジュールをすべて読み込めたことを知らせる
+if (window.kdBoot) {
+  window.kdBoot.started = true;
+  clearTimeout(window.kdBoot.timer);
+}
+
+// 起動を確かめるスクリプトの再読み込みボタンが付けた _r を URL から消す
+{
+  const url = new URL(location.href);
+  if (url.searchParams.has('_r')) {
+    url.searchParams.delete('_r');
+    history.replaceState(null, '', url.href);
+  }
+}
+
 const APP_NAME = 'Kasumigaseki Daily';
 const SETTINGS_KEY = 'kd:v1:settings';
 

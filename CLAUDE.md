@@ -75,5 +75,6 @@ python3 -m http.server 8000 -d docs
 
 - `config/selection-criteria.md` は利用者が書いた基準である。明示的に頼まれない限り内容を変えない
 - 機能は小さく分けて作り、1機能ごとに動作を確認してからコミットする
+- `docs/assets/` のファイルを変えたら、コミットの前に `node scripts/stamp-assets.mjs` を実行する。`index.html` に書いた URL のハッシュを更新するためで、忘れると `node --test` が失敗する
 - コミットメッセージは日本語でよい。ニュース生成のコミットは `news: YYYY-MM-DD` とする
 - 定期タスクは main ブランチに直接コミットしてプッシュする

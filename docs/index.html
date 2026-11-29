@@ -8,8 +8,87 @@
   <meta name="theme-color" content="#14191f" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="noindex">
   <title>Kasumigaseki Daily</title>
-  <link rel="stylesheet" href="assets/style.css">
-  <script type="module" src="assets/app.js"></script>
+  <link rel="stylesheet" href="assets/style.css?v=2dbaee62ad">
+  <script>
+    // 起動を確かめるスクリプト。画面のプログラム (モジュール) を読み込めなかったときに、
+    // 「読み込んでいます」のまま止めず、エラーと再読み込みボタンを出す。app.js が起動したら started を true にする。
+    (function () {
+      var boot = (window.kdBoot = { started: false, timer: null });
+
+      // URL に _r=<時刻> を付けて開き直す。キャッシュの古い index.html を使わないようにするため (app.js が起動後に消す)
+      function reloadFresh() {
+        var url = new URL(location.href);
+        url.searchParams.set('_r', String(Date.now()));
+        location.replace(url.href);
+      }
+
+      function show(title, message, detail) {
+        if (boot.started) return;
+        var view = document.getElementById('view');
+        if (!view) return;
+        var box = document.createElement('div');
+        box.className = 'error-box';
+        box.setAttribute('role', 'alert');
+        var h1 = document.createElement('h1');
+        h1.className = 'page-title';
+        h1.textContent = title;
+        var p = document.createElement('p');
+        p.textContent = message;
+        box.append(h1, p);
+        if (detail) {
+          var d = document.createElement('p');
+          d.className = 'error-detail';
+          d.textContent = detail;
+          box.append(d);
+        }
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'button';
+        button.textContent = 'もう一度読み込む';
+        button.addEventListener('click', reloadFresh);
+        box.append(button);
+        view.replaceChildren(box);
+      }
+
+      boot.fail = function (detail) {
+        clearTimeout(boot.timer);
+        show('画面を読み込めませんでした', '古いファイルが残っているか、通信が途中で切れた可能性があります。もう一度読み込んでください。', detail);
+      };
+
+      window.addEventListener('error', function (event) {
+        if (!boot.started) boot.fail(event.message || null);
+      });
+
+      boot.timer = setTimeout(function () {
+        show('読み込みに時間がかかっています', '通信の状態を確かめてください。待っても表示されなければ、もう一度読み込んでください。', null);
+      }, 15000);
+    })();
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "./assets/app.js": "./assets/app.js?v=67d92c7eab",
+        "./assets/components/bars.js": "./assets/components/bars.js?v=32c6136767",
+        "./assets/components/card.js": "./assets/components/card.js?v=a964672db5",
+        "./assets/components/illustrations.js": "./assets/components/illustrations.js?v=03b0682b62",
+        "./assets/components/level.js": "./assets/components/level.js?v=c74c9c8642",
+        "./assets/components/radar.js": "./assets/components/radar.js?v=c77a00d735",
+        "./assets/components/stage.js": "./assets/components/stage.js?v=714b57f4c1",
+        "./assets/components/toast.js": "./assets/components/toast.js?v=dadd921748",
+        "./assets/data.js": "./assets/data.js?v=ab95af61ac",
+        "./assets/dates.js": "./assets/dates.js?v=aa22f1ac66",
+        "./assets/dom.js": "./assets/dom.js?v=b673002c29",
+        "./assets/labels.js": "./assets/labels.js?v=92a80cbfcd",
+        "./assets/progress.js": "./assets/progress.js?v=76a3954ae0",
+        "./assets/store.js": "./assets/store.js?v=3ee86e4a45",
+        "./assets/views/article.js": "./assets/views/article.js?v=64f1de6a88",
+        "./assets/views/placeholder.js": "./assets/views/placeholder.js?v=224f60be39",
+        "./assets/views/stats.js": "./assets/views/stats.js?v=821b7666e8",
+        "./assets/views/today.js": "./assets/views/today.js?v=049f4b28ce"
+      }
+    }
+  </script>
+  <script type="module" src="assets/app.js?v=67d92c7eab" onerror="kdBoot.fail('assets/app.js か、そこから読み込むファイルを取得できませんでした')"></script>
 </head>
 <body>
   <div class="sample-banner" id="sample-banner" hidden>サンプルデータを表示しています</div>
