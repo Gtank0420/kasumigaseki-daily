@@ -35,6 +35,8 @@ GitHub (main ブランチ)
 docs/
   index.html            唯一の HTML。各画面は JavaScript で描画する
   .nojekyll
+  manifest.webmanifest  ホーム画面に追加したときの名前、アイコン、表示のしかた
+  icons/                ファビコンとホーム画面のアイコン (scripts/make-icons.mjs で作る)
   assets/
     style.css
     app.js              エントリポイント。ルーティングと初期化
@@ -215,6 +217,7 @@ URL は次のとおりにする。旧 URL の `#/today` と `#/archive`、ハッ
 - 経験値は保存せず、表示のたびに `progress.js` で計算する (計算ルールを後から変えても反映されるように)
 - 設定のキー: `kd:v1:settings` (`{ "theme": "auto" }` など) 。本番とサンプルで共通にする
 - localStorage はブラウザごとに別々である。スマホと PC の間では同期されないため、エクスポートとインポートで移す。同期が必要になったら `design/roadmap.md` の拡張案を参照する
+- iPhone では、ホーム画面に追加したアプリと Safari の localStorage も別々である。Safari で付けた既読をホーム画面のアプリに移すときも、エクスポートとインポートを使う
 
 ### エクスポートとインポート
 
@@ -244,6 +247,15 @@ URL は次のとおりにする。旧 URL の `#/today` と `#/archive`、ハッ
 - JavaScript と CSS の URL には、ファイルの内容から求めたハッシュを `?v=<ハッシュ>` として付ける。モジュールどうしの import は、`index.html` の import map でハッシュ付きの URL に対応づける。ブラウザのキャッシュで古いファイルと新しいファイルが混ざり、起動できなくなるのを防ぐため
 - `docs/assets/` のファイルを変えたら、`node scripts/stamp-assets.mjs` で `index.html` に書いた URL のハッシュを更新する。更新を忘れると `node --test` が失敗する
 - 画面のプログラム (モジュール) を読み込めなかったときは、`index.html` の起動を確かめるスクリプトがエラーと再読み込みボタンを出す。再読み込みボタンは URL に `_r=<時刻>` を付けて開き直し、キャッシュの古い `index.html` を使わないようにする。`_r` は起動後に `app.js` が URL から消す
+
+## ファビコンとホーム画面のアイコン
+
+- 図柄は記事詳細の「済」の朱印 (`.seal`) と同じ二重の丸に「霞」の字を入れたものにする
+- ファビコンは `icons/favicon-32.png` と `icons/favicon-16.png` である。タブの小さな枠でも見分けられるよう、朱色で塗った丸に白い字を抜き、丸の外は透明にする
+- ホーム画面のアイコンは白地に朱色の二重の丸と字を描く。iOS は `icons/apple-touch-icon.png` (180×180) を使い、Android は `manifest.webmanifest` に書いた `icons/icon-192.png` と `icons/icon-512.png` を使う。丸は Android のマスカブルアイコンの安全域 (中心から半径 40%) に収めてあるので、`icon-512.png` をマスカブルアイコンにも使う
+- マニフェストの `start_url` は `./` にし、`?sample=1` を付けない
+- ホーム画面から開くと、アドレスバーとブラウザの戻るボタンがない画面 (standalone) になる。記事詳細には画面の中に「戻る」ボタンがあるので、そのまま使える
+- 図柄を変えるときは、`scripts/make-icons.mjs` の SVG を直し、macOS で `node scripts/make-icons.mjs` を実行して、できた PNG をコミットする。字をヒラギノ明朝で描くため、Quick Look (qlmanage) で SVG を PNG にしている
 
 ## 日付の扱い
 

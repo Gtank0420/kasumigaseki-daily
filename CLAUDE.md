@@ -30,7 +30,9 @@ scripts/     データ検証などの補助スクリプト (Node.js)
 tests/       計算部分のテスト (node --test)
 docs/        GitHub Pages で公開するサイト本体
   index.html
+  manifest.webmanifest  ホーム画面に追加したときの設定
   assets/    CSS と JavaScript
+  icons/     ファビコンとホーム画面のアイコン (scripts/make-icons.mjs で作る)
   data/      本番のデータ: fields.json, index.json, history.json, daily/YYYY-MM-DD.json
   data-sample/  画面確認用のサンプルデータ (data/ と同じ構成)
 ```
