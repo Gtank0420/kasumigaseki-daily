@@ -68,6 +68,31 @@
         "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/kubu.pdf",
         "https://www.soumu.go.jp/menu_news/s-news/01toukei08_01000358.html"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "id": "2026-11-30-01",
+      "title": "能動的サイバー防御の法改正に向け、国内で完結する通信を分析の対象に加えるかを検討する有識者会議を、政府が年内にも開く調整",
+      "topic_key": "能動的サイバー防御-法改正-国内通信",
+      "urls": [
+        "https://www.digital.go.jp/speech/minister-261110-01",
+        "https://www.soumu.go.jp/main_content/001102127.pdf",
+        "https://www.cas.go.jp/jp/seisaku/cybersecurity_kakuryokaigi/pdf/countermeasure_summary.pdf",
+        "https://www.tokyo-np.co.jp/article/531546",
+        "https://news.yahoo.co.jp/articles/21a1af288c1502acf38f965a83b87a81b06e1000"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "id": "2026-11-30-02",
+      "title": "官僚を講師役にした政治資金パーティー問題で、関文科相は「辞任すべきだ」が63% 毎日新聞の世論調査",
+      "topic_key": "関文科相-政治資金パーティー-官僚講師",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/4a4c8a2afeb20ff53e6bad603184537d7608fa9a",
+        "https://news.yahoo.co.jp/articles/3a962ac043d439fd8f9ef8466ab60ec5ccc9bcb2",
+        "https://www.tokyo-np.co.jp/article/528983",
+        "https://www.tokyo-np.co.jp/article/529731"
+      ]
     }
   ],
   "materials": [
@@ -75,6 +100,16 @@
       "date": "2026-11-29",
       "title": "人工知能戦略専門調査会 制度の在り方検討ワーキンググループ とりまとめ (案)",
       "url": "https://www8.cao.go.jp/cstp/ai/ai_expert_wg/seido_4kai/shiryo1.pdf"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "サイバーセキュリティ緊急対策パッケージ",
+      "url": "https://www.soumu.go.jp/main_content/001102127.pdf"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "情報通信審議会 一部答申「周波数割当の在り方」(携帯電話等周波数の有効利用)",
+      "url": "https://www.soumu.go.jp/main_content/001100841.pdf"
     }
   ]
 }
