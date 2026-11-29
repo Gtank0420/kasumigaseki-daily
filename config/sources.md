@@ -59,8 +59,15 @@
 | 読売新聞 | https://www.yomiuri.co.jp/ | partial |
 | 毎日新聞 | https://mainichi.jp/ | partial |
 | 産経新聞 | https://www.sankei.com/ | partial |
+| 東京新聞 | https://www.tokyo-np.co.jp/ | partial |
+| 47NEWS (共同通信と加盟紙) | https://www.47news.jp/ | partial |
+| ロイター | https://jp.reuters.com/ | partial |
+| ブルームバーグ | https://www.bloomberg.co.jp/ | partial |
+| 東洋経済オンライン | https://toyokeizai.net/ | partial |
 
 社説の比較では、論調の異なる2紙以上 (例: 朝日・毎日と読売・産経) を組み合わせる。
+
+Yahoo!ニュースなどの転載先で見つけた記事は、配信元 (新聞社、通信社、放送局) のページを開いて出典にする。配信元のページを開けない場合に限り、転載先を出典にしてよい。その場合も `publisher` には配信元を書き、転載先を括弧で添える (例: 時事通信 (Yahoo!ニュースに掲載)) 。
 
 ## 事業者の発表
 
@@ -74,27 +81,16 @@
 
 ## 定期タスクの環境で許可するドメイン
 
-定期タスクのクラウド環境は、初期設定では許可リストにないサイトへの接続を拒否する。ページの読み込みが拒否される場合は、環境のネットワーク設定を Custom にし、以下を Allowed domains に追加する (または Full にする) 。
+定期タスクのクラウド環境は、初期設定では許可リストにないサイトへの接続を拒否する。環境のネットワーク設定を Custom にし、以下を Allowed domains に追加する (または Full にする) 。
+
+政府機関 (`*.go.jp`) と地方公共団体 (`*.lg.jp`) はドメインをまとめて許可する。一次情報を探すと、上の表にない省庁や自治体の資料に行き着くことが多いためである。報道は全国紙、通信社、ブロック紙、在京のテレビ局、経済誌、IT 系の媒体、海外の通信社を許可する。地方の放送局や県紙は数が多いため並べていない。それらの記事は Yahoo!ニュースや 47NEWS に転載されていることが多いので、この2つは許可しておく。
 
 先頭の `*.` はそのドメインのすべてのサブドメイン (`www.soumu.go.jp`、`www3.nhk.or.jp` など) に一致させるためのものである。入口の URL に `www` などが付かないドメインは、`*.` なしでも並べている。
 
 ```
-*.soumu.go.jp
-*.stat.go.jp
-*.e-gov.go.jp
-*.kantei.go.jp
-*.cao.go.jp
-*.mof.go.jp
-*.jinji.go.jp
-*.digital.go.jp
-*.cyber.go.jp
-*.nisc.go.jp
-*.ppc.go.jp
-*.jftc.go.jp
-*.nict.go.jp
-*.ndl.go.jp
-*.shugiin.go.jp
-*.sangiin.go.jp
+*.go.jp
+*.lg.jp
+*.boj.or.jp
 *.itu.int
 *.3gpp.org
 *.oecd.org
@@ -115,6 +111,39 @@ dempa-digital.com
 mainichi.jp
 *.mainichi.jp
 *.sankei.com
+*.47news.jp
+*.tokyo-np.co.jp
+*.chunichi.co.jp
+*.hokkaido-np.co.jp
+kahoku.news
+*.kahoku.news
+*.kyoto-np.co.jp
+*.kobe-np.co.jp
+*.chugoku-np.co.jp
+*.nishinippon.co.jp
+kumanichi.com
+*.kumanichi.com
+*.tbs.co.jp
+*.ntv.co.jp
+*.tv-asahi.co.jp
+fnn.jp
+*.fnn.jp
+*.tv-tokyo.co.jp
+news.yahoo.co.jp
+toyokeizai.net
+*.toyokeizai.net
+diamond.jp
+*.diamond.jp
+*.nikkeibp.co.jp
+ascii.jp
+*.ascii.jp
+*.mynavi.jp
+*.zdnet.com
+*.reuters.com
+*.bloomberg.co.jp
+*.bloomberg.com
+*.afpbb.com
+*.bbc.com
 group.ntt
 *.group.ntt
 *.kddi.com
