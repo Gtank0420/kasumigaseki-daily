@@ -85,7 +85,8 @@ async function loadBase() {
 
 /**
  * 画面に渡す情報。既読データは画面を描くたびに読み直し、記録 (経験値・レベルなど) もそのつど計算する。
- * 既読を付け外しした画面は refresh() で最新の状態を取り直す。
+ * 既読を付け外しした画面は refresh() で最新の状態を取り直す。取り直すとヘッダーの総合レベルも描き直す
+ * (記事詳細の「読んだ」や、設定のインポート・全削除は画面全体を描き直さないため) 。
  */
 function makeContext(b) {
   const reads = loadReads();
@@ -96,7 +97,11 @@ function makeContext(b) {
     progress,
     isRead: (id) => progress.readIds.has(id),
     isRecommended: (article) => progress.recommendedIds.has(article.id),
-    refresh: () => makeContext(b),
+    refresh: () => {
+      const next = makeContext(b);
+      updateMasthead(next.progress);
+      return next;
+    },
   };
 }
 
