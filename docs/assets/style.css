@@ -1529,6 +1529,284 @@ a {
   background: var(--accent);
 }
 
+/* フォームの部品 (過去・設定) */
+
+.segmented {
+  display: flex;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.segment {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.segment input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segment span {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  border-radius: 7px;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.segment input:checked + span {
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 700;
+}
+
+.segment input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.search-input,
+.select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16px 未満だと iPhone で入力時に拡大される */
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  padding-right: 0.5rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--focus);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* 過去 */
+
+.archive-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 分野の選択肢の長い名前で幅が広がらないようにする */
+  gap: 0.6rem;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.archive-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.9rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+}
+
+.archive-day {
+  margin-top: 1.25rem;
+}
+
+.archive-day-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.archive-day-head .count {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+/* 区分が混ざるので、一覧の枠ではなくカードごとに区分の色の線を引く */
+.archive .card-list {
+  border-left-width: 1px;
+}
+
+.archive .card {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.archive-empty {
+  margin-top: 1.5rem;
+  padding: 1.5rem 1rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.more-button {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 設定 */
+
+.settings-section {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.settings-section .segmented {
+  background: var(--bg);
+}
+
+.settings-subhead {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.reads-summary {
+  font-size: 0.9375rem;
+}
+
+.settings-note {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.settings-actions {
+  margin-top: 0.75rem;
+}
+
+.settings-section .button {
+  margin-top: 0;
+}
+
+.clear-area {
+  margin-top: 0.75rem;
+}
+
+.button-secondary {
+  border-color: var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.button-danger {
+  border-color: var(--seal);
+  background: var(--surface);
+  color: var(--seal);
+}
+
+.confirm-box .button-danger {
+  background: var(--seal);
+  color: var(--surface);
+}
+
+.confirm-box {
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--seal);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--seal) 7%, var(--surface));
+  font-size: 0.9375rem;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.settings-result:empty {
+  display: none;
+}
+
+.settings-result {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--ink-faint);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.settings-result.is-ok {
+  border-left-color: var(--gov);
+}
+
+.settings-result.is-warn,
+.settings-result.is-error {
+  border-left-color: var(--seal);
+}
+
+.settings-result.is-error p:first-child {
+  font-weight: 700;
+}
+
 @media (max-width: 22.5rem) {
   .card {
     gap: 0.75rem;

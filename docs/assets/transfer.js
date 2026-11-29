@@ -1,0 +1,95 @@
+// 既読データのエクスポートとインポート。形式は design/architecture.md の「エクスポートとインポート」に従う。
+// DOM と localStorage に触れないので Node.js のテストから読み込める。
+import { jstDate, jstIsoString } from './dates.js';
+
+export const EXPORT_APP = 'kasumigaseki-daily';
+
+/** このアプリが書き出し、読み込める形式の版 */
+export const FORMAT_VERSION = 1;
+
+const ARTICLE_ID_RE = /^\d{4}-\d{2}-\d{2}-\d{2}$/;
+
+/** 読み込めないファイルのエラー。message は画面にそのまま出す */
+export class ImportError extends Error {}
+
+function isValidReadAt(value) {
+  return typeof value === 'string' && !Number.isNaN(Date.parse(value));
+}
+
+function isPlainObject(value) {
+  return value != null && typeof value === 'object' && !Array.isArray(value);
+}
+
+/** エクスポートするデータ。readAt が読めない既読は書き出さない */
+export function buildExport(reads, now = new Date()) {
+  const out = {};
+  for (const [id, entry] of Object.entries(reads ?? {})) {
+    if (isValidReadAt(entry?.readAt)) out[id] = { readAt: entry.readAt };
+  }
+  return { app: EXPORT_APP, format_version: FORMAT_VERSION, exported_at: jstIsoString(now), reads: out };
+}
+
+/** エクスポートするファイルの名前。サンプルの既読は名前で区別する */
+export function exportFileName(now = new Date(), sample = false) {
+  return `kasumigaseki-daily-${sample ? 'sample-' : ''}reads-${jstDate(now)}.json`;
+}
+
+/**
+ * インポートするファイルの中身を読む。読めないファイルは ImportError を投げる。
+ * 記事 ID の形が違うものと readAt が読めないものは読み飛ばし、skipped に数える。
+ * 戻り値: { reads, skipped, exportedAt }
+ */
+export function parseImport(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new ImportError('JSON として読めないファイルである。');
+  }
+  if (!isPlainObject(data) || data.app !== EXPORT_APP) {
+    throw new ImportError('このアプリで書き出したファイルではない。');
+  }
+  const version = data.format_version;
+  if (!Number.isInteger(version) || version < 1) {
+    throw new ImportError('ファイルの版 (format_version) が読めない。');
+  }
+  if (version > FORMAT_VERSION) {
+    throw new ImportError(`新しい版のアプリで書き出したファイルである (版 ${version}) 。このアプリが読めるのは版 ${FORMAT_VERSION} までである。`);
+  }
+  if (!isPlainObject(data.reads)) {
+    throw new ImportError('ファイルに既読データ (reads) がない。');
+  }
+  const reads = {};
+  let skipped = 0;
+  for (const [id, entry] of Object.entries(data.reads)) {
+    if (ARTICLE_ID_RE.test(id) && isValidReadAt(entry?.readAt)) reads[id] = { readAt: entry.readAt };
+    else skipped += 1;
+  }
+  return { reads, skipped, exportedAt: typeof data.exported_at === 'string' ? data.exported_at : null };
+}
+
+/**
+ * 既存の既読データに、読み込んだ既読を足す。同じ ID が両方にあれば readAt の早いほうを残す。
+ * 戻り値: { reads, added, updated, unchanged }
+ *   added: 新しく既読になった件数、updated: readAt を早いほうに直した件数、unchanged: もともと同じか早かった件数
+ */
+export function mergeReads(current, incoming) {
+  const reads = { ...(current ?? {}) };
+  let added = 0;
+  let updated = 0;
+  let unchanged = 0;
+  for (const [id, entry] of Object.entries(incoming ?? {})) {
+    if (!isValidReadAt(entry?.readAt)) continue;
+    const existing = reads[id]?.readAt;
+    if (!isValidReadAt(existing)) {
+      reads[id] = { readAt: entry.readAt };
+      added += 1;
+    } else if (Date.parse(entry.readAt) < Date.parse(existing)) {
+      reads[id] = { readAt: entry.readAt };
+      updated += 1;
+    } else {
+      unchanged += 1;
+    }
+  }
+  return { reads, added, updated, unchanged };
+}

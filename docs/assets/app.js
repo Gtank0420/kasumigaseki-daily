@@ -4,8 +4,10 @@ import { isSample, loadFields, loadIndex, indexFields } from './data.js';
 import { renderToday } from './views/today.js';
 import { renderArticle } from './views/article.js';
 import { renderStats } from './views/stats.js';
-import { renderPlaceholder } from './views/placeholder.js';
-import { loadReads } from './store.js';
+import { renderArchive } from './views/archive.js';
+import { renderSettings } from './views/settings.js';
+import { loadReads, loadSettings } from './store.js';
+import { applyTheme } from './theme.js';
 import { computeProgress } from './progress.js';
 import { jstDate } from './dates.js';
 
@@ -25,31 +27,19 @@ if (window.kdBoot) {
 }
 
 const APP_NAME = 'Kasumigaseki Daily';
-const SETTINGS_KEY = 'kd:v1:settings';
 
 const routes = {
   today: { render: renderToday, title: '今日' },
   article: { render: renderArticle, title: '記事' },
-  archive: { render: renderPlaceholder('過去の記事', '過去の記事の一覧は準備中です。'), title: '過去' },
+  archive: { render: renderArchive, title: '過去' },
   stats: { render: renderStats, title: '記録' },
-  settings: { render: renderPlaceholder('設定', '既読データの移行と表示テーマの設定は準備中です。'), title: '設定' },
+  settings: { render: renderSettings, title: '設定' },
 };
 
 const view = document.getElementById('view');
 let base = null;
 let renderToken = 0;
 let renderCount = 0;
-
-function applyTheme() {
-  try {
-    const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}');
-    if (settings.theme === 'light' || settings.theme === 'dark') {
-      document.documentElement.dataset.theme = settings.theme;
-    }
-  } catch {
-    // 設定が読めなければ端末の設定に従う
-  }
-}
 
 function parseRoute(hash) {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -136,7 +126,7 @@ function errorView(err) {
   );
 }
 
-applyTheme();
+applyTheme(loadSettings().theme);
 if (isSample) document.getElementById('sample-banner').hidden = false;
 window.addEventListener('hashchange', render);
 render();

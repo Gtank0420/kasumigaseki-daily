@@ -19,6 +19,13 @@ export function h(tag, props = {}, ...children) {
   return el;
 }
 
+/** 子要素を入れ替える。children は h() と同じく配列を受け付け、null、undefined、false は無視する */
+export function setChildren(el, ...children) {
+  el.replaceChildren();
+  append(el, children);
+  return el;
+}
+
 function append(el, children) {
   for (const child of children.flat(Infinity)) {
     if (child == null || child === false) continue;
