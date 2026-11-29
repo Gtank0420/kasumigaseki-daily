@@ -46,13 +46,13 @@ let renderCount = 0;
 /** 直前に表示した画面の名前。ニュース画面が、記事詳細から戻ったかどうかを知るのに使う */
 let previousRoute = null;
 /** 最後に開いた分野タブ。下部の「ニュース」はこのタブへ移る */
-let lastNewsField = 'all';
+let lastNewsTab = 'all';
 
 function parseRoute(hash) {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts.length === 0) return null;
   if (parts[0] === 'article' && parts.length === 2) return { name: 'article', id: decodeURIComponent(parts[1]), tab: null };
-  if (parts[0] === 'news' && parts.length <= 2) return { name: 'news', field: parts[1] ? decodeURIComponent(parts[1]) : 'all', tab: 'news' };
+  if (parts[0] === 'news' && parts.length <= 2) return { name: 'news', newsTab: parts[1] ? decodeURIComponent(parts[1]) : 'all', tab: 'news' };
   if (parts.length === 1 && (parts[0] === 'stats' || parts[0] === 'settings')) return { name: parts[0], tab: parts[0] };
   return null;
 }
@@ -80,7 +80,7 @@ function updateMasthead(progress) {
 }
 
 function updateTabs(activeTab) {
-  document.querySelector('.tab[data-tab="news"]')?.setAttribute('href', `#/news/${encodeURIComponent(lastNewsField)}`);
+  document.querySelector('.tab[data-tab="news"]')?.setAttribute('href', `#/news/${encodeURIComponent(lastNewsTab)}`);
   for (const tab of document.querySelectorAll('.tab')) {
     if (tab.dataset.tab === activeTab) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
@@ -120,7 +120,7 @@ async function render() {
     location.replace(HOME);
     return;
   }
-  if (route.name === 'news') lastNewsField = route.field;
+  if (route.name === 'news') lastNewsTab = route.newsTab;
   renderCount += 1;
   updateTabs(route.tab);
   // 画面ごとに CSS を変えるための印 (style.css の :root[data-route])

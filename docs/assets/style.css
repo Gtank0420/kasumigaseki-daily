@@ -512,6 +512,21 @@ a {
   padding-top: 1rem;
 }
 
+/* 幅の広い画面では、ヘッダーと一覧を少し広げ、分野タブをスクロールせずに並べる */
+@media (min-width: 48rem) {
+  :root[data-route="news"] {
+    --page-w: 46rem;
+  }
+}
+
+/* 分野タブに入れた分野の名前 */
+.news-tab-fields {
+  margin-bottom: 0.75rem;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
+
 .news-summary,
 .news-materials {
   margin-bottom: 1.25rem;

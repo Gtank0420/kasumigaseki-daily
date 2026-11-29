@@ -4,8 +4,33 @@ import { addDays, formatDayLabel } from './dates.js';
 /** 一度に表示する件数。「もっと見る」を押すたびに同じ件数ずつ足す */
 export const PAGE_SIZE = 10;
 
-/** 「すべて」のタブを表す値。分野 ID の代わりに使う */
+/** 「すべて」のタブを表す値 */
 export const ALL = 'all';
+
+/**
+ * ニュース画面の分野タブ。15の分野を、近いものどうし7つのタブにまとめる (見せ方だけの決まりで、分野 ID と分野別レベルは変えない) 。
+ * id は URL (#/news/<id>) に使うので、一度使ったら変えない。fields はそのタブに入れる分野 ID。
+ * fields.json に分野を足したときは、どれかのタブの fields にも足す (tests/news-list.test.mjs が確かめる) 。
+ */
+export const NEWS_TABS = Object.freeze([
+  { id: 'telecom-postal', division: 'ict', label: '通信・郵政', fields: ['ict-telecom', 'ict-postal'] },
+  { id: 'spectrum-broadcast', division: 'ict', label: '電波・放送', fields: ['ict-spectrum', 'ict-broadcast'] },
+  { id: 'net-ai', division: 'ict', label: 'ネット・AI', fields: ['ict-platform', 'ict-security', 'ict-ai-infra'] },
+  { id: 'research-intl', division: 'ict', label: '研究・国際', fields: ['ict-rd-intl'] },
+  { id: 'politics-admin', division: 'gov', label: '政治・行政', fields: ['gov-politics', 'gov-civil-service', 'gov-mic-other'] },
+  { id: 'economy-finance', division: 'gov', label: '経済・財政', fields: ['gov-budget', 'gov-economy', 'gov-digital-growth'] },
+  { id: 'diplomacy', division: 'gov', label: '外交', fields: ['gov-diplomacy'] },
+].map((tab) => Object.freeze({ ...tab, fields: Object.freeze(tab.fields) })));
+
+/** タブ ID からタブを引く。なければ null */
+export function findNewsTab(id) {
+  return NEWS_TABS.find((tab) => tab.id === id) ?? null;
+}
+
+/** 分野 ID から、その分野を入れたタブを引く。なければ null */
+export function newsTabOfField(fieldId) {
+  return NEWS_TABS.find((tab) => tab.fields.includes(fieldId)) ?? null;
+}
 
 /** 絞り込みの初期値 */
 export const DEFAULT_FILTER = Object.freeze({ unreadOnly: false, query: '' });
@@ -27,18 +52,18 @@ export function isFiltered(filter) {
 
 /**
  * 索引の記事を、号の日付の新しい順に、同じ日の中は記事 ID の順に並べる。
- * field: 'all' か分野 ID。filter: DEFAULT_FILTER と同じ形。readIds: 既読の記事 ID の Set
+ * fieldIds: 'all' か、残す分野 ID の配列 (タブの fields) 。filter: DEFAULT_FILTER と同じ形。readIds: 既読の記事 ID の Set
  * 戻り値: { items: [{ date, article }], total }
  *   items は条件に合う記事、total はそのタブの記事数 (未読のみと検索語で絞る前)
  */
-export function listArticles(index, field = ALL, filter = DEFAULT_FILTER, readIds = new Set()) {
+export function listArticles(index, fieldIds = ALL, filter = DEFAULT_FILTER, readIds = new Set()) {
   const terms = queryTerms(filter.query);
   const days = [...(index?.days ?? [])].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const items = [];
   let total = 0;
   for (const day of days) {
     const articles = (day.articles ?? [])
-      .filter((a) => field === ALL || a.field === field)
+      .filter((a) => fieldIds === ALL || fieldIds.includes(a.field))
       .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     total += articles.length;
     for (const article of articles) {

@@ -1,9 +1,10 @@
 // ニュース画面の一覧 (docs/assets/news-list.js) のテスト。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
-  ALL, DEFAULT_FILTER, PAGE_SIZE, dayHeading, groupByDay, isFiltered, listArticles, normalizeText, queryTerms,
-  splitContinuation, weeklyMaterials,
+  ALL, DEFAULT_FILTER, NEWS_TABS, PAGE_SIZE, dayHeading, findNewsTab, groupByDay, isFiltered, listArticles, newsTabOfField,
+  normalizeText, queryTerms, splitContinuation, weeklyMaterials,
 } from '../docs/assets/news-list.js';
 
 // 同じ日の中の記事は、わざと ID の順に並べていない
@@ -50,14 +51,44 @@ test('索引の days の順が崩れていても、新しい日付から並べ�
   assert.deepEqual(ids(listArticles(shuffled, ALL).items), ids(listArticles(index, ALL).items));
 });
 
-test('分野のタブは、その分野の記事だけを返す', () => {
-  assert.deepEqual(ids(listArticles(index, 'ict-spectrum').items), ['2026-11-29-01', '2026-11-28-01', '2026-11-20-01']);
-  assert.deepEqual(listArticles(index, 'ict-postal'), { items: [], total: 0 });
+test('分野のタブは、タブに入れた分野の記事だけを返す', () => {
+  assert.deepEqual(ids(listArticles(index, ['ict-spectrum']).items), ['2026-11-29-01', '2026-11-28-01', '2026-11-20-01']);
+  assert.deepEqual(ids(listArticles(index, ['ict-spectrum', 'ict-ai-infra']).items), ['2026-11-29-01', '2026-11-29-02', '2026-11-28-01', '2026-11-20-01']);
+  assert.deepEqual(listArticles(index, ['ict-postal']), { items: [], total: 0 });
+});
+
+for (const dir of ['data', 'data-sample']) {
+  test(`fields.json (${dir}) のどの分野も、区分の同じタブのどれか1つだけに入っている`, () => {
+    const fields = JSON.parse(readFileSync(new URL(`../docs/${dir}/fields.json`, import.meta.url), 'utf8'));
+    const known = new Map(fields.fields.map((f) => [f.id, f]));
+    for (const f of fields.fields) {
+      const tabs = NEWS_TABS.filter((t) => t.fields.includes(f.id));
+      assert.equal(tabs.length, 1, `分野「${f.id}」が入っているタブの数が ${tabs.length}`);
+      assert.equal(tabs[0].division, f.division, `分野「${f.id}」の区分とタブ「${tabs[0].id}」の区分が違う`);
+    }
+    for (const t of NEWS_TABS) {
+      for (const id of t.fields) assert.ok(known.has(id), `タブ「${t.id}」の分野「${id}」が fields.json にない`);
+    }
+  });
+}
+
+test('タブは区分①から区分②の順に並び、ID は重複しない', () => {
+  assert.deepEqual(NEWS_TABS.map((t) => t.division), ['ict', 'ict', 'ict', 'ict', 'gov', 'gov', 'gov']);
+  assert.equal(new Set(NEWS_TABS.map((t) => t.id)).size, NEWS_TABS.length);
+  assert.ok(!NEWS_TABS.some((t) => t.id === ALL));
+});
+
+test('タブ ID と分野 ID からタブを引く', () => {
+  assert.equal(findNewsTab('telecom-postal').label, '通信・郵政');
+  assert.equal(findNewsTab('ict-telecom'), null);
+  assert.equal(newsTabOfField('ict-postal').id, 'telecom-postal');
+  assert.equal(newsTabOfField('gov-digital-growth').id, 'economy-finance');
+  assert.equal(newsTabOfField('unknown'), null);
 });
 
 test('未読のみに絞り込む。total は絞り込む前のタブの記事数', () => {
   const read = new Set(['2026-11-29-01', '2026-11-28-01']);
-  const r = listArticles(index, 'ict-spectrum', filter({ unreadOnly: true }), read);
+  const r = listArticles(index, ['ict-spectrum'], filter({ unreadOnly: true }), read);
   assert.deepEqual(ids(r.items), ['2026-11-20-01']);
   assert.equal(r.total, 3);
 });
@@ -66,7 +97,7 @@ test('見出しの文字列で検索する。空白で区切った語はすべ�
   assert.deepEqual(ids(listArticles(index, ALL, filter({ query: '省令' })).items), ['2026-11-29-01']);
   assert.deepEqual(ids(listArticles(index, ALL, filter({ query: '周波数　省令' })).items), ['2026-11-29-01']);
   assert.deepEqual(ids(listArticles(index, ALL, filter({ query: '周波数 予算' })).items), []);
-  assert.deepEqual(ids(listArticles(index, 'ict-spectrum', filter({ query: '周波数' })).items), ['2026-11-29-01', '2026-11-20-01']);
+  assert.deepEqual(ids(listArticles(index, ['ict-spectrum'], filter({ query: '周波数' })).items), ['2026-11-29-01', '2026-11-20-01']);
 });
 
 test('検索は全角と半角、大文字と小文字を区別しない', () => {

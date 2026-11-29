@@ -4,6 +4,7 @@ import { radarChart } from '../components/radar.js';
 import { dailyBars } from '../components/bars.js';
 import { fieldIcon } from '../components/illustrations.js';
 import { DAILY_CHART_DAYS } from '../progress.js';
+import { newsTabOfField } from '../news-list.js';
 
 const num = (n) => n.toLocaleString('ja-JP');
 
@@ -72,13 +73,14 @@ function weakFieldsBox(ctx) {
     // 「今日」の一覧と同じく、分野のイラストを右に置く
     h('ul', { class: 'weak-list' }, items.map(({ division, field }) => {
       const pick = latestDay?.articles.find((a) => p.recommendedIds.has(a.id) && a.field === field.id);
+      const tab = newsTabOfField(field.id);
       return h('li', { class: `weak-item division-${division.id}` },
         h('div', { class: 'weak-body' },
           h('p', { class: 'weak-division' }, `${division.label} ${division.short}`),
           h('p', { class: 'weak-text' }, '次は', h('strong', {}, field.name), 'を読むと伸びる'),
           h('p', { class: 'weak-meta' }, `Lv.${field.level}・${num(field.xp)} XP`),
-          // ニュース画面のその分野のタブへ移る
-          h('a', { class: 'weak-link', href: `#/news/${encodeURIComponent(field.id)}` }, `${field.name}の記事を見る`),
+          // ニュース画面の、その分野を入れたタブへ移る
+          tab ? h('a', { class: 'weak-link', href: `#/news/${encodeURIComponent(tab.id)}` }, `「${tab.label}」の記事を見る`) : null,
           pick ? h('a', { class: 'weak-link', href: `#/article/${encodeURIComponent(pick.id)}` }, `最新の号の記事: ${pick.title}`) : null,
         ),
         h('span', { class: 'story-thumb', 'aria-hidden': 'true' }, fieldIcon(field.id)),

@@ -2,14 +2,15 @@ import { h, setChildren, externalLink } from '../dom.js';
 import { jstDate, formatMonthDay } from '../dates.js';
 import { storyItem } from '../components/story.js';
 import {
-  ALL, PAGE_SIZE, DEFAULT_FILTER, isFiltered, queryTerms, listArticles, groupByDay, splitContinuation, dayHeading, weeklyMaterials,
+  ALL, NEWS_TABS, PAGE_SIZE, DEFAULT_FILTER, findNewsTab, newsTabOfField, isFiltered, queryTerms, listArticles, groupByDay,
+  splitContinuation, dayHeading, weeklyMaterials,
 } from '../news-list.js';
 
 // ページを開いている間だけ覚えておく値。ページを開き直すと初期値に戻る
 const state = {
   ...DEFAULT_FILTER,
   searchOpen: false,
-  /** 記事詳細へ移る直前の { field, limit, scrollY } 。記事詳細から戻ったときに使う */
+  /** 記事詳細へ移る直前の { tab, limit, scrollY } 。記事詳細から戻ったときに使う */
   saved: null,
   /** 分野タブの列の横のスクロール位置。タブを切り替えると画面を描き直すため、描き直す前の位置を覚える */
   tabsScrollLeft: 0,
@@ -20,20 +21,24 @@ const state = {
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * ニュース #/news/all、#/news/<分野ID>: 索引の記事を新しい順に並べ、号の日付ごとに区切る。
+ * ニュース #/news/all、#/news/<タブID>: 索引の記事を新しい順に並べ、号の日付ごとに区切る。
+ * タブは近い分野をまとめたもの (news-list.js の NEWS_TABS) 。
  * 「未読のみ」と検索のボタン、分野タブは固定ヘッダーに置く (戻り値の kdMasthead を app.js が差し込む) 。
  * 記事詳細から戻ったときは、表示していた件数とスクロール位置を戻す (kdScrollY) 。
  */
 export async function renderNews(ctx, route, nav) {
   const { index, fields } = ctx;
-  const field = route.field;
-  if (field !== ALL && !fields.fieldsById.has(field)) {
-    location.replace('#/news/all');
+  const tabId = route.newsTab;
+  const tab = tabId === ALL ? null : findNewsTab(tabId);
+  if (tabId !== ALL && !tab) {
+    // 分野 ID の URL (タブをまとめる前の形) は、その分野を入れたタブへ移す。どれにも当たらなければ「すべて」へ
+    location.replace(`#/news/${newsTabOfField(tabId)?.id ?? ALL}`);
     return h('p', { class: 'status' }, '読み込んでいます');
   }
+  const fieldIds = tab ? tab.fields : ALL;
 
   const today = jstDate();
-  const restore = nav.from === 'article' && state.saved?.field === field ? state.saved : null;
+  const restore = nav.from === 'article' && state.saved?.tab === tabId ? state.saved : null;
   state.saved = null;
 
   let limit = restore?.limit ?? PAGE_SIZE;
@@ -42,17 +47,18 @@ export async function renderNews(ctx, route, nav) {
   let listEl = null;
   let moreButton = null;
 
-  const fieldName = field === ALL ? null : fields.fieldsById.get(field).name;
   const content = h('div', { class: 'news-content' });
   const node = h('div', { class: 'news' },
-    h('h1', { class: 'visually-hidden' }, fieldName ? `${fieldName}のニュース` : 'すべてのニュース'),
+    h('h1', { class: 'visually-hidden' }, tab ? `${tab.label}のニュース` : 'すべてのニュース'),
+    // 分野タブでは、そのタブに入れた分野の名前を小さく示す
+    tab ? h('p', { class: 'news-tab-fields' }, tab.fields.map((id) => fields.fieldsById.get(id)?.name ?? id).join('、')) : null,
     content,
   );
-  node.dataset.title = fieldName ? `${fieldName}のニュース` : 'ニュース';
+  node.dataset.title = tab ? `${tab.label}のニュース` : 'ニュース';
 
   // 記事へ移る直前に、タブ・表示している件数・スクロール位置を覚える
   content.addEventListener('click', (event) => {
-    if (event.target.closest('.story-link')) state.saved = { field, limit: shown, scrollY: window.scrollY };
+    if (event.target.closest('.story-link')) state.saved = { tab: tabId, limit: shown, scrollY: window.scrollY };
   });
 
   // ---- 固定ヘッダーに置く「未読のみ」と検索 ----
@@ -139,7 +145,7 @@ export async function renderNews(ctx, route, nav) {
   const tabsNav = h('nav', { class: 'field-tabs', 'aria-label': '分野' }, scroller);
 
   function tabLink(id, label, division) {
-    const current = id === field;
+    const current = id === tabId;
     return h('a', {
       class: division ? `field-tab division-${division}` : 'field-tab',
       href: `#/news/${id}`,
@@ -163,10 +169,7 @@ export async function renderNews(ctx, route, nav) {
     tabLink(ALL, 'すべて', null),
     fields.divisions.map((d, i) => [
       i > 0 ? h('span', { class: 'field-tabs-sep', 'aria-hidden': 'true' }) : null,
-      fields.fields
-        .filter((f) => f.division === d.id)
-        .sort((a, b) => a.order - b.order)
-        .map((f) => tabLink(f.id, f.short, d.id)),
+      NEWS_TABS.filter((t) => t.division === d.id).map((t) => tabLink(t.id, t.label, d.id)),
     ]),
   );
 
@@ -212,7 +215,7 @@ export async function renderNews(ctx, route, nav) {
   }
 
   function draw() {
-    const result = listArticles(index, field, state, ctx.progress.readIds);
+    const result = listArticles(index, fieldIds, state, ctx.progress.readIds);
     items = result.items;
     shown = Math.min(limit, items.length);
     const filtered = isFiltered(state);
@@ -220,7 +223,7 @@ export async function renderNews(ctx, route, nav) {
 
     let body;
     if (result.total === 0) {
-      body = h('p', { class: 'news-empty' }, field === ALL ? 'まだ記事がありません。毎朝6時台に、その日の号が届きます。' : 'この分野の記事はまだありません');
+      body = h('p', { class: 'news-empty' }, tabId === ALL ? 'まだ記事がありません。毎朝6時台に、その日の号が届きます。' : 'この分野の記事はまだありません');
     } else if (items.length === 0) {
       body = h('div', { class: 'news-empty' }, h('p', {}, '条件に合う記事がない。'), clearButton());
     } else {
@@ -232,7 +235,7 @@ export async function renderNews(ctx, route, nav) {
     }
 
     setChildren(content,
-      field === ALL && !searching ? topBlock() : null,
+      tabId === ALL && !searching ? topBlock() : null,
       filtered && result.total > 0
         ? h('p', { class: 'news-count', role: 'status' }, `条件に合う記事 ${items.length}件`, clearButton())
         : null,

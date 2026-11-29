@@ -178,7 +178,7 @@
 
 ## 4. 分野マスタ `docs/data/fields.json`
 
-区分と分野の一覧。`config/selection-criteria.md` の見出しと対応する。分野を増やすときは、このファイルと選定基準の両方を更新する。
+区分と分野の一覧。`config/selection-criteria.md` の見出しと対応する。分野を増やすときは、このファイルと選定基準の両方を更新する。ニュース画面の分野タブ (`docs/assets/news-list.js` の `NEWS_TABS`) にも、その分野を入れる。
 
 分野 ID は一度使ったら変えない。過去の日次ファイルと索引がこの ID を使っており、統計もこれをもとに計算するため。
 
