@@ -335,7 +335,7 @@ a {
 /* 今日: トップ記事と記事の一覧。行は画面幅いっぱいに取り、1px の罫線で区切る。
    新聞社のアプリで写真を置く位置に、分野のイラストを区分の色で置く */
 
-:root:is([data-route="today"], [data-route="article"]) body {
+:root:is([data-route="today"], [data-route="article"], [data-route="archive"]) body {
   background: var(--paper);
   color: var(--text);
 }
@@ -475,6 +475,22 @@ a {
 
 .story-meta {
   grid-column: 1 / -1;
+}
+
+/* 幅に余裕があるときは、発信元の行を見出しのすぐ下に置き、イラストは右の列に縦に並べる */
+@media (min-width: 40rem) {
+  .story > .story-thumb {
+    grid-row: 1 / span 3;
+  }
+
+  .story-link {
+    align-self: start;
+  }
+
+  .story-meta,
+  .story-lead {
+    grid-column: 1;
+  }
 }
 
 .story-link {
@@ -727,18 +743,6 @@ a {
   stroke-width: 4.5;
 }
 
-.thumb {
-  position: relative;
-  display: block;
-  flex: none;
-  width: 3.75rem;
-  height: 3.75rem;
-  padding: 0.55rem;
-  border-radius: 12px;
-  background: var(--accent-tint);
-  color: var(--accent);
-}
-
 .division-head {
   display: flex;
   align-items: baseline;
@@ -767,100 +771,7 @@ a {
   font-weight: 700;
 }
 
-.card-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.card {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  gap: 0.9rem;
-  padding: 1rem 1rem 1.05rem;
-}
-
-.card.is-read .card-title {
-  color: var(--ink-soft);
-}
-
-.card + .card {
-  border-top: 1px solid var(--rule);
-}
-
-.card:hover {
-  background: color-mix(in srgb, var(--accent-tint) 55%, var(--surface));
-}
-
-.card-link {
-  display: block;
-  text-decoration: none;
-}
-
-.card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.card-link:focus-visible {
-  outline: none;
-}
-
-.card:has(.card-link:focus-visible) {
-  outline: 2px solid var(--focus);
-  outline-offset: -2px;
-}
-
-.card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.6rem;
-  font-size: var(--fs-sm);
-  line-height: 1.6;
-  color: var(--ink-faint);
-}
-
-.field-tag {
-  padding: 0 0.45rem;
-  border-radius: 4px;
-  background: var(--accent-tint);
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.recommend-tag {
-  padding: 0 0.45rem;
-  border: 1px solid var(--accent);
-  border-radius: 4px;
-  color: var(--accent);
-}
-
-.card-title {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  line-height: 1.6;
-}
-
-.card-why {
-  display: block;
-  margin-top: 0.25rem;
-  font-size: 0.875rem;
-  line-height: 1.7;
-  color: var(--ink-soft);
-}
-
-/* 既読の印: サムネイルの角に「済」の朱印を押す */
+/* 既読の印: 記事詳細の「読んだ」の欄に「済」の朱印を押す */
 
 .seal {
   position: absolute;
@@ -1901,6 +1812,12 @@ a {
 
 /* 過去 */
 
+.archive .page-title {
+  margin: 0.25rem 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
 .archive-filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* 分野の選択肢の長い名前で幅が広がらないようにする */
@@ -1923,55 +1840,100 @@ a {
   color: var(--ink-faint);
 }
 
-.archive-day {
-  margin-top: 1.25rem;
+/* 区分の切り替え: 新聞社のアプリの面の切り替えのように、選んだ項目に下線を引く */
+.archive .segmented {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
 }
 
-.archive-day-head {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin-bottom: 0.5rem;
-  font-family: var(--font-serif);
-  font-size: 1.0625rem;
-  font-weight: 600;
+.archive .segment span {
+  padding: 0.6rem 0.5rem 0.55rem;
+  border-radius: 0;
+  color: var(--text-3);
+  font-size: 0.9375rem;
 }
 
-.archive-day-head .count {
-  margin-left: auto;
-  font-family: var(--font-sans);
+.archive .segment input:checked + span {
+  background: none;
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--text);
+}
+
+.search-field {
+  position: relative;
+  display: block;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.archive .search-input,
+.archive .select {
+  border-color: var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--text);
+}
+
+.archive .search-input {
+  padding-left: 2.5rem;
+}
+
+.archive .check {
+  color: var(--text-2);
+}
+
+.archive .check input {
+  accent-color: var(--text);
+}
+
+.archive .archive-count {
+  margin-top: 0.75rem;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+}
+
+.archive .text-button {
+  color: var(--accent-main);
   font-size: var(--fs-sm);
-  font-weight: 400;
-  color: var(--ink-faint);
 }
 
-/* 区分が混ざるので、一覧の枠ではなくカードごとに区分の色の線を引く */
-.archive .card-list {
-  border-left-width: 1px;
-}
-
-.archive .card {
-  box-shadow: inset 3px 0 0 var(--accent);
+.archive-day {
+  margin-top: 1.75rem;
 }
 
 .archive-empty {
   margin-top: 1.5rem;
-  padding: 1.5rem 1rem;
-  border: 1px dashed var(--rule-strong);
-  border-radius: var(--radius);
-  color: var(--ink-soft);
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
   text-align: center;
 }
 
 .more-button {
   display: block;
   width: 100%;
-  margin-top: 1.25rem;
+  min-height: 3rem;
+  margin-top: 1.5rem;
   padding: 0.7rem 1rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--text);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -2082,16 +2044,10 @@ a {
 }
 
 @media (max-width: 22.5rem) {
-  .card {
-    gap: 0.75rem;
-    padding-inline: 0.85rem;
-  }
-
-  .card .thumb {
-    width: 3rem;
-    height: 3rem;
-    padding: 0.45rem;
-    border-radius: 10px;
+  .story-thumb {
+    width: 4rem;
+    height: 4rem;
+    padding: 0.65rem;
   }
 }
 

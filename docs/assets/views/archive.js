@@ -1,6 +1,6 @@
 import { h, setChildren } from '../dom.js';
 import { jstDate, formatDayLabel } from '../dates.js';
-import { articleCard } from '../components/card.js';
+import { storyItem } from '../components/story.js';
 import { DEFAULT_FILTER, filterArchive, isFiltered } from '../archive-filter.js';
 
 /** 一度に表示する日数。「さらに表示」で同じ日数ずつ増やす */
@@ -62,7 +62,8 @@ export async function renderArchive(ctx) {
     e.preventDefault();
     search.blur();
   } },
-    search,
+    // 検索欄の虫眼鏡は、下部のタブのアイコンと同じく線の太さ 1.6 で描く
+    h('label', { class: 'search-field' }, searchIcon(), search),
     h('fieldset', { class: 'segmented' },
       h('legend', { class: 'visually-hidden' }, '区分'),
       divisionRadios,
@@ -148,14 +149,28 @@ function daySection(ctx, day, articles, filtered) {
   const headId = `archive-${day.date}`;
   const all = day.articles.length;
   return h('section', { class: 'archive-day', 'aria-labelledby': headId },
-    h('h2', { class: 'archive-day-head', id: headId },
+    h('h2', { class: 'section-rule', id: headId },
       h('span', {}, `${dayLabel(day.date)}の号`),
-      h('span', { class: 'count' }, filtered && articles.length !== all ? `${articles.length} / ${all}件` : `${all}件`),
+      h('span', { class: 'section-rule-count' }, filtered && articles.length !== all ? `${articles.length} / ${all}件` : `${all}件`),
     ),
-    h('ul', { class: 'card-list' },
-      articles.map((a) => articleCard(a, { ...ctx.fields, read: ctx.isRead(a.id), recommended: ctx.isRecommended(a) })),
+    // 「今日」と同じ行で並べる。索引には出典がないので、発信元と公表日は出ない
+    h('ul', { class: 'story-list' },
+      articles.map((a) => storyItem(a, { ...ctx.fields, read: ctx.isRead(a.id), recommended: ctx.isRecommended(a) })),
     ),
   );
+}
+
+function searchIcon() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'search-icon');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [tag, attrs] of [['circle', { cx: 10.5, cy: 10.5, r: 6 }], ['path', { d: 'M15 15l4.5 4.5' }]]) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    svg.append(el);
+  }
+  return svg;
 }
 
 /** 今年の日付は「11月29日 (日)」、ほかの年は年を付ける */
