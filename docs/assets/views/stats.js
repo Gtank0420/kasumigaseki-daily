@@ -77,6 +77,8 @@ function weakFieldsBox(ctx) {
           h('p', { class: 'weak-division' }, `${division.label} ${division.short}`),
           h('p', { class: 'weak-text' }, '次は', h('strong', {}, field.name), 'を読むと伸びる'),
           h('p', { class: 'weak-meta' }, `Lv.${field.level}・${num(field.xp)} XP`),
+          // ニュース画面のその分野のタブへ移る
+          h('a', { class: 'weak-link', href: `#/news/${encodeURIComponent(field.id)}` }, `${field.name}の記事を見る`),
           pick ? h('a', { class: 'weak-link', href: `#/article/${encodeURIComponent(pick.id)}` }, `最新の号の記事: ${pick.title}`) : null,
         ),
         h('span', { class: 'story-thumb', 'aria-hidden': 'true' }, fieldIcon(field.id)),
