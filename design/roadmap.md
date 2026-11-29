@@ -85,15 +85,25 @@ claude.ai/code/routines で新しいタスクを作る。
 
 - 名前: Kasumigaseki Daily 朝刊
 - リポジトリ: `kasumigaseki-daily`
-- 権限: Permissions で「Allow unrestricted branch pushes」を有効にする。初期設定では `claude/` で始まるブランチにしかプッシュできず、main へのプッシュが失敗する
-- スケジュール: 毎日 6:07 (日本時間) 。ちょうどの時刻は開始が遅れることがあるため少しずらす
-- クラウド環境: ネットワーク設定を Custom にし、`config/sources.md` 末尾のドメインを許可する
-- コネクタ: 不要なものは外す
+- スケジュール: 毎日 6:07 (日本時間) 。ちょうどの時刻は開始が遅れることがあるため少しずらす。cron 式で書く場合は時刻が UTC になるため、`7 21 * * *` にする
+- プッシュ先: プロンプトで main を指定する。指定しないと `claude/` で始まるブランチにプッシュされる。プッシュ先を制限したいときは、定期タスクの画面ではなく GitHub のブランチ保護で設定する。main にブランチ保護を付けると、プッシュが拒否されることがある
+- クラウド環境: Trigger の下の Cloud environment か、Advanced settings > General から環境の設定を開き、次のようにする
+  - Network access: Limited にし、Allow package managers はチェックしたままにする。Allowed domains に `config/sources.md` 末尾のドメインを貼る
+  - Network secrets: 設定しない。API キーを使う処理がないため
+  - Setup script: 空のままにする。Node.js と Python は最初から入っている
+  - Environment variables: `TZ=Asia/Tokyo` を入れる。`generated_at` やコミットの時刻を日本時間にするため
+- コネクタ: Advanced settings の Connectors で、不要なものは外す
 - プロンプト:
 
 ```
-リポジトリの prompts/daily-routine.md を読み、その手順に従って本日分のニュースを生成し、main ブランチにコミットしてプッシュしてください。途中で質問せず、最後まで自分の判断で進めてください。
+リポジトリの prompts/daily-routine.md を読み、その手順に従って、日本時間の今日の分のニュースを生成してください。
+
+- コミットは main ブランチに入れ、git push origin HEAD:main で main にプッシュしてください。claude/ で始まるブランチにはプッシュしないでください
+- 途中で質問せず、最後まで自分の判断で進めてください
+- 終わったら、作った記事の件数、読めなかった情報源、プッシュの結果を短く報告してください
 ```
+
+WebFetch と WebSearch が Limited の制限を受けるかは、ドキュメントに書かれていない。`sources[].access` に `unavailable` が多い場合は、Network access を Full にすることを考える。
 
 登録後に「Run now」で一度実行し、サイトに反映されることを確かめる。あわせて、Phase 6 で試せなかった次の点を確かめる。
 - 一次情報が読めているか。`sources[].access` が `unavailable` ばかりなら、ネットワーク設定を見直す
