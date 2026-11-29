@@ -6,8 +6,8 @@ export const THEMES = [
   { id: 'dark', label: 'ダーク' },
 ];
 
-// index.html の theme-color と同じ値 (style.css の --bg)
-const THEME_COLORS = { light: '#f2f4f6', dark: '#14191f' };
+// index.html の theme-color と同じ値 (style.css の --paper)
+const THEME_COLORS = { light: '#ffffff', dark: '#111111' };
 
 /** テーマを当てる。auto (または知らない値) なら端末の設定に従う */
 export function applyTheme(theme) {

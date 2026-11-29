@@ -33,10 +33,10 @@ function themeSection() {
           if (!saveSettings({ theme: t.id })) showToast('設定を保存できなかった。このページを閉じると元に戻る。');
         },
       }),
-      h('span', {}, t.label),
+      h('span', {}, themeIcon(t.id), t.label),
     ));
   return h('section', { class: 'settings-section', 'aria-labelledby': 'theme-head' },
-    h('h2', { class: 'section-head', id: 'theme-head' }, '表示テーマ'),
+    h('h2', { class: 'section-rule', id: 'theme-head' }, '表示テーマ'),
     h('fieldset', { class: 'segmented' },
       h('legend', { class: 'visually-hidden' }, '表示テーマ'),
       radios,
@@ -146,7 +146,7 @@ function readsSection(ctx) {
   drawClear(false);
 
   return h('section', { class: 'settings-section', 'aria-labelledby': 'reads-head' },
-    h('h2', { class: 'section-head', id: 'reads-head' }, '既読データ'),
+    h('h2', { class: 'section-rule', id: 'reads-head' }, '既読データ'),
     summary,
     isSample ? h('p', { class: 'settings-note' }, 'サンプルを表示している間は、サンプル用の既読データを扱う。本番の既読データには触れない。') : null,
     h('p', { class: 'settings-note' }, '既読データはこのブラウザの中にだけ保存される。スマホと PC の間で記録を移すときは、ファイルに書き出し、移したい先のブラウザで読み込む。'),
@@ -165,6 +165,30 @@ function readsSection(ctx) {
     clearArea,
     clearResult,
   );
+}
+
+/**
+ * 表示テーマのアイコン (自動は半分を塗った円、ライトは太陽、ダークは月) 。
+ * 下部のタブのアイコンと同じく 24×24 で、線の太さは style.css の .theme-icon で 1.6 にそろえる
+ */
+const THEME_ICONS = {
+  auto: [['circle', { cx: 12, cy: 12, r: 7.5 }], ['path', { d: 'M12 4.5a7.5 7.5 0 0 1 0 15z', class: 'theme-icon-fill' }]],
+  light: [['circle', { cx: 12, cy: 12, r: 3.5 }], ['path', { d: 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4' }]],
+  dark: [['path', { d: 'M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z' }]],
+};
+
+function themeIcon(id) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'theme-icon');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [tag, attrs] of THEME_ICONS[id] ?? []) {
+    const el = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    svg.append(el);
+  }
+  return svg;
 }
 
 /** 操作の結果を出す欄 */
