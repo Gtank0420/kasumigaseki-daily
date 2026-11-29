@@ -52,7 +52,7 @@ docs/        GitHub Pages で公開するサイト本体
 python3 -m http.server 8000 -d docs
 ```
 
-サンプルデータで確認するときは `http://localhost:8000/?sample=1` を開く。テストは `node --test tests/` で実行する。
+サンプルデータで確認するときは `http://localhost:8000/?sample=1` を開く。テストは `node --test` で実行する (`tests/` の `*.test.mjs` を自動で探す) 。
 
 ## データのルール
 

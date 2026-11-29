@@ -53,6 +53,9 @@ docs/
       placeholder.js    まだ作っていない画面の仮の表示
     components/
       radar.js          SVG のレーダーチャート
+      bars.js           SVG の棒グラフ (最近30日の既読数)
+      level.js          経験値バー、「今日」の上部のレベル表示、既読にしたときの演出
+      toast.js          画面の下に短く出す通知
       card.js           記事カード、分野のサムネイル、既読の印
       stage.js          政策の段階の進行表示と法令の階層
       illustrations.js  分野のイラスト (15分野) と「今日」の挿絵。すべて自作の SVG
@@ -176,5 +179,5 @@ docs/
 
 ## テスト
 
-- 計算部分のテストはリポジトリ直下の `tests/` に置き、`node --test tests/` で実行する (Node.js の標準機能だけを使う)
+- 計算部分のテストはリポジトリ直下の `tests/` に `*.test.mjs` の名前で置き、`node --test` で実行する (Node.js の標準機能だけを使う) 。Node.js 24 では `node --test tests/` のようにディレクトリを渡すとテストを実行できないため、引数は付けない
 - テストできるよう、`progress.js` は DOM と localStorage に触れない関数だけで書く。既読データと索引は引数で受け取る

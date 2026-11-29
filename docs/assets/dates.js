@@ -16,6 +16,12 @@ export function jstDate(date = new Date()) {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
+/** Date を日本時間の ISO 8601 (+09:00 付き、秒まで) にする。例: 2026-11-30T07:42:10+09:00 */
+export function jstIsoString(date = new Date()) {
+  const shifted = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  return `${shifted.toISOString().slice(0, 19)}+09:00`;
+}
+
 /** YYYY-MM-DD に日数を足す (負の数で引く) */
 export function addDays(ymd, days) {
   const [y, m, d] = ymd.split('-').map(Number);
