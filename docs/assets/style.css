@@ -1,26 +1,18 @@
 /* Kasumigaseki Daily
    新聞社のニュースアプリを下敷きにする。影、色付きの左線、色を敷いたタグは使わない。
    朱は記事詳細の「読んだ」の印と、既読データを消す操作・エラーの表示にだけ使う。
-   画面は新しい色 (--paper、--text、--line など) で描く。--bg、--ink などの古い色は、通知と一部の部品に残っている。 */
+   色は白・黒・グレー (--paper、--text、--line など) を基本にし、区分の色 (--ict、--gov) はイラスト、分野名、図にだけ使う。 */
 
 :root {
-  --bg: #f2f4f6;
-  --surface: #ffffff;
-  --ink: #1b2430;
-  --ink-soft: #4a5563;
-  --ink-faint: #677080;
-  --rule: #dde2e8;
-  --rule-strong: #b6bec8;
+  /* 区分の色。.division-ict と .division-gov が --accent と --accent-tint に当てる */
   --ict: #1f4e79;
   --ict-tint: #e5edf5;
   --gov: #4f5f22;
   --gov-tint: #edf0e0;
   --seal: #c0392b;
   --focus: #2f6fb0;
-  --sun: #f0ae47;
 
-  /* 「今日」とヘッダー・タブの色。白・黒・グレーを基本にし、イラストと分野名だけを区分の色 (--accent) で塗る。
-     --accent-main は区分の色がない所の予備 */
+  /* 地と文字と罫線の色。--accent-main は区分の色がない所 (「条件をクリア」など) に使う */
   --paper: #ffffff;
   --text: #111111;
   --text-2: #4d4d4d;
@@ -35,11 +27,7 @@
   --fs-xs: 0.75rem;
   --fs-sm: 0.8125rem;
   --fs-body: 1rem;
-  --fs-md: 1.1875rem;
-  --fs-lg: 1.4375rem;
-  --fs-xl: 1.75rem;
 
-  --radius: 10px;
   --tabbar-h: 3.5rem;
   --page-w: 40rem;
 
@@ -48,20 +36,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #14191f;
-    --surface: #1c232b;
-    --ink: #e3e7ec;
-    --ink-soft: #b3bcc6;
-    --ink-faint: #8f9aa6;
-    --rule: #2b343e;
-    --rule-strong: #4a5562;
     --ict: #8fb5dc;
     --ict-tint: #1f2c39;
     --gov: #b6c47f;
     --gov-tint: #262c1c;
     --seal: #e46a5f;
     --focus: #8fb5dc;
-    --sun: #d69a45;
 
     --paper: #111111;
     --text: #ececec;
@@ -75,20 +55,12 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #14191f;
-  --surface: #1c232b;
-  --ink: #e3e7ec;
-  --ink-soft: #b3bcc6;
-  --ink-faint: #8f9aa6;
-  --rule: #2b343e;
-  --rule-strong: #4a5562;
   --ict: #8fb5dc;
   --ict-tint: #1f2c39;
   --gov: #b6c47f;
   --gov-tint: #262c1c;
   --seal: #e46a5f;
   --focus: #8fb5dc;
-  --sun: #d69a45;
 
   --paper: #111111;
   --text: #ececec;
@@ -718,7 +690,7 @@ a {
 }
 
 .ill .f {
-  fill: var(--surface);
+  fill: var(--paper);
 }
 
 .ill .s {
@@ -742,7 +714,7 @@ a {
 
 .ill .w {
   fill: none;
-  stroke: var(--surface);
+  stroke: var(--paper);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -754,36 +726,21 @@ a {
   stroke-width: 4.5;
 }
 
-.division-head .count {
-  margin-left: auto;
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  font-weight: 400;
-  color: var(--ink-faint);
-}
-
-.division-label {
-  color: var(--accent);
-  font-weight: 700;
-}
-
 /* 既読の印: 記事詳細の「読んだ」の欄に「済」の朱印を押す */
 
 .seal {
-  position: absolute;
-  right: -0.55rem;
-  bottom: -0.55rem;
   display: grid;
+  flex: none;
   place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 2px solid var(--seal);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 3.2px var(--seal);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3.4px var(--seal);
   color: var(--seal);
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 700;
   line-height: 1;
   transform: rotate(-12deg);
@@ -794,17 +751,17 @@ a {
   flex-wrap: wrap;
   gap: 0.1rem 0.75rem;
   margin-top: 0.2rem;
+  color: var(--text-3);
   font-size: var(--fs-sm);
-  color: var(--ink-faint);
 }
 
 .material-focus-label,
 .laws-label {
   display: inline-block;
   margin-right: 0.6rem;
+  color: var(--text-3);
   font-size: var(--fs-sm);
   font-weight: 700;
-  color: var(--ink-faint);
 }
 
 /* 記事詳細: 「今日」と同じく白地に罫線で区切る。区分の色はイラスト、区分名、小見出し、図にだけ使う */
@@ -1234,16 +1191,6 @@ a {
   min-width: 0;
 }
 
-.read-status .seal {
-  position: static;
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  background: var(--paper);
-  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3.4px var(--seal);
-  font-size: 1.2rem;
-}
-
 .read-status-text {
   display: grid;
   line-height: 1.5;
@@ -1298,14 +1245,15 @@ a {
   }
 }
 
-/* 通知 */
+/* 通知: 新聞社のアプリのスナックバーのように、タブの上に地の色を反転した帯を出す。影は付けない */
 
 .toast-region {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--tabbar-h) + 0.9rem + env(safe-area-inset-bottom));
+  bottom: calc(var(--tabbar-h) + 0.75rem + env(safe-area-inset-bottom));
   z-index: 30;
   width: max-content;
+  min-width: min(18rem, calc(100% - 2rem));
   max-width: calc(100% - 2rem);
   transform: translateX(-50%);
   pointer-events: none;
@@ -1313,12 +1261,11 @@ a {
 
 .toast {
   display: grid;
-  gap: 0.15rem;
-  padding: 0.6rem 1.1rem;
-  border-radius: 12px;
-  background: var(--ink);
-  color: var(--bg);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  gap: 0.2rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--paper);
   font-size: 0.9375rem;
   line-height: 1.5;
   text-align: center;
@@ -1335,23 +1282,24 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
 }
 
 .toast-xp {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
+/* 「レベルアップ」の印: 色を敷かず、細い枠で囲む */
 .toast-badge {
   padding: 0.05rem 0.5rem;
-  border-radius: 4px;
-  background: var(--sun);
-  color: #1b2430;
+  border: 1px solid currentColor;
+  border-radius: 3px;
   font-size: var(--fs-xs);
   font-weight: 700;
+  letter-spacing: 0.05em;
 }
 
 .toast-line {
@@ -1360,7 +1308,7 @@ a {
 }
 
 .toast-warn {
-  opacity: 0.8;
+  opacity: 0.75;
 }
 
 @keyframes toast-in {
@@ -1871,8 +1819,8 @@ a {
   align-items: baseline;
   gap: 0.25rem 0.75rem;
   margin-top: 0.9rem;
+  color: var(--text-3);
   font-size: var(--fs-sm);
-  color: var(--ink-faint);
 }
 
 /* 区分の切り替え: 新聞社のアプリの面の切り替えのように、選んだ項目に下線を引く */
