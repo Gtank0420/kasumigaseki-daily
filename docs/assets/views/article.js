@@ -3,6 +3,7 @@ import { findIndexArticle, loadDaily } from '../data.js';
 import { dateOfArticleId, formatDayLabel, formatFullDate, formatDateTime } from '../dates.js';
 import { EXPLAINER_SECTIONS, SOURCE_GROUPS, SOURCE_KIND_LABELS, ACCESS_LABELS } from '../labels.js';
 import { policyStage, legalBasis } from '../components/stage.js';
+import { thumbnail } from '../components/card.js';
 
 /** 記事詳細 #/article/<記事ID> */
 export async function renderArticle(ctx, route, nav) {
@@ -22,10 +23,13 @@ export async function renderArticle(ctx, route, nav) {
   const node = h('article', { class: `article division-${article.division}` },
     backButton(nav),
     h('header', { class: 'article-head' },
-      h('p', { class: 'article-meta' },
-        h('span', { class: 'division-label' }, division?.label ?? article.division),
-        h('span', { class: 'field-tag' }, field?.name ?? article.field),
-        h('span', { class: 'minutes' }, `${article.read_minutes}分`),
+      h('div', { class: 'article-banner' },
+        thumbnail(article.field),
+        h('p', { class: 'article-meta' },
+          h('span', { class: 'division-label' }, `${division?.label ?? article.division} ${division?.short ?? ''}`),
+          h('span', { class: 'field-name' }, field?.name ?? article.field),
+          h('span', { class: 'minutes' }, `読了の目安 ${article.read_minutes}分`),
+        ),
       ),
       h('h1', { class: 'article-title' }, article.title),
       h('p', { class: 'why' }, h('span', { class: 'why-label' }, 'なぜ重要か'), article.why_important),

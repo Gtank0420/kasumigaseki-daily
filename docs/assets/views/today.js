@@ -2,6 +2,7 @@ import { h, externalLink } from '../dom.js';
 import { findDay, loadDaily } from '../data.js';
 import { jstDate, addDays, formatDayLabel } from '../dates.js';
 import { articleCard } from '../components/card.js';
+import { skyline } from '../components/illustrations.js';
 
 /** 今日 #/today: 最新の号を表示する */
 export async function renderToday(ctx) {
@@ -17,8 +18,14 @@ export async function renderToday(ctx) {
   const daily = await loadDaily(day);
   const today = jstDate();
 
-  const head = h('header', { class: 'issue-head' },
+  const hero = h('div', { class: 'hero' },
     h('h1', { class: 'issue-date' }, `${formatDayLabel(daily.date)}の号`),
+    h('p', { class: 'issue-count' }, `${daily.articles.length}件のニュース`),
+  );
+  hero.append(skyline());
+
+  const head = h('header', { class: 'issue-head' },
+    hero,
     daily.date !== today
       ? h('p', { class: 'issue-stale' }, '今日の号はまだ届いていません。届くまでは、この号が最新です。')
       : null,
