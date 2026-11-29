@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "latest": "2026-11-29",
   "last_generated_at": "2026-11-29T22:15:11+09:00",
   "days": [
@@ -15,6 +15,8 @@
           "division": "ict",
           "field": "ict-ai-infra",
           "title": "AI法の見直しで、高性能AIの提供者に安全確保措置と重大事故の報告を義務付ける案を有識者会議がまとめる",
+          "why_important": "罰則のないAI法に、初めて罰則で裏付けた義務を入れる方向が示された",
+          "publisher": "内閣府 人工知能戦略専門調査会 制度の在り方検討ワーキンググループ",
           "read_minutes": 9
         },
         {
@@ -22,6 +24,8 @@
           "division": "ict",
           "field": "ict-telecom",
           "title": "光ファイバの接続料とブロードバンドのユニバーサルサービス交付金の「二重回収」を防ぐ方式を、審議会のワーキンググループが議論",
+          "why_important": "交付金と接続料の組み合わせ方で、条件不利地域に他の事業者が参入できるかが変わる",
+          "publisher": "総務省 情報通信審議会 電気通信事業政策部会 接続政策委員会",
           "read_minutes": 8
         },
         {
@@ -29,6 +33,8 @@
           "division": "ict",
           "field": "ict-spectrum",
           "title": "無線局の免許手続の電子申請義務を基幹放送局の免許人に広げる省令案、総務省が意見募集",
+          "why_important": "電波行政の手続のデジタル化を段階的に広げる措置で、放送事業者の実務も変わる",
+          "publisher": "総務省 総合通信基盤局 電波部 電波政策課",
           "read_minutes": 5
         },
         {
@@ -36,6 +42,8 @@
           "division": "gov",
           "field": "gov-politics",
           "title": "会期末まで2週間、消費税減税法案と衆院定数削減法案の審議日程が詰まる",
+          "why_important": "重要法案の成否と会期延長の判断が、政権の求心力と国会運営を左右する",
+          "publisher": "時事通信 (Yahoo!ニュースに掲載)",
           "read_minutes": 5
         },
         {
@@ -43,6 +51,8 @@
           "division": "gov",
           "field": "gov-mic-other",
           "title": "政府が副首都指定の「基本的考え方」を決定、2028年4月ごろの運用開始を想定",
+          "why_important": "副首都の指定は、首都機能のバックアップと大都市制度の見直しにつながる",
+          "publisher": "内閣官房 国家社会機能継続性確保施策・副首都整備推進本部",
           "read_minutes": 5
         },
         {
@@ -50,6 +60,8 @@
           "division": "gov",
           "field": "gov-economy",
           "title": "11月の東京都区部の消費者物価、生鮮食品を除く総合で2.9%上昇 電気代と都市ガス代の伸びが拡大",
+          "why_important": "全国の物価の先行指標で、電気代とガス代の上昇が物価の伸びを広げた",
+          "publisher": "総務省 統計局",
           "read_minutes": 3
         }
       ],

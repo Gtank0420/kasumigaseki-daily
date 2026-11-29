@@ -57,7 +57,9 @@
 
 ## 4. 索引と履歴を更新する
 
-- `docs/data/index.json`: `days` の先頭に今日の項目を追加し、`latest` と `last_generated_at` を更新する。今日の項目の `generated_at`、`updated_at`、`weekly_materials` は、日次ファイルと同じ値にする
+- `docs/data/index.json`: `days` の先頭に今日の項目を追加し、`latest` と `last_generated_at` を更新する。今日の項目の `generated_at`、`updated_at`、`headline`、`weekly_materials` は、日次ファイルと同じ値にする
+  - `articles` には各記事の `id`、`division`、`field`、`title`、`why_important`、`read_minutes` を日次ファイルと同じ値で写し、`publisher` に出典の1件目の発信元 (`sources[0].publisher`) を入れる。ニュース画面の一覧はこの索引だけで描く
+  - `schema_version` は `design/data-schema.md` の現在の値 (2) にする
 - `docs/data/history.json`: 今日の記事を `items` に、今日の資料を `materials` に追加し、どちらも90日より古い項目を削除する
 
 ## 5. 確認する

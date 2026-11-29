@@ -1,4 +1,4 @@
-// データ (fields.json、index.json、history.json、daily/*.json) を、design/data-schema.md の「7. 検証」に沿って確かめる。
+// データ (fields.json、index.json、history.json、daily/*.json) を、design/data-schema.md の「8. 検証」に沿って確かめる。
 // Node.js の標準機能だけで書く。
 //
 // 使い方:
@@ -14,7 +14,7 @@ import { POLICY_STAGES, LEGAL_LEVELS, EXPLAINER_SECTIONS, SOURCE_KIND_LABELS, AC
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const DEFAULT_DIR = join(ROOT, 'docs', 'data');
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 const STAGE_VALUES = [...POLICY_STAGES.map((s) => s.id), 'other'];
 const LEVEL_VALUES = LEGAL_LEVELS.map((l) => l.id);
 const EXPLAINER_KEYS = EXPLAINER_SECTIONS.map((s) => s.key);
@@ -385,6 +385,8 @@ function validateIndex(r, file, data, ctx) {
         if (!object(r, file, p, a)) return;
         field(r, file, p, a, 'id', is.articleId);
         field(r, file, p, a, 'title', is.str);
+        field(r, file, p, a, 'why_important', is.str);
+        field(r, file, p, a, 'publisher', is.str);
         field(r, file, p, a, 'read_minutes', is.positive);
         if (field(r, file, p, a, 'division', is.str) && ctx.fields.divisions.size > 0 && !ctx.fields.divisions.has(a.division)) {
           r.error(file, at(p, 'division'), `区分「${a.division}」が fields.json にない`);
@@ -429,9 +431,12 @@ function validateIndex(r, file, data, ctx) {
           r.error(file, at(at(at(path, 'articles'), j), 'id'), `日次ファイルの ${j + 1}件目の ID (${d.id}) と一致させる`);
           continue;
         }
-        for (const key of ['division', 'field', 'title', 'read_minutes']) {
+        for (const key of ['division', 'field', 'title', 'why_important', 'read_minutes']) {
           if (a[key] !== d[key]) r.error(file, at(at(at(path, 'articles'), j), key), `日次ファイルの記事と一致させる (日次ファイル: ${JSON.stringify(d[key])})`);
         }
+        // 一覧に発信元を出すため、出典の1件目の発信元を索引に写す
+        const publisher = Array.isArray(d.sources) ? d.sources[0]?.publisher : undefined;
+        if (a.publisher !== publisher) r.error(file, at(at(at(path, 'articles'), j), 'publisher'), `日次ファイルの記事の sources[0].publisher と一致させる (日次ファイル: ${JSON.stringify(publisher)})`);
       }
     }
   });

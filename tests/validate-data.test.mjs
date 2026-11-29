@@ -66,6 +66,16 @@ test('必須項目がない', () => {
   assertBroken((d) => { d.daily[D28].generated_at = '2026-11-28T06:25:12Z'; }, /generated_at: \+09:00 付きの日時/);
 });
 
+test('index.json の記事に why_important と publisher がない', () => {
+  assertBroken((d) => { delete d.index.days[1].articles[0].why_important; }, /index\.json days\[1\]\.articles\[0\]\.why_important: 必須項目がない/);
+  assertBroken((d) => { delete d.index.days[1].articles[0].publisher; }, /index\.json days\[1\]\.articles\[0\]\.publisher: 必須項目がない/);
+});
+
+test('schema_version が 2 でない', () => {
+  assertBroken((d) => { d.index.schema_version = 1; }, /index\.json schema_version: 2 にする/);
+  assertBroken((d) => { d.daily[D28].schema_version = 1; }, /daily\/2026-11-28\.json schema_version: 2 にする/);
+});
+
 test('explainer のキーが欠けている。区分②の background・points・next が null', () => {
   assertBroken((d) => { delete d.daily[D28].articles[0].explainer.media_tone; }, /explainer\.media_tone: 項目がない/);
   assertBroken((d) => { d.daily[D28].articles[2].explainer.points = null; }, /articles\[2\]\.explainer\.points: 区分②では null にしない/);
@@ -123,6 +133,8 @@ test('index.json と日次ファイルが合わない', () => {
   assertBroken((d) => { d.index.days[1].updated_at = null; }, /days\[1\]\.updated_at: 日次ファイルと一致させる/);
   assertBroken((d) => { d.index.days[0].weekly_materials = [{ title: 'x', publisher: 'y', url: 'https://example.com/', why: 'z' }]; }, /days\[0\]\.weekly_materials: 日次ファイルの weekly_materials と同じ内容/);
   assertBroken((d) => { d.index.days[1].articles[0].title = '別の見出し'; }, /days\[1\]\.articles\[0\]\.title: 日次ファイルの記事と一致させる/);
+  assertBroken((d) => { d.index.days[1].articles[0].why_important = '別の理由'; }, /days\[1\]\.articles\[0\]\.why_important: 日次ファイルの記事と一致させる/);
+  assertBroken((d) => { d.index.days[1].articles[0].publisher = '別の発信元'; }, /days\[1\]\.articles\[0\]\.publisher: 日次ファイルの記事の sources\[0\]\.publisher と一致させる/);
   assertBroken((d) => { delete d.daily[D29]; }, /日次ファイル daily\/2026-11-29\.json がない/);
   assertBroken((d) => { d.index.days.shift(); d.index.latest = d.index.days[0].date; }, /daily\/2026-11-29\.json の日付が索引にない/);
 });

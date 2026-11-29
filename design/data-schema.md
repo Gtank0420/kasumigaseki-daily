@@ -1,6 +1,6 @@
 # データ形式
 
-すべて UTF-8 の JSON。日付は日本時間の `YYYY-MM-DD`、日時は `+09:00` 付きの ISO 8601 で書く。現在の `schema_version` は 1。
+すべて UTF-8 の JSON。日付は日本時間の `YYYY-MM-DD`、日時は `+09:00` 付きの ISO 8601 で書く。現在の `schema_version` は 2。`fields.json`、`index.json`、`history.json`、日次ファイルのすべてに同じ値を書く。
 
 本番のデータは `docs/data/`、画面確認用のサンプルデータは `docs/data-sample/` に置き、どちらも同じ形式で書く。
 
@@ -8,7 +8,7 @@
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "date": "2026-11-30",
   "generated_at": "2026-11-30T06:24:51+09:00",
   "updated_at": null,
@@ -107,15 +107,15 @@
 ```
 
 - 資料は既読チェックと経験値の対象にしない (ニュースと分けて扱う)
-- 同じ内容を `index.json` のその日の項目にも写す。「今日」の画面で、直近7日の資料を日次ファイルを読まずに表示するため
+- 同じ内容を `index.json` のその日の項目にも写す。ニュース画面の「すべて」タブで、直近7日の資料を日次ファイルを読まずに表示するため
 
 ## 2. 索引 `docs/data/index.json`
 
-サイトの一覧表示、検索、統計に使う。新しい日付を先頭に置く。
+サイトの一覧表示、検索、統計に使う。ニュース画面の一覧と「もっと見る」は、日次ファイルを読まずにこのファイルだけで描く。新しい日付を先頭に置く。
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "latest": "2026-11-30",
   "last_generated_at": "2026-11-30T06:24:51+09:00",
   "days": [
@@ -126,7 +126,15 @@
       "headline": "今日の総括",
       "count": 7,
       "articles": [
-        { "id": "2026-11-30-01", "division": "ict", "field": "ict-spectrum", "title": "見出し", "read_minutes": 6 }
+        {
+          "id": "2026-11-30-01",
+          "division": "ict",
+          "field": "ict-spectrum",
+          "title": "見出し",
+          "why_important": "なぜ重要か",
+          "publisher": "総務省 総合通信基盤局",
+          "read_minutes": 6
+        }
       ],
       "weekly_materials": []
     }
@@ -137,6 +145,7 @@
 - `generated_at` と `updated_at` は、その日の日次ファイルと同じ値にする
 - `generated_at` は最新号ボーナスの判定にも使う (`design/gamification.md`)
 - `weekly_materials` は、その日の日次ファイルと同じ内容にする
+- 記事の項目は日次ファイルの記事から `id`、`division`、`field`、`title`、`why_important`、`read_minutes` を同じ値で写し、`publisher` には出典の1件目の発信元 (`sources[0].publisher`) を写す
 
 ## 3. 履歴 `docs/data/history.json`
 
@@ -144,7 +153,7 @@
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "items": [
     {
       "date": "2026-11-30",
@@ -187,8 +196,13 @@
 - 誤っていた箇所を直し、記事の `corrections` に、直した日時と、何をどう直したかを追記する
 - 日次ファイルの `updated_at` と、`index.json` のその日の `updated_at` を、直した日時にする
 - タイトルを直したときは、`index.json` と `history.json` のタイトルも直す
+- 「なぜ重要か」や出典の1件目の発信元を直したときは、`index.json` の記事の `why_important` と `publisher` も直す
 
-## 7. 検証
+## 7. 形式の変更の記録
+
+- 2: `index.json` の記事の項目に `why_important` と `publisher` を足した。ニュース画面の一覧を日次ファイルを読まずに描くため。既存のデータは値を日次ファイルから写し、全ファイルの `schema_version` を2にした。記事 ID と既読データは変えていない
+
+## 8. 検証
 
 `scripts/validate-data.mjs` が次を確認する。`node scripts/validate-data.mjs` で本番のデータを、`node scripts/validate-data.mjs --dir docs/data-sample` でサンプルデータを確かめる。
 
@@ -209,7 +223,8 @@
 
 - 各項目の型と書式が表どおりである (日付は `YYYY-MM-DD`、日時は `+09:00` 付き、`read_minutes` は正の数など)
 - `legal_basis.levels` が空でなく、重複がなく、決められた順に並んでいる
-- `index.json` の記事の `division`、`field`、`title`、`read_minutes` と、その日の `headline` が日次ファイルと一致する
+- `index.json` の記事の `division`、`field`、`title`、`why_important`、`read_minutes` と、その日の `headline` が日次ファイルと一致する。記事の `publisher` が日次ファイルの記事の `sources[0].publisher` と一致する
+- すべてのファイルの `schema_version` が現在の値 (2) である
 - `daily/` にあるすべての日次ファイルの日付が `index.json` にある
 - 訂正した記事がある日次ファイルは、`updated_at` が `null` でない
 - `history.json` の `items` の記事 ID が `index.json` にあり、タイトルが一致する

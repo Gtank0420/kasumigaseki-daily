@@ -49,7 +49,7 @@ function makeIndex(days) {
     })),
     weekly_materials: [],
   })).reverse();
-  return { schema_version: 1, latest: list[0]?.date ?? null, days: list };
+  return { schema_version: 2, latest: list[0]?.date ?? null, days: list };
 }
 
 const read = (readAt) => ({ readAt });
@@ -263,7 +263,7 @@ describe('集計の対象', () => {
   });
 
   test('空の本番データ (記事なし) でも計算できる', () => {
-    const empty = { schema_version: 1, latest: null, last_generated_at: null, days: [] };
+    const empty = { schema_version: 2, latest: null, last_generated_at: null, days: [] };
     const p = computeProgress({ reads: {}, index: empty, fields: FIELDS, today: '2026-11-29' });
     assert.equal(p.overall.level, 1);
     assert.equal(p.overall.title, '内定者');

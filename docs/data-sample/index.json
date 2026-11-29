@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "latest": "2026-11-29",
   "last_generated_at": "2026-11-29T06:23:05+09:00",
   "days": [
@@ -15,6 +15,8 @@
           "division": "ict",
           "field": "ict-spectrum",
           "title": "【サンプル】周波数の再割当ての手続きを定める省令改正案に、意見の募集が始まる",
+          "why_important": "周波数は限られた資源であり、割当ての手続きは事業者の投資計画を左右する",
+          "publisher": "総務省 総合通信基盤局 (サンプル)",
           "read_minutes": 7
         },
         {
@@ -22,6 +24,8 @@
           "division": "ict",
           "field": "ict-ai-infra",
           "title": "【サンプル】データセンターの地方分散を進める法案の骨子が、有識者会議で示される",
+          "why_important": "計算資源の立地は、電力と通信網の整備と一体で考える必要がある",
+          "publisher": "総務省 (サンプル)",
           "read_minutes": 6
         },
         {
@@ -29,6 +33,8 @@
           "division": "ict",
           "field": "ict-telecom",
           "title": "【サンプル】乗り換え手続きのガイドライン改正案について、事業者団体が実施時期の延期を求める",
+          "why_important": "改正案の実施時期は、利用者が効果を感じられる時期を左右する",
+          "publisher": "サンプル事業者団体",
           "read_minutes": 4
         },
         {
@@ -36,6 +42,8 @@
           "division": "ict",
           "field": "ict-rd-intl",
           "title": "【サンプル】国際標準化の会合で、次世代の移動通信の要求条件が議論される",
+          "why_important": "国際標準の内容は、国内の周波数政策と製品開発の前提になる",
+          "publisher": "国際機関 (サンプル)",
           "read_minutes": 5
         },
         {
@@ -43,6 +51,8 @@
           "division": "gov",
           "field": "gov-mic-other",
           "title": "【サンプル】自治体のシステム標準化で、移行の期限に間に合わない団体の数が公表される",
+          "why_important": "システム標準化は、総務省とデジタル庁が進める自治体DXの中心にある",
+          "publisher": "総務省 自治行政局 (サンプル)",
           "read_minutes": 3
         },
         {
@@ -50,6 +60,8 @@
           "division": "gov",
           "field": "gov-diplomacy",
           "title": "【サンプル】主要国の首脳会合で、信頼できる通信インフラに関する共同声明がまとまる",
+          "why_important": "国際的な合意は、通信機器の調達と海外展開の方針に関わる",
+          "publisher": "外務省 (サンプル)",
           "read_minutes": 3
         }
       ],
@@ -67,6 +79,8 @@
           "division": "ict",
           "field": "ict-security",
           "title": "【サンプル】通信事業者向けのサイバー攻撃対策の指針が改められる",
+          "why_important": "通信は重要インフラであり、攻撃への備えは安全・信頼性の確保の柱である",
+          "publisher": "総務省 総合通信基盤局 (サンプル)",
           "read_minutes": 6
         },
         {
@@ -74,6 +88,8 @@
           "division": "ict",
           "field": "ict-broadcast",
           "title": "【サンプル】地方の放送ネットワークの維持に向けた検討会が始まる",
+          "why_important": "人口が減るなかで放送をどう届け続けるかは、放送行政の大きな課題である",
+          "publisher": "総務省 情報流通行政局 (サンプル)",
           "read_minutes": 5
         },
         {
@@ -81,6 +97,8 @@
           "division": "gov",
           "field": "gov-economy",
           "title": "【サンプル】消費者物価の上昇率が3か月ぶりに縮小する",
+          "why_important": "物価の動きは、賃金や金利をめぐる政策判断の前提になる",
+          "publisher": "総務省 統計局 (サンプル)",
           "read_minutes": 3
         }
       ],
@@ -98,6 +116,8 @@
           "division": "ict",
           "field": "ict-telecom",
           "title": "【サンプル】携帯電話の乗り換え手続きの簡素化に向け、ガイドライン改正案が示される",
+          "why_important": "乗り換えのしやすさは、モバイル市場の競争政策の中心にある論点である",
+          "publisher": "総務省 総合通信基盤局 (サンプル)",
           "read_minutes": 6
         },
         {
@@ -105,6 +125,8 @@
           "division": "ict",
           "field": "ict-platform",
           "title": "【サンプル】大規模プラットフォーム事業者の削除対応の状況が初めて公表される",
+          "why_important": "情報流通プラットフォーム対処法の運用が機能しているかを測る材料になる",
+          "publisher": "総務省 情報流通行政局 (サンプル)",
           "read_minutes": 5
         },
         {
@@ -112,6 +134,8 @@
           "division": "gov",
           "field": "gov-budget",
           "title": "【サンプル】来年度予算の編成に向け、歳出の上限をめぐる調整が続く",
+          "why_important": "予算の枠組みは、総務省を含む各省の施策の規模を左右する",
+          "publisher": "内閣府 (サンプル)",
           "read_minutes": 3
         },
         {
@@ -119,6 +143,8 @@
           "division": "gov",
           "field": "gov-politics",
           "title": "【サンプル】通信と放送に関わる法案の審議日程が、衆議院の委員会で固まる",
+          "why_important": "法案の審議日程は、施行の時期と省内の準備の段取りを決める",
+          "publisher": "衆議院 (サンプル)",
           "read_minutes": 3
         }
       ],
