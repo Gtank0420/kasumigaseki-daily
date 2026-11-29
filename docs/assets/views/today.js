@@ -28,6 +28,7 @@ export async function renderToday(ctx) {
   const head = h('header', { class: 'issue-head' },
     h('h1', { class: 'visually-hidden' }, `${formatDayLabel(daily.date)}の号、${daily.articles.length}件のニュース`),
     isToday ? null : h('p', { class: 'issue-note' }, `${formatDayLabel(daily.date)}の号を表示しています。今日の号はまだ届いていません。`),
+    issueProgress(daily.articles, ctx.isRead),
     complete ? h('p', { class: 'issue-note', role: 'status' },
       h('span', { class: 'issue-note-head' }, 'この号の記事をすべて読んだ。'),
       isToday ? '次の号は明日の朝6時台に届く。' : '次の号が届くまで、記録の画面で手薄な分野を確かめられる。',
@@ -38,7 +39,7 @@ export async function renderToday(ctx) {
   const sections = fields.divisions.map((division) => {
     const articles = daily.articles.filter((a) => a.division === division.id);
     if (articles.length === 0) return null;
-    return h('section', { class: `today-section today-${division.id}`, 'aria-labelledby': `division-${division.id}` },
+    return h('section', { class: `today-section today-${division.id} division-${division.id}`, 'aria-labelledby': `division-${division.id}` },
       h('h2', { class: 'section-rule', id: `division-${division.id}` },
         h('span', { class: 'section-rule-label' }, division.label),
         h('span', {}, division.short),
@@ -66,6 +67,23 @@ export async function renderToday(ctx) {
     head,
     h('div', { class: 'today-grid' }, sections, summary),
     weeklyMaterials(index, today),
+  );
+}
+
+/** 号の記事を何本読んだか。記事1本を1目盛りとし、読んだ記事の目盛りを塗る (区分の色) */
+function issueProgress(articles, isRead) {
+  const readCount = articles.filter((a) => isRead(a.id)).length;
+  return h('div', { class: 'issue-progress' },
+    h('p', { class: 'issue-progress-text' },
+      h('span', {}, `${articles.length}本のうち`),
+      h('strong', { class: 'issue-progress-num' }, readCount),
+      h('span', {}, '本を読んだ'),
+    ),
+    h('span', {
+      class: 'issue-progress-bar',
+      role: 'img',
+      'aria-label': `${articles.length}本のうち${readCount}本を読んだ`,
+    }, articles.map((a) => h('span', { class: `issue-progress-tick division-${a.division}${isRead(a.id) ? ' is-read' : ''}` }))),
   );
 }
 

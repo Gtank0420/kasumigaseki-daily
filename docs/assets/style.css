@@ -1,5 +1,5 @@
 /* Kasumigaseki Daily
-   新聞社のニュースアプリの紙面を下敷きにする。角丸の箱、影、色付きの左線、色を敷いたタグは使わない。
+   新聞社のニュースアプリを下敷きにする。影、色付きの左線、色を敷いたタグは使わない。
    朱は記事詳細の「読んだ」の印にだけ使う。
    「今日」の画面とヘッダー・タブは新しい色 (--paper など) で描く。ほかの画面は順に移す。 */
 
@@ -19,7 +19,8 @@
   --focus: #2f6fb0;
   --sun: #f0ae47;
 
-  /* 「今日」とヘッダー・タブの色。白・黒・グレーを基本にし、アクセントは --accent-main の1色だけにする */
+  /* 「今日」とヘッダー・タブの色。白・黒・グレーを基本にし、イラストと分野名だけを区分の色 (--accent) で塗る。
+     --accent-main は区分の色がない所の予備 */
   --paper: #ffffff;
   --text: #111111;
   --text-2: #4d4d4d;
@@ -331,7 +332,8 @@ a {
   cursor: pointer;
 }
 
-/* 今日: トップ記事と見出しの一覧。行は画面幅いっぱいに取り、1px の罫線で区切る */
+/* 今日: トップ記事と記事の一覧。行は画面幅いっぱいに取り、1px の罫線で区切る。
+   新聞社のアプリで写真を置く位置に、分野のイラストを区分の色で置く */
 
 :root[data-route="today"] body {
   background: var(--paper);
@@ -339,12 +341,11 @@ a {
 }
 
 :root[data-route="today"] .view {
-  padding-top: 0.25rem;
+  padding-top: 0.75rem;
 }
 
 .issue-note {
   padding: 0.55rem 0 0.65rem;
-  border-bottom: 1px solid var(--line);
   color: var(--text-2);
   font-size: var(--fs-sm);
   line-height: 1.7;
@@ -356,30 +357,67 @@ a {
   font-weight: 700;
 }
 
+/* 号の記事を何本読んだか */
+
+.issue-progress {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.issue-progress-text {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.issue-progress-num {
+  margin: 0 0.2em;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.issue-progress-bar {
+  display: flex;
+  gap: 3px;
+}
+
+.issue-progress-tick {
+  flex: 1;
+  height: 6px;
+  background: var(--line);
+}
+
+.issue-progress-tick.is-read {
+  background: var(--accent);
+}
+
 .today-section {
-  margin-top: 1.5rem;
+  margin-top: 2.25rem;
 }
 
 .today-grid > .today-section:first-child {
-  margin-top: 0.5rem;
+  margin-top: 1rem;
 }
 
 .section-rule {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
-  padding-top: 0.45rem;
+  gap: 0.55rem;
+  padding-top: 0.6rem;
   border-top: 1px solid var(--line-strong);
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.4;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 .section-rule-label {
-  color: var(--text-3);
-  font-weight: 400;
+  color: var(--accent, var(--text-3));
+  font-size: var(--fs-sm);
 }
 
 .section-rule-count {
@@ -399,13 +437,40 @@ a {
 .story,
 .material {
   position: relative;
-  padding: 0.6rem 0 0.65rem;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--line);
 }
 
 .story:last-child,
 .material:last-child {
   border-bottom: 0;
+}
+
+/* 見出しとイラストを横に並べ、発信元などの行はイラストの下まで伸ばす */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 1rem;
+}
+
+.story-body {
+  display: contents;
+}
+
+.story > .story-thumb {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.story-link {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+}
+
+.story-meta {
+  grid-column: 1 / -1;
 }
 
 .story-link {
@@ -434,12 +499,12 @@ a {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   color: var(--text);
   font-family: var(--font-serif);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.45;
   font-feature-settings: "palt";
   text-decoration: none;
 }
@@ -457,24 +522,14 @@ a {
   }
 }
 
-.story-why {
-  overflow: hidden;
-  margin-top: 0.15rem;
-  color: var(--text-2);
-  font-size: var(--fs-sm);
-  line-height: 1.55;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
 .story-meta {
   display: flex;
   align-items: baseline;
-  gap: 0.7rem;
-  margin-top: 0.15rem;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
   color: var(--text-3);
   font-size: var(--fs-xs);
-  line-height: 1.45;
+  line-height: 1.5;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -491,7 +546,7 @@ a {
 }
 
 .story-field {
-  color: var(--accent-main);
+  color: var(--accent, var(--accent-main));
   font-weight: 700;
 }
 
@@ -500,50 +555,59 @@ a {
   font-weight: 700;
 }
 
-/* トップ記事: 区分①の1本目。見出しを大きくし、要約を3行まで出す */
+/* 一覧の行の右に置く分野のイラスト */
 
-.story-top {
-  padding: 0.5rem 0 0.85rem;
+.story-thumb {
+  display: block;
+  width: 4.75rem;
+  height: 4.75rem;
+  padding: 0.8rem;
+  border-radius: 6px;
+  background: var(--accent-tint);
+  color: var(--accent);
 }
+
+.story.is-read .story-thumb {
+  opacity: 0.45;
+}
+
+/* トップ記事: 区分①の1本目。イラストはほかの記事と同じ大きさにし、見出しを大きくして「なぜ重要か」を添える */
 
 .story-top .story-title {
   display: block;
   font-size: 1.375rem;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-.story-summary {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  margin-top: 0.4rem;
+.story-lead {
+  grid-column: 1 / -1;
+  margin-top: 0.6rem;
   color: var(--text-2);
-  font-size: 0.9375rem;
-  line-height: 1.75;
-}
-
-.story-top .story-meta {
-  margin-top: 0.3rem;
-}
-
-.summary-text {
-  margin-top: 0.55rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.8;
 }
 
+.summary-text {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.material-title {
+  font-size: 1.0625rem;
+}
+
 .material-why {
-  margin-top: 0.35rem;
+  margin-top: 0.45rem;
   color: var(--text-2);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.8;
 }
 
 .material-focus {
-  margin-top: 0.15rem;
+  margin-top: 0.25rem;
   color: var(--text-2);
-  font-size: var(--fs-sm);
+  font-size: 0.875rem;
   line-height: 1.8;
 }
 
@@ -551,13 +615,14 @@ a {
   color: var(--text-3);
 }
 
-/* 狭い画面では、一覧の行と罫線を画面の端まで伸ばす */
+/* 狭い画面では、一覧の行と罫線、トップ記事のイラストを画面の端まで伸ばす */
 @media (max-width: 59.99rem) {
   .story,
   .material {
     margin-inline: -1rem;
     padding-inline: 1rem;
   }
+
 }
 
 /* 広い画面: 左の列に区分①、右の列に今日の総括と区分② */
@@ -568,6 +633,10 @@ a {
 
   :root[data-route="today"] .view {
     padding-top: 1.5rem;
+  }
+
+  .issue-progress {
+    max-width: 24rem;
   }
 
   .today-grid {
@@ -595,16 +664,16 @@ a {
 
   .today-grid > .today-ict,
   .today-grid > .today-summary {
-    margin-top: 0.5rem;
+    margin-top: 1rem;
   }
 
   .story-top .story-title {
-    font-size: 1.875rem;
-    line-height: 1.3;
+    font-size: 1.75rem;
+    line-height: 1.4;
   }
 
-  .story-top .story-summary {
-    font-size: 1rem;
+  .story-lead {
+    font-size: 1.0625rem;
   }
 }
 
