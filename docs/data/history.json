@@ -1,5 +1,80 @@
 {
   "schema_version": 1,
-  "items": [],
-  "materials": []
+  "items": [
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-01",
+      "title": "AI法の見直しで、高性能AIの提供者に安全確保措置と重大事故の報告を義務付ける案を有識者会議がまとめる",
+      "topic_key": "ai法-見直し-安全確保義務-罰則",
+      "urls": [
+        "https://www8.cao.go.jp/cstp/ai/ai_expert_wg/seido_4kai/shiryo1.pdf",
+        "https://www8.cao.go.jp/cstp/ai/ai_expert_wg/seido_4kai/seido_4kai.html",
+        "https://www.nikkei.com/article/DGXZQOUA267DC0W6A121C2000000/",
+        "https://www.tokyo-np.co.jp/article/531168",
+        "https://news.ksb.co.jp/ann/article/17087310"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-02",
+      "title": "光ファイバの接続料とブロードバンドのユニバーサルサービス交付金の「二重回収」を防ぐ方式を、審議会のワーキンググループが議論",
+      "topic_key": "bbユニバ-加入光ファイバ接続料-二重回収",
+      "urls": [
+        "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/setsuzoku_seisaku/02kiban03_04001200.html",
+        "https://www.soumu.go.jp/main_content/001103341.pdf",
+        "https://www.soumu.go.jp/main_content/001103346.pdf"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-03",
+      "title": "無線局の免許手続の電子申請義務を基幹放送局の免許人に広げる省令案、総務省が意見募集",
+      "topic_key": "無線局-電子申請義務化-基幹放送局",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban09_02000606.html"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-04",
+      "title": "会期末まで2週間、消費税減税法案と衆院定数削減法案の審議日程が詰まる",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/661edd0b386b424e648f78e3ae59886496daffef",
+        "https://news.yahoo.co.jp/articles/08a0226c1c070f6a55039334a7498182bfb842f7",
+        "https://news.infoseek.co.jp/article/yomiuri_20261126_gyt1t00292/",
+        "https://www.nikkei.com/article/DGXZQOUA270R80X21C26A1000000/"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-05",
+      "title": "政府が副首都指定の「基本的考え方」を決定、2028年4月ごろの運用開始を想定",
+      "topic_key": "副首都-基本的考え方-大阪都構想",
+      "urls": [
+        "https://www.cas.go.jp/jp/seisaku/hukushuto/pdf/261127_fukushuto-kangaekata-gaiyo.pdf",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001596.html",
+        "https://www.jiji.com/jc/article?k=2026112700313&g=soc",
+        "https://www.nikkei.com/article/DGXZQOUA26ARB0W6A121C2000000/",
+        "https://kumanichi.com/articles/2059284"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-06",
+      "title": "11月の東京都区部の消費者物価、生鮮食品を除く総合で2.9%上昇 電気代と都市ガス代の伸びが拡大",
+      "topic_key": "cpi-東京都区部-2026年11月",
+      "urls": [
+        "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/kubu.pdf",
+        "https://www.soumu.go.jp/menu_news/s-news/01toukei08_01000358.html"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "date": "2026-11-29",
+      "title": "人工知能戦略専門調査会 制度の在り方検討ワーキンググループ とりまとめ (案)",
+      "url": "https://www8.cao.go.jp/cstp/ai/ai_expert_wg/seido_4kai/shiryo1.pdf"
+    }
+  ]
 }
