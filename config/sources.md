@@ -46,7 +46,7 @@
 
 | 情報源 | 入口 | access |
 | --- | --- | --- |
-| NHK ニュース | https://www3.nhk.or.jp/news/ | free |
+| NHK ニュース | https://news.web.nhk/newsweb | free |
 | 時事ドットコム | https://www.jiji.com/ | partial |
 | 共同通信 | https://www.kyodo.co.jp/ (配信記事は加盟紙サイトにも掲載) | partial |
 | 日本経済新聞 | https://www.nikkei.com/ | paid |
@@ -98,6 +98,8 @@ Network access を Limited にすると、定期タスクのクラウド環境�
 *.ofcom.org.uk
 *.europa.eu
 *.nhk.or.jp
+news.web.nhk
+*.web.nhk
 *.jiji.com
 *.kyodo.co.jp
 *.nikkei.com
