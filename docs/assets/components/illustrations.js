@@ -1,4 +1,4 @@
-// 分野のイラストと「今日」の挿絵。すべて自作の SVG で、色は CSS の変数から取る。
+// 分野のイラスト。すべて自作の SVG で、色は CSS の変数から取る。
 // クラスの意味 (style.css の .ill を参照):
 //   f: 面 (地の色)   s: 線 (区分の色)   a: 塗り (区分の色)   w: 塗りの上の線 (地の色)
 
@@ -142,42 +142,4 @@ function svg(viewBox, markup, attrs = {}) {
 export function fieldIcon(fieldId) {
   const markup = FIELD_ICONS[fieldId] ?? '<circle class="f s" cx="24" cy="24" r="14"/>';
   return svg('0 0 48 48', markup, { class: 'ill' });
-}
-
-/**
- * 「今日」の挿絵: 朝の霞が関。
- * 左の電波塔は区分① (情報通信行政)、中央の国会議事堂は区分② (行政官の基礎) の色で描く。
- */
-export function skyline() {
-  const windows = [];
-  for (let y = 52; y <= 104; y += 7) windows.push(`M240 ${y}h16`);
-  for (let y = 64; y <= 104; y += 7) windows.push(`M266 ${y}h14`);
-  return svg('0 0 360 120', `
-    <circle class="sky-sun" cx="300" cy="38" r="15"/>
-    <g class="sky-far">
-      <rect x="6" y="72" width="30" height="42"/>
-      <rect x="40" y="58" width="24" height="56"/>
-      <rect x="112" y="66" width="30" height="48"/>
-      <rect x="196" y="54" width="26" height="60"/>
-      <rect x="292" y="62" width="36" height="52"/>
-      <rect x="330" y="80" width="30" height="34"/>
-    </g>
-    <path class="sky-antenna" d="M86 8v12"/>
-    <g class="sky-ict">
-      <path d="M86 18 83.5 52 77 114h18l-6.5-62z"/>
-      <rect x="80" y="50" width="12" height="5" rx="1"/>
-      <rect x="232" y="44" width="28" height="70"/>
-      <rect x="262" y="58" width="22" height="56"/>
-    </g>
-    <path class="sky-cut" d="M80.5 82h11M79 98h14"/>
-    <path class="sky-win" d="${windows.join('')}"/>
-    <g class="sky-gov">
-      <rect x="136" y="92" width="78" height="22"/>
-      <rect x="160" y="78" width="30" height="36"/>
-      <rect x="166" y="62" width="18" height="17"/>
-      <path d="M166.5 62 175 46l8.5 16z"/>
-    </g>
-    <path class="sky-cut" d="M167 114V98M175 114V98M183 114V98M142 100h10M198 100h10"/>
-    <rect class="sky-ground" x="0" y="113" width="360" height="7"/>`,
-    { class: 'skyline', preserveAspectRatio: 'xMidYMax meet' });
 }

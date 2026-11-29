@@ -1,5 +1,7 @@
 /* Kasumigaseki Daily
-   回覧される書類の見た目を下敷きにする。朱は既読の印にだけ使う。 */
+   新聞社のニュースアプリの紙面を下敷きにする。角丸の箱、影、色付きの左線、色を敷いたタグは使わない。
+   朱は記事詳細の「読んだ」の印にだけ使う。
+   「今日」の画面とヘッダー・タブは新しい色 (--paper など) で描く。ほかの画面は順に移す。 */
 
 :root {
   --bg: #f2f4f6;
@@ -15,9 +17,16 @@
   --gov-tint: #edf0e0;
   --seal: #c0392b;
   --focus: #2f6fb0;
-  --sky: #dbe6f0;
-  --sky-far: #bccddd;
   --sun: #f0ae47;
+
+  /* 「今日」とヘッダー・タブの色。白・黒・グレーを基本にし、アクセントは --accent-main の1色だけにする */
+  --paper: #ffffff;
+  --text: #111111;
+  --text-2: #4d4d4d;
+  --text-3: #737373;
+  --line: #e2e2e2;
+  --line-strong: #111111;
+  --accent-main: #174f8c;
 
   --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo, system-ui, sans-serif;
   --font-serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "BIZ UDPMincho", serif;
@@ -31,6 +40,7 @@
 
   --radius: 10px;
   --tabbar-h: 3.5rem;
+  --page-w: 40rem;
 
   color-scheme: light;
 }
@@ -50,9 +60,15 @@
     --gov-tint: #262c1c;
     --seal: #e46a5f;
     --focus: #8fb5dc;
-    --sky: #1b2634;
-    --sky-far: #2a3a4c;
     --sun: #d69a45;
+
+    --paper: #111111;
+    --text: #ececec;
+    --text-2: #b5b5b5;
+    --text-3: #8a8a8a;
+    --line: #2b2b2b;
+    --line-strong: #dcdcdc;
+    --accent-main: #86b3e6;
     color-scheme: dark;
   }
 }
@@ -71,9 +87,15 @@
   --gov-tint: #262c1c;
   --seal: #e46a5f;
   --focus: #8fb5dc;
-  --sky: #1b2634;
-  --sky-far: #2a3a4c;
   --sun: #d69a45;
+
+  --paper: #111111;
+  --text: #ececec;
+  --text-2: #b5b5b5;
+  --text-3: #8a8a8a;
+  --line: #2b2b2b;
+  --line-strong: #dcdcdc;
+  --accent-main: #86b3e6;
   color-scheme: dark;
 }
 
@@ -144,20 +166,85 @@ a {
 
 /* 枠組み */
 
-.sample-banner {
+/* ヘッダー: 題字、日付、総合レベル。スクロールしても上に残す */
+
+.masthead {
   position: sticky;
   top: 0;
   z-index: 20;
-  padding: 0.35rem 1rem;
-  padding-top: calc(0.35rem + env(safe-area-inset-top));
-  background: var(--ink);
-  color: var(--bg);
-  font-size: var(--fs-sm);
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--text);
+}
+
+.sample-banner {
+  padding: 0.15rem 1rem;
+  background: var(--text);
+  color: var(--paper);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
   text-align: center;
 }
 
+.masthead-inner {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.masthead-title {
+  padding: 0.8rem 0 0.7rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.masthead-date {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  line-height: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.masthead-year {
+  display: none;
+}
+
+@media (min-width: 30rem) {
+  .masthead-year {
+    display: inline;
+  }
+}
+
+.masthead-level {
+  margin-left: auto;
+  padding: 0.8rem 0 0.7rem 0.75rem; /* 押せる範囲を広げる */
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.masthead-level:hover {
+  color: var(--text);
+}
+
 .view {
-  max-width: 40rem;
+  max-width: var(--page-w);
   margin: 0 auto;
   padding: 1.5rem 1rem calc(var(--tabbar-h) + 2.5rem + env(safe-area-inset-bottom));
 }
@@ -166,6 +253,8 @@ a {
   outline: none;
 }
 
+/* 下部のタブ。アイコンの線の太さはすべて 1.6 */
+
 .tabbar {
   position: fixed;
   inset: auto 0 0 0;
@@ -173,33 +262,37 @@ a {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--surface);
-  border-top: 1px solid var(--rule);
+  padding-inline: max(0px, calc((100% - 40rem) / 2)); /* 広い画面でもタブを中央に寄せる */
+  border-top: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .tab {
-  position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
   min-height: var(--tabbar-h);
-  color: var(--ink-faint);
-  font-size: 0.875rem;
+  color: var(--text-3);
+  font-size: 0.6875rem;
+  line-height: 1.2;
   text-decoration: none;
 }
 
-.tab[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 700;
+.tab-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.tab[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 30%;
-  right: 30%;
-  height: 2px;
-  background: var(--ink);
+.tab[aria-current="page"] {
+  color: var(--text);
+  font-weight: 700;
 }
 
 .status {
@@ -238,72 +331,281 @@ a {
   cursor: pointer;
 }
 
-/* 今日 */
+/* 今日: トップ記事と見出しの一覧。行は画面幅いっぱいに取り、1px の罫線で区切る */
 
-.issue-head {
-  padding-bottom: 1.25rem;
+:root[data-route="today"] body {
+  background: var(--paper);
+  color: var(--text);
 }
 
-/* 挿絵: 朝の霞が関。電波塔は区分①、国会議事堂は区分②の色 */
-
-.hero {
-  overflow: hidden;
-  padding: 1.1rem 1.1rem 0;
-  border-radius: 14px;
-  background: var(--sky);
+:root[data-route="today"] .view {
+  padding-top: 0.25rem;
 }
 
-.issue-date {
-  font-family: var(--font-serif);
-  font-size: var(--fs-xl);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.issue-count {
+.issue-note {
+  padding: 0.55rem 0 0.65rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
   font-size: var(--fs-sm);
-  color: var(--ink-soft);
+  line-height: 1.7;
 }
 
-.skyline {
+.issue-note-head {
+  margin-right: 0.3em;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.today-section {
+  margin-top: 1.5rem;
+}
+
+.today-grid > .today-section:first-child {
+  margin-top: 0.5rem;
+}
+
+.section-rule {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line-strong);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+}
+
+.section-rule-label {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.section-rule-count {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+
+.story-list,
+.material-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story,
+.material {
+  position: relative;
+  padding: 0.6rem 0 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.story:last-child,
+.material:last-child {
+  border-bottom: 0;
+}
+
+.story-link {
   display: block;
-  width: calc(100% + 2.2rem);
-  height: auto;
-  margin: -0.5rem -1.1rem 0;
+  text-decoration: none;
 }
 
-.sky-sun {
-  fill: var(--sun);
+/* 行のどこを押しても記事に移る */
+.story-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-.sky-far {
-  fill: var(--sky-far);
+.story-link:focus-visible {
+  outline: none;
 }
 
-.sky-ict,
-.sky-ground {
-  fill: var(--ict);
+.story:has(.story-link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
 }
 
-.sky-gov {
-  fill: var(--gov);
+.story-title,
+.material-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  font-feature-settings: "palt";
+  text-decoration: none;
 }
 
-.sky-antenna {
-  stroke: var(--ict);
-  stroke-width: 2.5;
+.story.is-read .story-title {
+  color: var(--text-3);
 }
 
-.sky-cut {
-  stroke: var(--sky);
-  stroke-width: 2;
+@media (hover: hover) {
+  .story:hover .story-title,
+  .material-title:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
 }
 
-.sky-win {
-  stroke: var(--sky);
-  stroke-width: 2;
-  stroke-dasharray: 3 2.5;
-  opacity: 0.75;
+.story-why {
+  overflow: hidden;
+  margin-top: 0.15rem;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.story-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-top: 0.15rem;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.story-meta > * {
+  flex: none;
+}
+
+.story-meta > .story-publisher {
+  flex: 0 1 auto;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.story-field {
+  color: var(--accent-main);
+  font-weight: 700;
+}
+
+.story-pick {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* トップ記事: 区分①の1本目。見出しを大きくし、要約を3行まで出す */
+
+.story-top {
+  padding: 0.5rem 0 0.85rem;
+}
+
+.story-top .story-title {
+  display: block;
+  font-size: 1.375rem;
+  line-height: 1.35;
+}
+
+.story-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin-top: 0.4rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.story-top .story-meta {
+  margin-top: 0.3rem;
+}
+
+.summary-text {
+  margin-top: 0.55rem;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.material-why {
+  margin-top: 0.35rem;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.material-focus {
+  margin-top: 0.15rem;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+}
+
+.today .material-focus-label {
+  color: var(--text-3);
+}
+
+/* 狭い画面では、一覧の行と罫線を画面の端まで伸ばす */
+@media (max-width: 59.99rem) {
+  .story,
+  .material {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+}
+
+/* 広い画面: 左の列に区分①、右の列に今日の総括と区分② */
+@media (min-width: 60rem) {
+  :root[data-route="today"] {
+    --page-w: 72rem;
+  }
+
+  :root[data-route="today"] .view {
+    padding-top: 1.5rem;
+  }
+
+  .today-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "ict summary"
+      "ict gov";
+    align-items: start;
+    column-gap: 3rem;
+  }
+
+  .today-ict {
+    grid-area: ict;
+  }
+
+  .today-summary {
+    grid-area: summary;
+  }
+
+  .today-gov {
+    grid-area: gov;
+  }
+
+  .today-grid > .today-ict,
+  .today-grid > .today-summary {
+    margin-top: 0.5rem;
+  }
+
+  .story-top .story-title {
+    font-size: 1.875rem;
+    line-height: 1.3;
+  }
+
+  .story-top .story-summary {
+    font-size: 1rem;
+  }
 }
 
 /* 分野のイラスト */
@@ -362,24 +664,6 @@ a {
   border-radius: 12px;
   background: var(--accent-tint);
   color: var(--accent);
-}
-
-.issue-stale {
-  margin-top: 0.75rem;
-  padding: 0.55rem 0.8rem;
-  border-left: 3px solid var(--ink-soft);
-  background: var(--surface);
-  color: var(--ink-soft);
-  font-size: 0.875rem;
-}
-
-.headline {
-  margin-top: 0.9rem;
-  line-height: 1.9;
-}
-
-.division {
-  margin-top: 1.75rem;
 }
 
 .division-head {
@@ -473,11 +757,6 @@ a {
   color: var(--ink-faint);
 }
 
-/* 「今日」では区分ごとの見出しに区分を出しているので、カードの区分ラベルは隠す */
-.division .card .division-label {
-  display: none;
-}
-
 .field-tag {
   padding: 0 0.45rem;
   border-radius: 4px;
@@ -531,12 +810,6 @@ a {
   transform: rotate(-12deg);
 }
 
-/* 今週読むべき資料 */
-
-.materials {
-  margin-top: 2.25rem;
-}
-
 .section-head {
   margin-bottom: 0.6rem;
   font-family: var(--font-serif);
@@ -544,29 +817,6 @@ a {
   font-weight: 600;
 }
 
-.material-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-}
-
-.material {
-  padding: 0.95rem 1rem 1rem;
-}
-
-.material + .material {
-  border-top: 1px solid var(--rule);
-}
-
-.material-title {
-  font-weight: 700;
-  text-underline-offset: 0.2em;
-}
-
-.material-meta,
 .source-meta {
   display: flex;
   flex-wrap: wrap;
@@ -574,17 +824,6 @@ a {
   margin-top: 0.2rem;
   font-size: var(--fs-sm);
   color: var(--ink-faint);
-}
-
-.material-why {
-  margin-top: 0.4rem;
-  font-size: 0.9375rem;
-}
-
-.material-focus {
-  margin-top: 0.35rem;
-  font-size: 0.875rem;
-  color: var(--ink-soft);
 }
 
 .material-focus-label,
@@ -939,33 +1178,6 @@ a {
   transition: width 0.4s ease;
 }
 
-/* 「今日」の上部: 総合レベル、経験値バー、連続日数 */
-
-.level-strip {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.8rem;
-  margin-bottom: 0.9rem;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
-  text-decoration: none;
-}
-
-.level-strip:hover {
-  border-color: var(--rule-strong);
-}
-
-.level-strip-level {
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
 .lv {
   margin-right: 0.1em;
   font-family: var(--font-sans);
@@ -974,81 +1186,11 @@ a {
   color: var(--ink-faint);
 }
 
-.level-strip-body {
-  display: grid;
-  gap: 0.3rem;
-  min-width: 0;
-}
+/* 記事詳細の「読んだ」 */
 
-.level-strip-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: var(--fs-sm);
-  line-height: 1.3;
-}
-
-.level-strip-title {
-  font-weight: 700;
-}
-
-.level-strip-next {
-  color: var(--ink-faint);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.level-strip-streak {
-  display: grid;
-  justify-items: center;
-  padding-left: 0.8rem;
-  border-left: 1px solid var(--rule);
-  line-height: 1.15;
-}
-
-.streak-num {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.streak-unit {
-  font-size: var(--fs-xs);
-  color: var(--ink-faint);
-}
-
-/* 号を読み終えたときの表示 */
-
-.complete-note {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 1rem;
-  padding: 0.8rem 1rem 0.8rem 0.9rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.complete-note .seal,
 .read-status .seal {
   position: static;
   flex: none;
-}
-
-.complete-head,
-.complete-sub {
-  display: block;
-}
-
-.complete-head {
-  font-weight: 700;
-}
-
-.complete-sub {
-  font-size: 0.875rem;
-  color: var(--ink-soft);
 }
 
 /* 記事詳細の「読んだ」 */
@@ -1824,10 +1966,6 @@ a {
 @media (min-width: 48rem) {
   .view {
     padding-top: 2.5rem;
-  }
-
-  .issue-date {
-    font-size: 2rem;
   }
 }
 

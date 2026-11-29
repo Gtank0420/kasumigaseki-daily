@@ -36,6 +36,12 @@ export function formatDayLabel(ymd) {
   return `${m}月${d}日 (${weekday})`;
 }
 
+/** YYYY-MM-DD を「11月29日」の形にする */
+export function formatMonthDay(ymd) {
+  const [, m, d] = ymd.split('-').map(Number);
+  return `${m}月${d}日`;
+}
+
 /** YYYY-MM-DD を「2026年11月29日」の形にする */
 export function formatFullDate(ymd) {
   const [y, m, d] = ymd.split('-').map(Number);

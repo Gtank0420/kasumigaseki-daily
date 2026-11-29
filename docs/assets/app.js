@@ -9,7 +9,7 @@ import { renderSettings } from './views/settings.js';
 import { loadReads, loadSettings } from './store.js';
 import { applyTheme } from './theme.js';
 import { computeProgress } from './progress.js';
-import { jstDate } from './dates.js';
+import { jstDate, formatDayLabel } from './dates.js';
 
 // index.html の起動を確かめるスクリプトに、モジュールをすべて読み込めたことを知らせる
 if (window.kdBoot) {
@@ -49,6 +49,28 @@ function parseRoute(hash) {
   return null;
 }
 
+/**
+ * 画面上部のヘッダー。日付 (日本時間の今日) と総合レベルを出す。レベルはタップで記録の画面へ移る。
+ * progress が null (データを読み込めなかったとき) はレベルを隠す。
+ */
+function updateMasthead(progress) {
+  const today = jstDate();
+  const date = document.getElementById('masthead-date');
+  date.dateTime = today;
+  // 年は狭い画面では隠す (style.css の .masthead-year)
+  date.replaceChildren(h('span', { class: 'masthead-year' }, `${today.slice(0, 4)}年`), formatDayLabel(today));
+
+  const level = document.getElementById('masthead-level');
+  if (!progress) {
+    level.hidden = true;
+    return;
+  }
+  const { overall } = progress;
+  level.textContent = `Lv.${overall.level}`;
+  level.setAttribute('aria-label', `記録を見る。総合 Lv.${overall.level} ${overall.title}`);
+  level.hidden = false;
+}
+
 function updateTabs(activeTab) {
   for (const tab of document.querySelectorAll('.tab')) {
     if (tab.dataset.tab === activeTab) tab.setAttribute('aria-current', 'page');
@@ -86,15 +108,20 @@ async function render() {
   }
   renderCount += 1;
   updateTabs(route.tab);
+  // 画面ごとに CSS を変えるための印 (style.css の :root[data-route])
+  document.documentElement.dataset.route = route.name;
   const token = ++renderToken;
   const loading = setTimeout(() => {
     if (token === renderToken) view.replaceChildren(h('p', { class: 'status' }, '読み込んでいます'));
   }, 200);
 
   let node;
+  let progress = null;
   try {
     base ??= await loadBase();
-    node = await routes[route.name].render(makeContext(base), route, { canGoBack: renderCount > 1 });
+    const ctx = makeContext(base);
+    progress = ctx.progress;
+    node = await routes[route.name].render(ctx, route, { canGoBack: renderCount > 1 });
   } catch (err) {
     console.error(err);
     node = errorView(err);
@@ -103,6 +130,7 @@ async function render() {
   }
   if (token !== renderToken) return;
 
+  updateMasthead(progress);
   view.replaceChildren(node);
   const pageTitle = node.dataset?.title ?? routes[route.name].title;
   document.title = `${pageTitle} | ${APP_NAME}`;

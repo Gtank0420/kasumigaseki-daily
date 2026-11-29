@@ -17,25 +17,6 @@ export function xpBar(info, { size = 'md' } = {}) {
   }, h('span', { class: 'xp-bar-fill', style: `width: ${pct}%` }));
 }
 
-/** 「今日」の上部に置く小さな表示: 総合レベル、経験値バー、連続日数 */
-export function levelStrip(progress) {
-  const { overall, streak } = progress;
-  return h('a', { class: 'level-strip', href: '#/stats', 'aria-label': `記録を見る。総合 Lv.${overall.level} ${overall.title}、次のレベルまで ${num(overall.toNext)} XP、連続 ${streak.current}日` },
-    h('span', { class: 'level-strip-level', 'aria-hidden': 'true' }, h('span', { class: 'lv' }, 'Lv.'), overall.level),
-    h('span', { class: 'level-strip-body', 'aria-hidden': 'true' },
-      h('span', { class: 'level-strip-head' },
-        h('span', { class: 'level-strip-title' }, overall.title),
-        h('span', { class: 'level-strip-next' }, `あと ${num(overall.toNext)} XP`),
-      ),
-      xpBar(overall, { size: 'sm' }),
-    ),
-    h('span', { class: 'level-strip-streak', 'aria-hidden': 'true' },
-      h('span', { class: 'streak-num' }, streak.current),
-      h('span', { class: 'streak-unit' }, '日連続'),
-    ),
-  );
-}
-
 /**
  * 既読にしたあとの演出。diff は progress.js の diffProgress の戻り値。
  * レベルが上がったときと号を読み終えたときは、XP と合わせて少し長めに出す。
