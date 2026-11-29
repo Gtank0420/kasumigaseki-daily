@@ -48,6 +48,10 @@ docs/
     progress.js         経験値・レベル・連続日数の計算
     news-list.js        ニュース画面の一覧の並べ方、絞り込み、見出しの検索、日付ごとの区切り (DOM に触れない)
     transfer.js         既読データのエクスポートとインポートの形式 (DOM に触れない)
+    firebase-config.js  既読の同期に使う Firebase の接続先 (apiKey と projectId)
+    sync-merge.js       既読の同期で、Firestore の値を端末の既読に反映する規則 (DOM と localStorage に触れない)
+    sync-api.js         Firebase の REST API の呼び出し (fetch を引数で受け取る)
+    sync.js             既読の同期の状態の保存と、同期するタイミング
     theme.js            表示テーマを画面に当てる
     views/
       news.js           ニュース (分野タブ、日付ごとの一覧)
@@ -203,7 +207,8 @@ URL は次のとおりにする。旧 URL の `#/today` と `#/archive`、ハッ
 ### 設定 `#/settings`
 - 既読データのエクスポート (JSON ファイルをダウンロード)
 - 既読データのインポート (JSON ファイルを読み込み、既存データとマージ)
-- 既読データの全削除 (確認つき) 。消すのは既読データだけで、設定は残す
+- 既読データの全削除 (確認つき) 。消すのは既読データだけで、設定は残す。同期にログインしている間は、ほかの端末の既読も消す
+- 既読の同期 (「既読の同期」の節を参照) 。ログインしていないときはメールアドレスとパスワードの欄と「ログイン」を出す。ログインしているときは、アカウント、最後に同期した日時、まだ送っていない変更の件数、「今すぐ同期」と「ログアウト」を出す。同期に失敗したときは、その理由を出す
 - 表示テーマ (自動・ライト・ダーク) 。選ぶとすぐに切り替わる。`index.html` は画面を描く前に、設定したテーマを当てる
 - サンプルを表示している間は、エクスポート・インポート・全削除でサンプル用の既読データを扱う
 - ほかの画面と同じく、箱で囲まずに罫線で区切る。表示テーマはニュースの分野タブと同じく、選んだ項目に下線を引き、各項目にアイコンを付ける
@@ -225,8 +230,7 @@ URL は次のとおりにする。旧 URL の `#/today` と `#/archive`、ハッ
 - `index.json` にない ID の既読は消さずに残すが、集計には含めない
 - 経験値は保存せず、表示のたびに `progress.js` で計算する (計算ルールを後から変えても反映されるように)
 - 設定のキー: `kd:v1:settings` (`{ "theme": "auto" }` など) 。本番とサンプルで共通にする
-- localStorage はブラウザごとに別々である。スマホと PC の間では同期されないため、エクスポートとインポートで移す。同期が必要になったら `design/roadmap.md` の拡張案を参照する
-- iPhone では、ホーム画面に追加したアプリと Safari の localStorage も別々である。Safari で付けた既読をホーム画面のアプリに移すときも、エクスポートとインポートを使う
+- localStorage はブラウザごとに別々である。iPhone では、ホーム画面に追加したアプリと Safari の localStorage も別々である。端末やブラウザの間で既読を共有するには、下の「既読の同期」を使う。同期を使わないときは、エクスポートとインポートで移す
 
 ### エクスポートとインポート
 
@@ -245,6 +249,119 @@ URL は次のとおりにする。旧 URL の `#/today` と `#/archive`、ハッ
 - 同じ ID が両方にあるときは、`readAt` の早いほうを残す (最新号ボーナスを失わないため)
 - マージは足すだけなので、ある端末で既読を取り消しても、別の端末のファイルをインポートすると既読に戻る
 - `app` が違うファイルや、`format_version` がアプリの対応する値より大きいファイルは読み込まずにエラーを出す
+
+## 既読の同期 (Firebase)
+
+スマホと PC、Safari とホーム画面のアプリの間で、既読データを同期する。エクスポートとインポートは、同期を使わないときの手段として残す。
+
+### 使うもの
+
+- Firebase Authentication (メールアドレスとパスワード) と Cloud Firestore を使う。どちらも REST API を `fetch` で呼び、Firebase の SDK は使わない (外部ライブラリと CDN を使わない方針のため)
+- 無料の Spark プランで使い、支払い方法は登録しない。登録しなければ、無料枠を超えても課金されず、その日の残りの読み書きが止まるだけで済む
+- 1年分の既読は数千件である。Spark プランの無料枠 (1日あたり読み取り5万件、書き込み2万件、保存は 1GiB) に十分収まる
+- 接続先は `docs/assets/firebase-config.js` に書く (`apiKey` と `projectId`) 。どちらもブラウザに配る前提の値で、公開してよい。データを守るのはセキュリティルールである。値が `null` の間は、設定画面の同期の欄に「設定されていない」と出す
+- 同期するのは本番の既読データだけにする。サンプルを表示している間は同期しない
+
+### Firestore のデータ
+
+パス: `users/{uid}/reads/{記事ID}`
+
+| フィールド | 型 | 内容 |
+| --- | --- | --- |
+| `readAt` | 文字列または null | 既読にした日時 (`+09:00` 付き) 。既読を取り消したら null にする |
+| `changedAt` | 文字列 | 端末で既読を付けたり外したりした日時 (`+09:00` 付き) 。衝突を解くときに使う |
+| `updatedAt` | タイムスタンプ | Firestore に書いた時刻。サーバーの時刻 (`REQUEST_TIME`) を入れる。差分を取り込むときに使う |
+
+- 既読を取り消しても文書は消さず、`readAt` を null にする。取り消したことをほかの端末に伝えるため
+- 記事ごとに文書を分ける。2台が別々の記事を同時に操作しても、書き込みがぶつからない
+
+### 端末に保存するもの (localStorage)
+
+- 既読データ `kd:v1:reads` の形は変えない
+- `kd:v1:sync:auth`: `{ "email", "uid", "refreshToken" }` 。ID トークン (1時間で切れる) はメモリにだけ置く
+- `kd:v1:sync:state`: `{ "uid", "pending", "cursor", "lastSyncedAt" }`
+  - `pending`: まだ送っていない変更。`{ 記事ID: { "readAt": 文字列または null, "changedAt": 文字列 } }`
+  - `cursor`: 最後に受け取った文書の `{ "updatedAt", "name" }` 。`updatedAt` は RFC 3339 の文字列、`name` は文書のパス。まだ受け取っていなければ null
+  - `lastSyncedAt`: 最後に同期を終えた日時
+- ログアウトすると `kd:v1:sync:auth` と `kd:v1:sync:state` を消す。既読データは残す
+
+### 同期の手順
+
+1. ID トークンを用意する。なければリフレッシュトークンで取り直す
+2. 取り込み: 文書を `updatedAt` の古い順 (同じなら文書名の順) に並べ、`cursor` より後のものを500件ずつ受け取る。下の規則で端末の既読に反映し、`cursor` を最後に受け取った文書に進める。1回の `commit` で書いた文書は `updatedAt` がすべて同じになるので、`updatedAt` だけでは区切れない。そのため文書名も区切りに使う
+3. 送信: `pending` を500件ずつ `commit` で書く。送っている間に同じ記事が操作されたら、その記事は `pending` に残す
+
+取り込んだ文書は記事ごとに次の規則で反映する。
+
+| 端末の `pending` | Firestore と端末の状態 | 結果 |
+| --- | --- | --- |
+| ない | (問わない) | Firestore に合わせる。`readAt` があれば既読にし、null なら既読を外す |
+| ある | 両方とも既読 | `readAt` の早いほうを残す (最新号ボーナスを失わないため) 。Firestore のほうが早いか同じなら、Firestore に合わせて `pending` を消す |
+| ある | 両方とも未読 | `pending` を消す |
+| ある | 片方だけ既読 | `changedAt` の新しいほうを残す。Firestore のほうが新しいか同じなら、Firestore に合わせて `pending` を消す |
+
+`pending` がない記事は端末の値をすでに Firestore に送ってあるので、それより新しい Firestore の値にそのまま合わせてよい。
+
+### 同期するとき
+
+- 起動したとき、ほかのアプリから戻ってきたとき (前回の同期から1分以上たっていれば) 、設定の「今すぐ同期」を押したとき
+- 既読を付け外ししたとき、インポートしたとき、全削除したときは、変更を `pending` に積み、2秒待ってから同期する
+- 失敗しても `pending` は残り、次に同期するときに送る。通信できない間も既読の操作はいつもどおりでき、記録も端末の既読で計算する
+- 取り込みで既読が変わったら、今の画面をスクロール位置を保ったまま描き直す。設定の画面は描き直さず、同期の欄と既読の件数だけを更新する (インポートの結果などの表示を消さないため)
+
+### 最初のログイン
+
+- ログインしたら、端末の既読をすべて `pending` に積む。`changedAt` には `readAt` を入れる。ほかの端末でそのあと取り消した既読は、取り消した日時のほうが新しいので未読になる
+- Firestore と同じ日時かそれより後に読んだ既読は、取り込みの規則で `pending` から消える。送るのは、Firestore にない既読と、Firestore より早く読んだ既読だけになる
+- 端末にない既読は Firestore から取り込み、端末でも既読にする
+- 前回と同じアカウントでログインし直したとき (リフレッシュトークンが切れたときなど) は、`pending` と `cursor` をそのまま使う
+
+### インポートと全削除
+
+- インポートで変わった記事だけを `pending` に積む。`changedAt` はインポートした日時にする
+- ログインしている間の全削除は、すべての端末の既読を消す。記事ごとに `readAt` を null にした変更を `pending` に積む。確認の文で、ほかの端末の既読も消えることを伝える
+
+### ログイン
+
+- メールアドレスとパスワードでログインする。アカウントは Firebase のコンソールで自分の分を1つだけ作り、新規登録は止める。アプリには新規登録の画面を作らない
+- リフレッシュトークンが使えなくなったら (パスワードを変えたときなど) 、同期の欄に「もう一度ログインしてください」と出す。`pending` は残し、ログインし直したら送る
+- iPhone ではホーム画面のアプリと Safari のそれぞれでログインする (localStorage が別々のため)
+
+### 使う REST API
+
+| 用途 | 呼び先 |
+| --- | --- |
+| ログイン | `POST https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=<apiKey>` |
+| ID トークンの取り直し | `POST https://securetoken.googleapis.com/v1/token?key=<apiKey>` |
+| 取り込み | `POST https://firestore.googleapis.com/v1/projects/<projectId>/databases/(default)/documents/users/<uid>:runQuery` |
+| 送信 | `POST https://firestore.googleapis.com/v1/projects/<projectId>/databases/(default)/documents:commit` |
+
+### セキュリティルール
+
+Firestore のルールには次を設定する。本人だけが自分の既読を読み書きでき、形の違うデータと削除は受け付けない。
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/reads/{articleId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && articleId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['readAt', 'changedAt', 'updatedAt'])
+        && (request.resource.data.readAt == null || request.resource.data.readAt is string)
+        && request.resource.data.changedAt is string
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}
+```
+
+### 気をつけること
+
+- `<ユーザー名>.github.io` の下にある GitHub Pages のサイトは、どれも同じ localStorage を使う。同じアカウントでほかのサイトを公開すると、そのサイトのスクリプトからリフレッシュトークンを読めてしまう。読まれても、触れられるのは既読データだけである
+- API キーには Google Cloud のコンソールで HTTP リファラーの制限を付ける (公開 URL と `http://localhost:8000/*`)
+- 片方の端末だけが既読にしているときの衝突は、端末の時計で記録した `changedAt` で比べる。時計が大きくずれていると判定を誤ることがあるが、1人で使う前提なので許す
 
 ## 読み込みの方針
 
@@ -273,5 +390,6 @@ URL は次のとおりにする。旧 URL の `#/today` と `#/archive`、ハッ
 ## テスト
 
 - 計算部分のテストはリポジトリ直下の `tests/` に `*.test.mjs` の名前で置き、`node --test` で実行する (Node.js の標準機能だけを使う) 。Node.js 24 では `node --test tests/` のようにディレクトリを渡すとテストを実行できないため、引数は付けない
-- テストできるよう、`progress.js`、`news-list.js`、`transfer.js` は DOM と localStorage に触れない関数だけで書く。既読データと索引は引数で受け取る
+- テストできるよう、`progress.js`、`news-list.js`、`transfer.js`、`sync-merge.js` は DOM と localStorage に触れない関数だけで書く。既読データと索引は引数で受け取る
+- `sync-api.js` は `fetch` を引数で受け取り、テストでは偽の `fetch` を渡して、送る内容と受け取った値の読み方を確かめる
 - データの検証 (`scripts/validate-data.mjs`) のテストでは、サンプルデータを1か所ずつ壊し、検証が失敗することを確かめる

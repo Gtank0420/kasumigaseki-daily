@@ -114,11 +114,35 @@ WebFetch と WebSearch が Limited の制限を受けるかは、ドキュメン
 
 1〜2週間使ってから、件数、解説の深さ、XP の配分を見直す。
 
+## Phase 9: 既読の同期
+
+`design/architecture.md` の「既読の同期 (Firebase)」に沿って作る。Firebase を選んだのは、無料の Spark プランで支払い方法を登録せずに使え、しばらく使わなくてもプロジェクトが止まらないためである。GitHub のプライベートリポジトリに書く案と、Supabase を使う案も比べた。Supabase の無料プロジェクトは1週間ほど使われないと一時停止する。
+
+### Firebase の準備 (利用者がコンソールで行う)
+
+1. Firebase のコンソール (https://console.firebase.google.com) でプロジェクトを作る。Google アナリティクスは使わない。プランは Spark のままにし、支払い方法は登録しない
+2. プロジェクトの設定で、ウェブアプリを追加する。Firebase Hosting は使わない。表示される設定のうち、`apiKey` と `projectId` を `docs/assets/firebase-config.js` に書く
+3. Authentication を始め、ログイン方法で「メール / パスワード」を有効にする。メールリンクは使わない
+4. Authentication のユーザーの一覧で、自分のメールアドレスとパスワードのユーザーを1つ追加する
+5. Authentication の設定の「ユーザー アクション」で、新規登録 (作成) を許すチェックを外す。ほかの人がアカウントを作れないようにするため
+6. Firestore Database でデータベースを作る。エディションを聞かれたら Standard にする。ロケーションは `asia-northeast1` (東京) にする。ロケーションは後から変えられない。本番環境モードで始める
+7. Firestore のルールの画面に、`design/architecture.md` の「セキュリティルール」を貼って公開する
+8. Google Cloud のコンソールの「API とサービス」→「認証情報」で、Firebase が作ったブラウザ用の API キーを開き、次の制限を付ける
+   - アプリケーションの制限: ウェブサイト。`https://<ユーザー名>.github.io/*` と `http://localhost:8000/*`
+   - API の制限: Identity Toolkit API、Token Service API、Cloud Firestore API
+9. `docs/assets/firebase-config.js` を直したら `node scripts/stamp-assets.mjs` を実行し、コミットしてプッシュする
+
+### 完了条件
+
+- `node --test` が通る。反映の規則 (`sync-merge.js`) と REST API の呼び出し (`sync-api.js`) のテストがある
+- 設定画面でログインでき、PC で付けた既読がスマホに届く。スマホで取り消した既読が PC でも取り消される
+- 通信を切って既読を付け、つなぎ直すと送られる
+- 2台で別々の記事を既読にしてから同期すると、両方の既読が残る
+- サンプルを表示している間は同期しない
+- ログインしていない人はルールに阻まれて既読を読み書きできない
+
 ## 拡張案
 
-- **既読の同期**: スマホと PC で既読を共有したくなった場合の選択肢
-  - GitHub の個人アクセストークンを各端末に保存し、既読ログを別のプライベートリポジトリか Gist に書き込む
-  - Supabase や Firebase などの外部ストアを使う
 - **バッジ**: `design/gamification.md` の拡張案
 - **週間の振り返り**: 日曜日に、その週の重要ニュースを振り返る特集を定期タスクで生成する
 - **メモ機能**: 記事ごとに自分の考えを書き残す (localStorage)
