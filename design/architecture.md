@@ -39,6 +39,9 @@ docs/
     style.css
     app.js              エントリポイント。ルーティングと初期化
     data.js             JSON の読み込みとキャッシュ
+    dates.js            日本時間の日付の計算 (DOM に触れない)
+    dom.js              DOM を組み立てる補助関数
+    labels.js           画面に出す名前と、政策の段階・法令の階層の定数
     store.js            既読データ (localStorage) の読み書き
     progress.js         経験値・レベル・連続日数の計算
     views/
@@ -47,9 +50,11 @@ docs/
       archive.js        過去の記事
       stats.js          学習記録 (レベル・分野別グラフ)
       settings.js       設定
+      placeholder.js    まだ作っていない画面の仮の表示
     components/
       radar.js          SVG のレーダーチャート
-      card.js           記事カード
+      card.js           記事カードと既読の印
+      stage.js          政策の段階の進行表示と法令の階層
   data/                 本番のデータ
     fields.json         分野マスタ
     index.json          日付と記事の索引

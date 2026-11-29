@@ -1,0 +1,785 @@
+/* Kasumigaseki Daily
+   回覧される書類の見た目を下敷きにする。朱は既読の印にだけ使う。 */
+
+:root {
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --ink: #1b2430;
+  --ink-soft: #4a5563;
+  --ink-faint: #677080;
+  --rule: #dde2e8;
+  --rule-strong: #b6bec8;
+  --ict: #1f4e79;
+  --ict-tint: #e5edf5;
+  --gov: #4f5f22;
+  --gov-tint: #edf0e0;
+  --seal: #c0392b;
+  --focus: #2f6fb0;
+
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo, system-ui, sans-serif;
+  --font-serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "BIZ UDPMincho", serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-body: 1rem;
+  --fs-md: 1.1875rem;
+  --fs-lg: 1.4375rem;
+  --fs-xl: 1.75rem;
+
+  --radius: 10px;
+  --tabbar-h: 3.5rem;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14191f;
+    --surface: #1c232b;
+    --ink: #e3e7ec;
+    --ink-soft: #b3bcc6;
+    --ink-faint: #8f9aa6;
+    --rule: #2b343e;
+    --rule-strong: #4a5562;
+    --ict: #8fb5dc;
+    --ict-tint: #1f2c39;
+    --gov: #b6c47f;
+    --gov-tint: #262c1c;
+    --seal: #e46a5f;
+    --focus: #8fb5dc;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #14191f;
+  --surface: #1c232b;
+  --ink: #e3e7ec;
+  --ink-soft: #b3bcc6;
+  --ink-faint: #8f9aa6;
+  --rule: #2b343e;
+  --rule-strong: #4a5562;
+  --ict: #8fb5dc;
+  --ict-tint: #1f2c39;
+  --gov: #b6c47f;
+  --gov-tint: #262c1c;
+  --seal: #e46a5f;
+  --focus: #8fb5dc;
+  color-scheme: dark;
+}
+
+/* 基本 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.45;
+  font-feature-settings: "palt";
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.division-ict {
+  --accent: var(--ict);
+  --accent-tint: var(--ict-tint);
+}
+
+.division-gov {
+  --accent: var(--gov);
+  --accent-tint: var(--gov-tint);
+}
+
+/* 枠組み */
+
+.sample-banner {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 0.35rem 1rem;
+  padding-top: calc(0.35rem + env(safe-area-inset-top));
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.view {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem calc(var(--tabbar-h) + 2.5rem + env(safe-area-inset-bottom));
+}
+
+.view:focus {
+  outline: none;
+}
+
+.tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+}
+
+.tab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--tabbar-h);
+  color: var(--ink-faint);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.tab[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.tab[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 30%;
+  right: 30%;
+  height: 2px;
+  background: var(--ink);
+}
+
+.status {
+  padding: 3rem 0;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.empty p,
+.error-box p {
+  color: var(--ink-soft);
+  margin-top: 0.5rem;
+}
+
+.error-detail {
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+}
+
+.button {
+  margin-top: 1.25rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--surface);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 今日 */
+
+.issue-head {
+  padding-bottom: 1.25rem;
+}
+
+.issue-date {
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.issue-stale {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border-left: 3px solid var(--ink-soft);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.headline {
+  margin-top: 0.9rem;
+  line-height: 1.9;
+}
+
+.division {
+  margin-top: 1.75rem;
+}
+
+.division-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.division-head .division-label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+}
+
+.division-head .count {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.division-label {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1rem 1rem;
+}
+
+.card + .card {
+  border-top: 1px solid var(--rule);
+}
+
+.card:hover {
+  background: color-mix(in srgb, var(--accent-tint) 55%, var(--surface));
+}
+
+.card-link {
+  display: block;
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card:has(.card-link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.card-meta,
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+
+/* 「今日」では区分ごとの見出しに区分を出しているので、カードの区分ラベルは隠す */
+.division .card .division-label {
+  display: none;
+}
+
+.field-tag {
+  padding: 0 0.45rem;
+  border-radius: 4px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.recommend-tag {
+  padding: 0 0.45rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+.card-title {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.card-why {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* 既読の印: 未読は空の押印欄、既読は「済」の朱印 */
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1.5px dashed var(--rule-strong);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.seal.is-read {
+  border: 2px solid var(--seal);
+  color: var(--seal);
+  box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 3.5px var(--seal);
+  transform: rotate(-12deg);
+  opacity: 0.92;
+}
+
+/* 今週読むべき資料 */
+
+.materials {
+  margin-top: 2.25rem;
+}
+
+.section-head {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.material-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.material {
+  padding: 0.95rem 1rem 1rem;
+}
+
+.material + .material {
+  border-top: 1px solid var(--rule);
+}
+
+.material-title {
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.material-meta,
+.source-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.75rem;
+  margin-top: 0.2rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+}
+
+.material-why {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.material-focus {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.material-focus-label,
+.laws-label,
+.why-label {
+  display: inline-block;
+  margin-right: 0.6rem;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+/* 記事詳細 */
+
+.article-nav {
+  margin-bottom: 1rem;
+}
+
+.back {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.back::before {
+  content: "‹";
+  margin-right: 0.35rem;
+}
+
+.article-title {
+  margin-top: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.why {
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--accent-tint);
+}
+
+.why-label {
+  display: block;
+  margin: 0 0 0.1rem;
+  color: var(--accent);
+}
+
+.article-issue {
+  margin-top: 0.75rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+}
+
+.follow-up,
+.correction-flag {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.875rem;
+}
+
+.follow-up a {
+  text-underline-offset: 0.2em;
+}
+
+.article-section {
+  margin-top: 2.25rem;
+}
+
+.article-section > h2 {
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-serif);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.article-section h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.explainer-item:first-of-type h3 {
+  margin-top: 0.5rem;
+}
+
+.article-section p {
+  line-height: 1.85;
+}
+
+.points {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.points li + li {
+  margin-top: 0.35rem;
+}
+
+/* 政策の段階 */
+
+.stages {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25rem 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  left: calc(0.625rem - 1px);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--rule);
+}
+
+.stage:first-child::before {
+  top: 50%;
+}
+
+.stage:last-child::before {
+  bottom: 50%;
+}
+
+.stage-dot {
+  position: relative;
+  justify-self: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.stage.is-done .stage-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.stage.is-current {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.stage.is-current .stage-dot {
+  width: 1rem;
+  height: 1rem;
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-tint);
+}
+
+.stage.is-skipped {
+  color: var(--ink-faint);
+}
+
+.stage.is-skipped .stage-dot {
+  border-style: dashed;
+  background: transparent;
+}
+
+.stage-tag {
+  padding: 0 0.5rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.stage-skip {
+  font-size: var(--fs-xs);
+  color: var(--ink-faint);
+}
+
+.stage-note,
+.legal-note {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* 法令の階層 */
+
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+}
+
+.level.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 700;
+}
+
+.laws {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+}
+
+/* 利害関係者・用語・出典・訂正 */
+
+.stakeholders,
+.terms {
+  margin: 0;
+}
+
+.stakeholders dt,
+.terms dt {
+  font-weight: 700;
+}
+
+.stakeholders dd,
+.terms dd {
+  margin: 0.1rem 0 0.75rem;
+  color: var(--ink-soft);
+}
+
+.terms dt {
+  margin-top: 0.25rem;
+}
+
+.source-group + .source-group {
+  margin-top: 0.5rem;
+}
+
+.sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source {
+  padding: 0.55rem 0;
+}
+
+.source + .source {
+  border-top: 1px solid var(--rule);
+}
+
+.source-title {
+  text-underline-offset: 0.2em;
+}
+
+.access-badge {
+  padding: 0 0.4rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  color: var(--ink-soft);
+}
+
+.corrections {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.corrections li + li {
+  margin-top: 0.5rem;
+}
+
+.correction-at {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+}
+
+@media (min-width: 48rem) {
+  .view {
+    padding-top: 2.5rem;
+  }
+
+  .issue-date {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

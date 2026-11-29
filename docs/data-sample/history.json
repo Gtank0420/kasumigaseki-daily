@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-06",
+      "title": "【サンプル】主要国の首脳会合で、信頼できる通信インフラに関する共同声明がまとまる",
+      "topic_key": "首脳会合-通信インフラ-共同声明",
+      "urls": [
+        "https://example.com/sample/mofa/statement",
+        "https://example.com/sample/news/summit"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-05",
+      "title": "【サンプル】自治体のシステム標準化で、移行の期限に間に合わない団体の数が公表される",
+      "topic_key": "自治体システム標準化-移行状況",
+      "urls": [
+        "https://example.com/sample/soumu/hyojunka"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-04",
+      "title": "【サンプル】国際標準化の会合で、次世代の移動通信の要求条件が議論される",
+      "topic_key": "次世代移動通信-要求条件-国際会合",
+      "urls": [
+        "https://example.com/sample/intl/meeting-report",
+        "https://example.com/sample/soumu/intl"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-03",
+      "title": "【サンプル】乗り換え手続きのガイドライン改正案について、事業者団体が実施時期の延期を求める",
+      "topic_key": "乗り換え手続き-ガイドライン改正",
+      "urls": [
+        "https://example.com/sample/industry/youbou"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-02",
+      "title": "【サンプル】データセンターの地方分散を進める法案の骨子が、有識者会議で示される",
+      "topic_key": "データセンター-地方分散-法案",
+      "urls": [
+        "https://example.com/sample/soumu/dc-kaigi",
+        "https://example.com/sample/news/dc"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "id": "2026-11-29-01",
+      "title": "【サンプル】周波数の再割当ての手続きを定める省令改正案に、意見の募集が始まる",
+      "topic_key": "周波数再割当て-省令改正",
+      "urls": [
+        "https://example.com/sample/soumu/spectrum-pc",
+        "https://example.com/sample/egov/pc-123",
+        "https://example.com/sample/news/spectrum"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "id": "2026-11-28-03",
+      "title": "【サンプル】消費者物価の上昇率が3か月ぶりに縮小する",
+      "topic_key": "消費者物価指数-10月",
+      "urls": [
+        "https://example.com/sample/stat/cpi"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "id": "2026-11-28-02",
+      "title": "【サンプル】地方の放送ネットワークの維持に向けた検討会が始まる",
+      "topic_key": "放送ネットワーク-維持-検討会",
+      "urls": [
+        "https://example.com/sample/soumu/broadcast-01"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "id": "2026-11-28-01",
+      "title": "【サンプル】通信事業者向けのサイバー攻撃対策の指針が改められる",
+      "topic_key": "サイバー攻撃対策-指針改正",
+      "urls": [
+        "https://example.com/sample/soumu/cyber-guideline",
+        "https://example.com/sample/news/cyber"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "id": "2026-11-27-04",
+      "title": "【サンプル】通信と放送に関わる法案の審議日程が、衆議院の委員会で固まる",
+      "topic_key": "通信放送法案-審議日程",
+      "urls": [
+        "https://example.com/sample/shugiin/schedule"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "id": "2026-11-27-03",
+      "title": "【サンプル】来年度予算の編成に向け、歳出の上限をめぐる調整が続く",
+      "topic_key": "来年度予算-編成",
+      "urls": [
+        "https://example.com/sample/cao/yosan-hoshin",
+        "https://example.com/sample/news/yosan"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "id": "2026-11-27-02",
+      "title": "【サンプル】大規模プラットフォーム事業者の削除対応の状況が初めて公表される",
+      "topic_key": "プラットフォーム-運用状況公表",
+      "urls": [
+        "https://example.com/sample/soumu/platform-report",
+        "https://example.com/sample/industry/transparency"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "id": "2026-11-27-01",
+      "title": "【サンプル】携帯電話の乗り換え手続きの簡素化に向け、ガイドライン改正案が示される",
+      "topic_key": "乗り換え手続き-ガイドライン改正",
+      "urls": [
+        "https://example.com/sample/soumu/kenkyukai-05",
+        "https://example.com/sample/news/norikae"
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "date": "2026-11-27",
+      "title": "(サンプル) 情報通信に関する年次報告書",
+      "url": "https://example.com/sample/soumu/annual-report"
+    }
+  ]
+}

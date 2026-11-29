@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "latest": "2026-11-29",
+  "last_generated_at": "2026-11-29T06:23:05+09:00",
+  "days": [
+    {
+      "date": "2026-11-29",
+      "generated_at": "2026-11-29T06:23:05+09:00",
+      "updated_at": null,
+      "headline": "携帯電話の周波数を再び割り当てる手続きについて、省令の改正案への意見の募集が始まった。乗り換え手続きのガイドライン改正案には続報があった。いずれも架空の記事である。",
+      "count": 6,
+      "articles": [
+        {
+          "id": "2026-11-29-01",
+          "division": "ict",
+          "field": "ict-spectrum",
+          "title": "【サンプル】周波数の再割当ての手続きを定める省令改正案に、意見の募集が始まる",
+          "read_minutes": 7
+        },
+        {
+          "id": "2026-11-29-02",
+          "division": "ict",
+          "field": "ict-ai-infra",
+          "title": "【サンプル】データセンターの地方分散を進める法案の骨子が、有識者会議で示される",
+          "read_minutes": 6
+        },
+        {
+          "id": "2026-11-29-03",
+          "division": "ict",
+          "field": "ict-telecom",
+          "title": "【サンプル】乗り換え手続きのガイドライン改正案について、事業者団体が実施時期の延期を求める",
+          "read_minutes": 4
+        },
+        {
+          "id": "2026-11-29-04",
+          "division": "ict",
+          "field": "ict-rd-intl",
+          "title": "【サンプル】国際標準化の会合で、次世代の移動通信の要求条件が議論される",
+          "read_minutes": 5
+        },
+        {
+          "id": "2026-11-29-05",
+          "division": "gov",
+          "field": "gov-mic-other",
+          "title": "【サンプル】自治体のシステム標準化で、移行の期限に間に合わない団体の数が公表される",
+          "read_minutes": 3
+        },
+        {
+          "id": "2026-11-29-06",
+          "division": "gov",
+          "field": "gov-diplomacy",
+          "title": "【サンプル】主要国の首脳会合で、信頼できる通信インフラに関する共同声明がまとまる",
+          "read_minutes": 3
+        }
+      ],
+      "weekly_materials": []
+    },
+    {
+      "date": "2026-11-28",
+      "generated_at": "2026-11-28T06:25:12+09:00",
+      "updated_at": "2026-11-28T12:10:00+09:00",
+      "headline": "通信事業者向けのサイバー攻撃対策の指針が改められた。地方の放送ネットワークの維持に向けた検討会も始まった。いずれも架空の記事である。",
+      "count": 3,
+      "articles": [
+        {
+          "id": "2026-11-28-01",
+          "division": "ict",
+          "field": "ict-security",
+          "title": "【サンプル】通信事業者向けのサイバー攻撃対策の指針が改められる",
+          "read_minutes": 6
+        },
+        {
+          "id": "2026-11-28-02",
+          "division": "ict",
+          "field": "ict-broadcast",
+          "title": "【サンプル】地方の放送ネットワークの維持に向けた検討会が始まる",
+          "read_minutes": 5
+        },
+        {
+          "id": "2026-11-28-03",
+          "division": "gov",
+          "field": "gov-economy",
+          "title": "【サンプル】消費者物価の上昇率が3か月ぶりに縮小する",
+          "read_minutes": 3
+        }
+      ],
+      "weekly_materials": []
+    },
+    {
+      "date": "2026-11-27",
+      "generated_at": "2026-11-27T06:21:40+09:00",
+      "updated_at": null,
+      "headline": "携帯電話の乗り換え手続きを簡素にするガイドラインの改正案が示された。来年度予算の編成に向けた調整も続いている。いずれも架空の記事である。",
+      "count": 4,
+      "articles": [
+        {
+          "id": "2026-11-27-01",
+          "division": "ict",
+          "field": "ict-telecom",
+          "title": "【サンプル】携帯電話の乗り換え手続きの簡素化に向け、ガイドライン改正案が示される",
+          "read_minutes": 6
+        },
+        {
+          "id": "2026-11-27-02",
+          "division": "ict",
+          "field": "ict-platform",
+          "title": "【サンプル】大規模プラットフォーム事業者の削除対応の状況が初めて公表される",
+          "read_minutes": 5
+        },
+        {
+          "id": "2026-11-27-03",
+          "division": "gov",
+          "field": "gov-budget",
+          "title": "【サンプル】来年度予算の編成に向け、歳出の上限をめぐる調整が続く",
+          "read_minutes": 3
+        },
+        {
+          "id": "2026-11-27-04",
+          "division": "gov",
+          "field": "gov-politics",
+          "title": "【サンプル】通信と放送に関わる法案の審議日程が、衆議院の委員会で固まる",
+          "read_minutes": 3
+        }
+      ],
+      "weekly_materials": [
+        {
+          "title": "(サンプル) 情報通信に関する年次報告書",
+          "publisher": "総務省 (サンプル)",
+          "url": "https://example.com/sample/soumu/annual-report",
+          "why": "情報通信の市場と政策の動きを、1年分まとめた資料である。入省前に全体像をつかむのに向いている。",
+          "focus": "第1章の特集と、政策動向の章",
+          "read_minutes": 60
+        }
+      ]
+    }
+  ]
+}

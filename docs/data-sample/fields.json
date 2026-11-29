@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "divisions": [
+    {
+      "id": "ict",
+      "label": "区分①",
+      "name": "総務省 情報通信行政の職員として知っておくべきニュース",
+      "short": "情報通信行政"
+    },
+    {
+      "id": "gov",
+      "label": "区分②",
+      "name": "行政官として知っておくべきニュース",
+      "short": "行政官の基礎"
+    }
+  ],
+  "fields": [
+    { "id": "ict-telecom", "division": "ict", "order": 1, "name": "電気通信事業・競争政策", "short": "通信事業" },
+    { "id": "ict-spectrum", "division": "ict", "order": 2, "name": "電波・周波数", "short": "電波" },
+    { "id": "ict-security", "division": "ict", "order": 3, "name": "サイバーセキュリティ・通信の秘密・利用者情報", "short": "サイバー" },
+    { "id": "ict-platform", "division": "ict", "order": 4, "name": "インターネット上の情報流通・プラットフォーム", "short": "情報流通" },
+    { "id": "ict-broadcast", "division": "ict", "order": 5, "name": "放送", "short": "放送" },
+    { "id": "ict-ai-infra", "division": "ict", "order": 6, "name": "AI・データ・デジタルインフラ", "short": "AI・インフラ" },
+    { "id": "ict-rd-intl", "division": "ict", "order": 7, "name": "研究開発・国際標準化・海外展開", "short": "研究・国際" },
+    { "id": "ict-postal", "division": "ict", "order": 8, "name": "郵政", "short": "郵政" },
+    { "id": "gov-politics", "division": "gov", "order": 1, "name": "政治・国会", "short": "政治" },
+    { "id": "gov-budget", "division": "gov", "order": 2, "name": "予算・財政・税制", "short": "財政" },
+    { "id": "gov-economy", "division": "gov", "order": 3, "name": "経済・社会", "short": "経済" },
+    { "id": "gov-mic-other", "division": "gov", "order": 4, "name": "総務省の他分野", "short": "総務省他" },
+    { "id": "gov-digital-growth", "division": "gov", "order": 5, "name": "政府全体のデジタル政策・成長戦略", "short": "成長戦略" },
+    { "id": "gov-diplomacy", "division": "gov", "order": 6, "name": "外交・安全保障・国際情勢", "short": "外交" },
+    { "id": "gov-civil-service", "division": "gov", "order": 7, "name": "公務員制度・行政のあり方", "short": "公務員" }
+  ]
+}

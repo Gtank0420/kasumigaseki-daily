@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14191f" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex">
+  <title>Kasumigaseki Daily</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <div class="sample-banner" id="sample-banner" hidden>サンプルデータを表示しています</div>
+  <main class="view" id="view" tabindex="-1">
+    <p class="status">読み込んでいます</p>
+  </main>
+  <nav class="tabbar" aria-label="画面の切り替え">
+    <a class="tab" href="#/today" data-tab="today">今日</a>
+    <a class="tab" href="#/archive" data-tab="archive">過去</a>
+    <a class="tab" href="#/stats" data-tab="stats">記録</a>
+    <a class="tab" href="#/settings" data-tab="settings">設定</a>
+  </nav>
+  <noscript><p class="status">このアプリは JavaScript を有効にして使います。</p></noscript>
+</body>
+</html>
