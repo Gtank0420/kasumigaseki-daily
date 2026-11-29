@@ -335,7 +335,7 @@ a {
 /* 今日: トップ記事と記事の一覧。行は画面幅いっぱいに取り、1px の罫線で区切る。
    新聞社のアプリで写真を置く位置に、分野のイラストを区分の色で置く */
 
-:root:is([data-route="today"], [data-route="article"], [data-route="archive"]) body {
+:root:is([data-route="today"], [data-route="article"], [data-route="archive"], [data-route="stats"]) body {
   background: var(--paper);
   color: var(--text);
 }
@@ -638,7 +638,8 @@ a {
 /* 狭い画面では、一覧の行と罫線、トップ記事のイラストを画面の端まで伸ばす */
 @media (max-width: 59.99rem) {
   .story,
-  .material {
+  .material,
+  .weak-item {
     margin-inline: -1rem;
     padding-inline: 1rem;
   }
@@ -741,21 +742,6 @@ a {
   fill: none;
   stroke: currentColor;
   stroke-width: 4.5;
-}
-
-.division-head {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin-bottom: 0.6rem;
-  font-family: var(--font-serif);
-  font-size: var(--fs-md);
-  font-weight: 600;
-}
-
-.division-head .division-label {
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
 }
 
 .division-head .count {
@@ -1194,36 +1180,34 @@ a {
   }
 }
 
-/* 経験値バー */
+/* 経験値バー: 「今日」の読んだ本数のバーと同じく、角を丸めない */
 
 .xp-bar {
   position: relative;
   display: block;
   overflow: hidden;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--rule);
+  height: 0.375rem;
+  background: var(--line);
 }
 
 .xp-bar-sm {
-  height: 0.3125rem;
+  height: 0.25rem;
 }
 
 .xp-bar-fill {
   display: block;
   height: 100%;
-  min-width: 0.3125rem;
-  border-radius: inherit;
-  background: var(--ink);
+  min-width: 0.25rem;
+  background: var(--text);
   transition: width 0.4s ease;
 }
 
 .lv {
   margin-right: 0.1em;
+  color: var(--text-3);
   font-family: var(--font-sans);
-  font-size: 0.55em;
+  font-size: 0.5em;
   font-weight: 700;
-  color: var(--ink-faint);
 }
 
 /* 記事詳細の「読んだ」: 既読にすると「済」の朱印を押す (朱を使うのはここだけ) */
@@ -1383,30 +1367,28 @@ a {
   }
 }
 
-/* 記録 */
+/* 記録: 白地に罫線で区切る。区分の色はレーダーチャート、分野のイラスト、表の Lv にだけ使う */
 
 .stats-empty {
   margin-bottom: 1rem;
-  color: var(--ink-soft);
+  color: var(--text-2);
+  line-height: 1.8;
 }
 
 .overall {
-  padding: 1.1rem 1.1rem 1rem;
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  background: var(--surface);
+  padding-bottom: 1.1rem;
 }
 
 .overall-main {
   display: flex;
   align-items: center;
-  gap: 1.1rem;
+  gap: 1.25rem;
   margin-bottom: 0.9rem;
 }
 
 .overall-level {
   font-family: var(--font-serif);
-  font-size: 3rem;
+  font-size: 3.5rem;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -1414,14 +1396,14 @@ a {
 
 .overall-title {
   font-family: var(--font-serif);
-  font-size: var(--fs-lg);
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .overall-next {
+  color: var(--text-2);
   font-size: 0.875rem;
-  color: var(--ink-soft);
 }
 
 .overall-meta {
@@ -1429,8 +1411,8 @@ a {
   flex-wrap: wrap;
   gap: 0.1rem 1rem;
   margin-top: 0.5rem;
-  font-size: var(--fs-sm);
-  color: var(--ink-faint);
+  color: var(--text-3);
+  font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1441,62 +1423,81 @@ a {
 .tiles {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .tile {
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: 0.9rem 0;
+}
+
+.tile + .tile {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--line);
 }
 
 .tile-label {
-  font-size: var(--fs-sm);
-  color: var(--ink-faint);
+  color: var(--text-3);
+  font-size: var(--fs-xs);
 }
 
 .tile-value {
   font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
 
 .tile-unit {
-  margin-left: 0.15rem;
+  margin-left: 0.2rem;
+  color: var(--text-2);
   font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 400;
-  color: var(--ink-soft);
 }
 
 .weak,
 .recent,
 .stats-division {
-  margin-top: 2rem;
+  margin-top: 2.5rem;
+}
+
+.recent > .section-rule,
+.stats-division > .section-rule {
+  margin-bottom: 0.75rem;
 }
 
 .weak-list {
-  display: grid;
-  gap: 0.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* 「今日」の行と同じく、文の右に分野のイラストを置く */
 .weak-item {
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.weak-item .division-label {
-  font-size: var(--fs-sm);
+.weak-item:last-child {
+  border-bottom: 0;
+}
+
+.weak-division {
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.weak-text {
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .weak-text strong {
@@ -1505,14 +1506,18 @@ a {
 }
 
 .weak-meta {
-  font-size: var(--fs-sm);
-  color: var(--ink-faint);
+  margin-top: 0.15rem;
+  color: var(--text-3);
+  font-size: var(--fs-xs);
 }
 
 .weak-link {
   display: block;
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
+  color: var(--text-2);
   font-size: 0.875rem;
+  line-height: 1.6;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
@@ -1521,23 +1526,20 @@ a {
   align-items: baseline;
   gap: 1rem;
   margin-bottom: 0.4rem;
+  color: var(--text-2);
   font-size: 0.875rem;
-  color: var(--ink-soft);
 }
 
 .recent-summary strong {
   margin-right: 0.1rem;
+  color: var(--text);
   font-family: var(--font-serif);
-  font-size: 1.5rem;
-  color: var(--ink);
+  font-size: 1.75rem;
   font-variant-numeric: tabular-nums;
 }
 
 .chart-box {
-  padding: 0.75rem 0.5rem 0.5rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: 0.5rem 0;
 }
 
 /* 棒グラフ */
@@ -1551,29 +1553,29 @@ a {
 }
 
 .bars-grid {
-  stroke: var(--rule);
+  stroke: var(--line);
   stroke-width: 1;
   stroke-dasharray: 2 3;
 }
 
 .bars-base {
-  stroke: var(--rule-strong);
+  stroke: var(--text-3);
   stroke-width: 1;
 }
 
 .bars-tick {
-  fill: var(--ink-faint);
+  fill: var(--text-3);
   font-family: var(--font-sans);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 
 .bars-bar {
-  fill: var(--ink-soft);
+  fill: var(--text-3);
 }
 
 .bars-day.is-today .bars-bar {
-  fill: var(--ink);
+  fill: var(--text);
 }
 
 .bars-hit {
@@ -1581,14 +1583,10 @@ a {
 }
 
 .bars-day:hover .bars-hit {
-  fill: color-mix(in srgb, var(--ink) 6%, transparent);
+  fill: color-mix(in srgb, var(--text) 6%, transparent);
 }
 
 /* レーダーチャート */
-
-.stats-division .chart-box {
-  margin-bottom: 0.75rem;
-}
 
 .radar {
   display: block;
@@ -1602,22 +1600,22 @@ a {
 .radar-ring,
 .radar-spoke {
   fill: none;
-  stroke: var(--rule);
+  stroke: var(--line);
   stroke-width: 1;
 }
 
 .radar-ring.is-outer {
-  stroke: var(--rule-strong);
+  stroke: var(--text-3);
 }
 
 .radar-scale {
-  fill: var(--ink-faint);
+  fill: var(--text-3);
   font-family: var(--font-sans);
   font-size: 10px;
 }
 
 .radar-area {
-  fill: color-mix(in srgb, var(--accent) 18%, transparent);
+  fill: color-mix(in srgb, var(--accent) 22%, transparent);
   stroke: var(--accent);
   stroke-width: 2;
   stroke-linejoin: round;
@@ -1625,7 +1623,7 @@ a {
 
 .radar-dot {
   fill: var(--accent);
-  stroke: var(--surface);
+  stroke: var(--paper);
   stroke-width: 2;
 }
 
@@ -1634,14 +1632,14 @@ a {
 }
 
 .radar-label {
-  fill: var(--ink);
+  fill: var(--text);
   font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 700;
 }
 
 .radar-level {
-  fill: var(--ink-faint);
+  fill: var(--text-3);
   font-family: var(--font-sans);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
@@ -1651,46 +1649,63 @@ a {
   stroke-width: 3;
 }
 
-/* 分野別の表 */
+/* 分野別の表: 枠で囲まず、行を罫線で区切る。分野名の前に分野のイラストを小さく置く */
 
 .field-table {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .field-table th,
 .field-table td {
-  padding: 0.55rem 0.7rem;
-  border-top: 1px solid var(--rule);
+  padding: 0.65rem 0.5rem;
+  border-top: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
-.field-table thead th {
-  border-top: 0;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--ink-faint);
+.field-table th:first-child {
+  padding-left: 0;
 }
 
-.field-table tbody th {
+.field-table th:last-child,
+.field-table td:last-child {
+  padding-right: 0;
+}
+
+.field-table thead th {
+  border-top: 1px solid var(--line-strong);
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.field-table tbody th:first-child {
+  position: relative;
+  padding-left: 2.1rem;
   font-weight: 400;
 }
 
 .field-table .num {
-  width: 3.4rem;
+  width: 3.2rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .field-table tbody td:nth-child(2) {
+  color: var(--accent);
   font-weight: 700;
+}
+
+.field-cell-icon {
+  position: absolute;
+  top: 0.6rem;
+  left: 0;
+  width: 1.5rem;
+  height: 1.5rem;
   color: var(--accent);
 }
 
@@ -1702,15 +1717,13 @@ a {
   display: block;
   overflow: hidden;
   height: 3px;
-  margin-top: 0.3rem;
-  border-radius: 999px;
-  background: var(--rule);
+  margin-top: 0.35rem;
+  background: var(--line);
 }
 
 .field-cell-bar span {
   display: block;
   height: 100%;
-  border-radius: inherit;
   background: var(--accent);
 }
 
@@ -1812,7 +1825,8 @@ a {
 
 /* 過去 */
 
-.archive .page-title {
+.archive .page-title,
+.stats .page-title {
   margin: 0.25rem 0 1rem;
   font-size: 1.5rem;
   font-weight: 700;

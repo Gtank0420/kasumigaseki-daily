@@ -2,6 +2,7 @@ import { h } from '../dom.js';
 import { xpBar } from '../components/level.js';
 import { radarChart } from '../components/radar.js';
 import { dailyBars } from '../components/bars.js';
+import { fieldIcon } from '../components/illustrations.js';
 import { DAILY_CHART_DAYS } from '../progress.js';
 
 const num = (n) => n.toLocaleString('ja-JP');
@@ -67,14 +68,18 @@ function weakFieldsBox(ctx) {
 
   const latestDay = ctx.index.days.find((d) => d.date === p.latest.date);
   return h('section', { class: 'weak', 'aria-labelledby': 'weak-head' },
-    h('h2', { class: 'section-head', id: 'weak-head' }, '次に読むと伸びる分野'),
+    h('h2', { class: 'section-rule', id: 'weak-head' }, '次に読むと伸びる分野'),
+    // 「今日」の一覧と同じく、分野のイラストを右に置く
     h('ul', { class: 'weak-list' }, items.map(({ division, field }) => {
       const pick = latestDay?.articles.find((a) => p.recommendedIds.has(a.id) && a.field === field.id);
       return h('li', { class: `weak-item division-${division.id}` },
-        h('span', { class: 'division-label' }, division.label),
-        h('p', { class: 'weak-text' }, '次は', h('strong', {}, field.name), 'を読むと伸びる'),
-        h('p', { class: 'weak-meta' }, `Lv.${field.level}・${num(field.xp)} XP`),
-        pick ? h('a', { class: 'weak-link', href: `#/article/${encodeURIComponent(pick.id)}` }, `最新の号の記事: ${pick.title}`) : null,
+        h('div', { class: 'weak-body' },
+          h('p', { class: 'weak-division' }, `${division.label} ${division.short}`),
+          h('p', { class: 'weak-text' }, '次は', h('strong', {}, field.name), 'を読むと伸びる'),
+          h('p', { class: 'weak-meta' }, `Lv.${field.level}・${num(field.xp)} XP`),
+          pick ? h('a', { class: 'weak-link', href: `#/article/${encodeURIComponent(pick.id)}` }, `最新の号の記事: ${pick.title}`) : null,
+        ),
+        h('span', { class: 'story-thumb', 'aria-hidden': 'true' }, fieldIcon(field.id)),
       );
     })),
   );
@@ -84,7 +89,7 @@ function recentChart(p) {
   const total = p.daily.reduce((s, d) => s + d.count, 0);
   const days = p.daily.filter((d) => d.count > 0).length;
   return h('section', { class: 'recent', 'aria-labelledby': 'recent-head' },
-    h('h2', { class: 'section-head', id: 'recent-head' }, `最近${DAILY_CHART_DAYS}日の既読数`),
+    h('h2', { class: 'section-rule', id: 'recent-head' }, `最近${DAILY_CHART_DAYS}日の既読数`),
     h('p', { class: 'recent-summary' },
       h('span', {}, h('strong', {}, num(total)), '件'),
       h('span', {}, `読んだ日 ${days}日`),
@@ -101,10 +106,10 @@ function recentChart(p) {
 function divisionSection(d) {
   const headId = `stats-${d.id}`;
   return h('section', { class: `stats-division division-${d.id}`, 'aria-labelledby': headId },
-    h('h2', { class: 'division-head', id: headId },
-      h('span', { class: 'division-label' }, d.label),
-      h('span', { class: 'division-name' }, d.short),
-      h('span', { class: 'count' }, `${num(d.readCount)}件・${num(d.xp)} XP`),
+    h('h2', { class: 'section-rule', id: headId },
+      h('span', { class: 'section-rule-label' }, d.label),
+      h('span', {}, d.short),
+      h('span', { class: 'section-rule-count' }, `${num(d.readCount)}件・${num(d.xp)} XP`),
     ),
     h('div', { class: 'chart-box' },
       radarChart(d.fields, {
@@ -130,6 +135,7 @@ function fieldTable(d) {
     h('tbody', {},
       d.fields.map((f) => h('tr', {},
         h('th', { scope: 'row' },
+          h('span', { class: 'field-cell-icon', 'aria-hidden': 'true' }, fieldIcon(f.id)),
           h('span', { class: 'field-cell-name' }, f.name),
           h('span', { class: 'field-cell-bar', 'aria-hidden': 'true' },
             h('span', { style: `width: ${Math.round(f.ratio * 100)}%` })),
