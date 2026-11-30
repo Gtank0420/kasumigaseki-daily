@@ -1,6 +1,7 @@
 import { h, setChildren } from '../dom.js';
 import { jstDate } from '../dates.js';
 import { storyItem } from '../components/story.js';
+import { tap } from '../haptics.js';
 import {
   ALL, PAGE_SIZE, DEFAULT_FILTER, SWIPE, findNewsTab, newsTabOfField, newsTabOrder, adjacentNewsTab, swipeAxis, swipeStep,
   isFiltered, queryTerms, listArticles, groupByDay, splitContinuation, dayHeading, weeklyMaterials,
@@ -170,6 +171,7 @@ export async function renderNews(ctx, route, nav) {
 
   /** 別のタブに切り替える。focus: 描き直したあと、そのタブにフォーカスを移すか。swipe: 横に払って切り替えたときの向き */
   function switchTab(id, { focus = false, swipe = 0 } = {}) {
+    tap();
     state.tabsScrollLeft = scroller.scrollLeft;
     state.focusTab = focus;
     state.swipeIn = swipe;

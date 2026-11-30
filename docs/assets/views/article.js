@@ -7,6 +7,7 @@ import { fieldIcon } from '../components/illustrations.js';
 import { celebrate } from '../components/level.js';
 import { showToast } from '../components/toast.js';
 import { markRead, unmarkRead } from '../store.js';
+import { tap } from '../haptics.js';
 import { indexArticles, articleXp, xpOfRead, diffProgress } from '../progress.js';
 import { jstIsoString } from '../dates.js';
 import { buildAskPrompt, CLAUDE_URL } from '../ask-prompt.js';
@@ -108,6 +109,7 @@ function readPanel(ctx, article) {
   };
 
   button.addEventListener('click', () => {
+    tap();
     const before = current.refresh();
     const wasRead = before.isRead(id);
     const lostXp = wasRead ? xpOfRead(id, before.reads, before.index)?.total ?? 0 : 0;
@@ -140,6 +142,7 @@ function askButton(makeText) {
       showToast('コピーできなかった', { kind: 'info' });
       return;
     }
+    tap();
     button.classList.add('is-done');
     clearTimeout(timer);
     timer = setTimeout(() => button.classList.remove('is-done'), 2000);

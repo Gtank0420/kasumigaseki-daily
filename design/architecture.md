@@ -55,6 +55,7 @@ docs/
     sync-engine.js      既読の同期の流れ (ログイン、取り込み、送信、ログアウト) 。REST API と保存先を引数で受け取る
     sync.js             既読の同期を画面につなぎ、同期するタイミングを受け持つ
     theme.js            表示テーマを画面に当てる
+    haptics.js          操作したときの軽い振動 (Vibration API。対応しないブラウザでは何もしない)
     views/
       news.js           ニュース (分野タブ、日付ごとの一覧)
       article.js        記事詳細
