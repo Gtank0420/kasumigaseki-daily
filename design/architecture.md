@@ -44,13 +44,13 @@ docs/
     style.css
     app.js              エントリポイント。ルーティングと初期化
     data.js             JSON の読み込みとキャッシュ
-    dates.js            日本時間の日付の計算 (DOM に触れない)
+    dates.js            日本時間の日付の計算と、クイズのセット ID に使う週番号 (DOM に触れない)
     dom.js              DOM を組み立てる補助関数
     labels.js           画面に出す名前と、政策の段階・法令の階層の定数
     ask-prompt.js       記事を Claude に質問するときに渡すテキストの組み立て (DOM に触れない)
     store.js            既読データと設定 (localStorage) の読み書き
     progress.js         経験値・レベル・連続日数の計算
-    quiz.js             クイズの週番号、成績、正答率の計算 (DOM と localStorage に触れない)
+    quiz.js             クイズのセットの状態、成績、正答率の計算 (DOM と localStorage に触れない)
     news-list.js        ニュース画面の一覧の並べ方、絞り込み、見出しの検索、日付ごとの区切り (DOM に触れない)
     transfer.js         既読データのエクスポートとインポートの形式 (DOM に触れない)
     firebase-config.js  既読の同期に使う Firebase の接続先 (apiKey と projectId)
@@ -505,7 +505,7 @@ service cloud.firestore {
 
 - 計算部分のテストはリポジトリ直下の `tests/` に `*.test.mjs` の名前で置き、`node --test` で実行する (Node.js の標準機能だけを使う) 。Node.js 24 では `node --test tests/` のようにディレクトリを渡すとテストを実行できないため、引数は付けない
 - テストできるよう、`progress.js`、`news-list.js`、`quiz.js`、`transfer.js`、`sync-merge.js` は DOM と localStorage に触れない関数だけで書く。既読データ、クイズの回答、索引は引数で受け取る
-- `quiz.js` のテストでは、週番号 (年の境目を含む) 、セットの状態、初回の回答だけを数えること、正解を訂正したときの正誤、分野別の正答率を確かめる
+- `quiz.js` のテストでは、セットの状態、初回の回答だけを数えること、正解を訂正したときの正誤、分野別の正答率を確かめる。週番号 (年の境目を含む) は `dates.js` のテスト (`tests/dates.test.mjs`) で確かめる
 - `sync-api.js` は `fetch` を引数で受け取り、テストでは偽の `fetch` を渡して、送る内容と受け取った値の読み方を確かめる
 - `sync-engine.js` のテストでは、偽の Firebase (ログイン、トークンの取り直し、Firestore の取り込みと書き込み) を `fetch` として渡し、2台の端末の間で既読と取り消しが行き来するかを確かめる
-- データの検証 (`scripts/validate-data.mjs`) のテストでは、サンプルデータを1か所ずつ壊し、検証が失敗することを確かめる
+- データの検証 (`scripts/validate-data.mjs`) のテストでは、サンプルデータ (クイズを含む) を1か所ずつ壊し、検証が失敗することを確かめる

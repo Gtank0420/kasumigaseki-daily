@@ -29,6 +29,24 @@ export function addDays(ymd, days) {
   return t.toISOString().slice(0, 10);
 }
 
+/** YYYY-MM-DD の曜日。月曜を 0、日曜を 6 とする */
+export function weekdayFromMonday(ymd) {
+  const [y, m, d] = ymd.split('-').map(Number);
+  return (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7;
+}
+
+/**
+ * YYYY-MM-DD を含む週の ISO 8601 の週番号を「2026-W49」の形で返す。クイズのセット ID に使う。
+ * 週は月曜に始まる。年は、その週の木曜日が属する年 (ISO 8601 の年) にする。2027-01-01 は 2026-W53 になる
+ */
+export function isoWeekId(ymd) {
+  const thursday = addDays(ymd, 3 - weekdayFromMonday(ymd));
+  const year = Number(thursday.slice(0, 4));
+  const dayOfYear = (Date.parse(`${thursday}T00:00:00Z`) - Date.UTC(year, 0, 1)) / 86400000;
+  const week = Math.floor(dayOfYear / 7) + 1;
+  return `${year}-W${String(week).padStart(2, '0')}`;
+}
+
 /** YYYY-MM-DD を「11月29日 (日)」の形にする */
 export function formatDayLabel(ymd) {
   const [y, m, d] = ymd.split('-').map(Number);

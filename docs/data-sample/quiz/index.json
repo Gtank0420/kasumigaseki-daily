@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "latest": "2026-W48",
+  "sets": [
+    {
+      "id": "2026-W48",
+      "from": "2026-11-23",
+      "to": "2026-11-29",
+      "generated_at": "2026-11-30T06:40:18+09:00",
+      "updated_at": null,
+      "count": 10,
+      "questions": [
+        {
+          "id": "2026-W48-01",
+          "division": "ict",
+          "field": "ict-telecom",
+          "answer": 2
+        },
+        {
+          "id": "2026-W48-02",
+          "division": "ict",
+          "field": "ict-platform",
+          "answer": 1
+        },
+        {
+          "id": "2026-W48-03",
+          "division": "ict",
+          "field": "ict-security",
+          "answer": 3
+        },
+        {
+          "id": "2026-W48-04",
+          "division": "ict",
+          "field": "ict-broadcast",
+          "answer": 0
+        },
+        {
+          "id": "2026-W48-05",
+          "division": "ict",
+          "field": "ict-spectrum",
+          "answer": 2
+        },
+        {
+          "id": "2026-W48-06",
+          "division": "ict",
+          "field": "ict-ai-infra",
+          "answer": 1
+        },
+        {
+          "id": "2026-W48-07",
+          "division": "gov",
+          "field": "gov-budget",
+          "answer": 3
+        },
+        {
+          "id": "2026-W48-08",
+          "division": "gov",
+          "field": "gov-politics",
+          "answer": 0
+        },
+        {
+          "id": "2026-W48-09",
+          "division": "gov",
+          "field": "gov-economy",
+          "answer": 1
+        },
+        {
+          "id": "2026-W48-10",
+          "division": "gov",
+          "field": "gov-mic-other",
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "2026-W47",
+      "from": "2026-11-16",
+      "to": "2026-11-22",
+      "generated_at": "2026-11-23T06:38:10+09:00",
+      "updated_at": null,
+      "count": 3,
+      "questions": [
+        {
+          "id": "2026-W47-01",
+          "division": "ict",
+          "field": "ict-postal",
+          "answer": 1
+        },
+        {
+          "id": "2026-W47-02",
+          "division": "gov",
+          "field": "gov-civil-service",
+          "answer": 3
+        },
+        {
+          "id": "2026-W47-03",
+          "division": "gov",
+          "field": "gov-digital-growth",
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

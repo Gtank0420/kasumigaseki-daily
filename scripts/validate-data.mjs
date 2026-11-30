@@ -1,4 +1,5 @@
 // データ (fields.json、index.json、history.json、daily/*.json) を、design/data-schema.md の「8. 検証」に沿って確かめる。
+// クイズ (quiz/index.json、quiz/YYYY-Www.json) は「9. クイズ」の「検証」に沿って確かめる。quiz/ がなければ飛ばす。
 // Node.js の標準機能だけで書く。
 //
 // 使い方:
@@ -10,11 +11,14 @@ import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { POLICY_STAGES, LEGAL_LEVELS, EXPLAINER_SECTIONS, SOURCE_KIND_LABELS, ACCESS_LABELS } from '../docs/assets/labels.js';
+import { addDays, isoWeekId, weekdayFromMonday } from '../docs/assets/dates.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const DEFAULT_DIR = join(ROOT, 'docs', 'data');
 
 export const SCHEMA_VERSION = 2;
+/** クイズのファイルの schema_version。ニュースのファイルとは別に数える */
+export const QUIZ_SCHEMA_VERSION = 1;
 const STAGE_VALUES = [...POLICY_STAGES.map((s) => s.id), 'other'];
 const LEVEL_VALUES = LEGAL_LEVELS.map((l) => l.id);
 const EXPLAINER_KEYS = EXPLAINER_SECTIONS.map((s) => s.key);
@@ -28,6 +32,11 @@ const DATETIME_RE = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}:\d{2}(?:\.\d+)?\+09:00$/;
 const ARTICLE_ID_RE = /^(\d{4}-\d{2}-\d{2})-(\d{2})$/;
 const DAILY_NAME_RE = /^(\d{4}-\d{2}-\d{2})\.json$/;
 const FULLWIDTH_PAREN_RE = /[（）]/;
+const QUIZ_SET_ID_RE = /^\d{4}-W\d{2}$/;
+const QUIZ_QUESTION_ID_RE = /^(\d{4}-W\d{2})-(\d{2})$/;
+const QUIZ_NAME_RE = /^(\d{4}-W\d{2})\.json$/;
+/** 選択肢の数 */
+const QUIZ_CHOICES = 4;
 
 // ---- 値の確かめ方。正しければ true、違えば直し方を書いた文を返す ----
 
@@ -61,6 +70,9 @@ const is = {
   object: (v) => kindOf(v) === 'object' || 'オブジェクトにする',
   https: (v) => (typeof v === 'string' && /^https:\/\/\S+$/.test(v)) || 'https:// で始まる URL にする',
   schema: (v) => v === SCHEMA_VERSION || `${SCHEMA_VERSION} にする`,
+  quizSchema: (v) => v === QUIZ_SCHEMA_VERSION || `${QUIZ_SCHEMA_VERSION} にする (クイズのファイルはニュースのファイルと別に数える)`,
+  quizSetId: (v) => (typeof v === 'string' && QUIZ_SET_ID_RE.test(v)) || 'YYYY-Www の形 (例: 2026-W49) にする',
+  quizQuestionId: (v) => (typeof v === 'string' && QUIZ_QUESTION_ID_RE.test(v)) || 'YYYY-Www-NN の形 (例: 2026-W49-01) にする',
   articleId: (v) => (typeof v === 'string' && ARTICLE_ID_RE.test(v) && isDate(v.slice(0, 10))) || 'YYYY-MM-DD-NN の形にする',
   nullable: (check) => (v) => v === null || check(v),
   oneOf: (values) => (v) => values.includes(v) || `次のどれかにする: ${values.join(', ')}`,
@@ -251,14 +263,7 @@ function validateArticle(r, file, path, a, ctx) {
   for (const key of ['title', 'why_important', 'summary']) field(r, file, path, a, key, is.str);
   field(r, file, path, a, 'read_minutes', is.positive);
 
-  if (field(r, file, path, a, 'division', is.str) && ctx.fields.divisions.size > 0 && !ctx.fields.divisions.has(a.division)) {
-    r.error(file, at(path, 'division'), `区分「${a.division}」が fields.json にない`);
-  }
-  if (field(r, file, path, a, 'field', is.str) && ctx.fields.fields.size > 0) {
-    const f = ctx.fields.fields.get(a.field);
-    if (!f) r.error(file, at(path, 'field'), `分野「${a.field}」が fields.json にない`);
-    else if (f.division !== a.division) r.error(file, at(path, 'field'), `分野「${a.field}」は fields.json で区分「${f.division}」に属している (記事の division は「${a.division}」)`);
-  }
+  checkDivisionField(r, file, path, a, ctx);
 
   if (Object.hasOwn(a, 'explainer')) validateExplainer(r, file, at(path, 'explainer'), a.explainer, a.division);
   else r.error(file, at(path, 'explainer'), '必須項目がない');
@@ -279,13 +284,29 @@ function validateArticle(r, file, path, a, ctx) {
 
   field(r, file, path, a, 'follow_up_of', is.nullable(is.articleId), { optional: true });
 
-  if (field(r, file, path, a, 'corrections', is.array, { optional: true })) {
-    a.corrections.forEach((c, i) => {
-      const p = at(at(path, 'corrections'), i);
-      if (!object(r, file, p, c)) return;
-      field(r, file, p, c, 'at', is.datetime);
-      field(r, file, p, c, 'note', is.str);
-    });
+  validateCorrections(r, file, path, a);
+}
+
+/** 訂正の記録 (記事とクイズの問題で同じ形) */
+function validateCorrections(r, file, path, obj) {
+  if (!field(r, file, path, obj, 'corrections', is.array, { optional: true })) return;
+  obj.corrections.forEach((c, i) => {
+    const p = at(at(path, 'corrections'), i);
+    if (!object(r, file, p, c)) return;
+    field(r, file, p, c, 'at', is.datetime);
+    field(r, file, p, c, 'note', is.str);
+  });
+}
+
+/** division と field が fields.json にあり、分野がその区分に属しているか */
+function checkDivisionField(r, file, path, obj, ctx) {
+  if (field(r, file, path, obj, 'division', is.str) && ctx.fields.divisions.size > 0 && !ctx.fields.divisions.has(obj.division)) {
+    r.error(file, at(path, 'division'), `区分「${obj.division}」が fields.json にない`);
+  }
+  if (field(r, file, path, obj, 'field', is.str) && ctx.fields.fields.size > 0) {
+    const f = ctx.fields.fields.get(obj.field);
+    if (!f) r.error(file, at(path, 'field'), `分野「${obj.field}」が fields.json にない`);
+    else if (f.division !== obj.division) r.error(file, at(path, 'field'), `分野「${obj.field}」は fields.json で区分「${f.division}」に属している (division は「${obj.division}」)`);
   }
 }
 
@@ -388,14 +409,7 @@ function validateIndex(r, file, data, ctx) {
         field(r, file, p, a, 'why_important', is.str);
         field(r, file, p, a, 'publisher', is.str);
         field(r, file, p, a, 'read_minutes', is.positive);
-        if (field(r, file, p, a, 'division', is.str) && ctx.fields.divisions.size > 0 && !ctx.fields.divisions.has(a.division)) {
-          r.error(file, at(p, 'division'), `区分「${a.division}」が fields.json にない`);
-        }
-        if (field(r, file, p, a, 'field', is.str) && ctx.fields.fields.size > 0) {
-          const f = ctx.fields.fields.get(a.field);
-          if (!f) r.error(file, at(p, 'field'), `分野「${a.field}」が fields.json にない`);
-          else if (f.division !== a.division) r.error(file, at(p, 'field'), `分野「${a.field}」は区分「${f.division}」に属している (division は「${a.division}」)`);
-        }
+        checkDivisionField(r, file, p, a, ctx);
         if (typeof a.id !== 'string') return;
         if (ctx.indexArticles.has(a.id)) r.error(file, at(p, 'id'), `記事 ID「${a.id}」が索引の中で重複している`);
         else ctx.indexArticles.set(a.id, a);
@@ -482,14 +496,205 @@ function validateHistory(r, file, data, ctx) {
   }
 }
 
+// ---- クイズ ----
+
+function validateQuizQuestion(r, file, path, q, i, set, ctx) {
+  if (!object(r, file, path, q)) return;
+  if (field(r, file, path, q, 'id', is.quizQuestionId)) {
+    const [, setId, nn] = QUIZ_QUESTION_ID_RE.exec(q.id);
+    const expected = String(i + 1).padStart(2, '0');
+    if (typeof set.id === 'string' && setId !== set.id) r.error(file, at(path, 'id'), `セット ID (${set.id}) で始める`);
+    else if (nn !== expected) r.error(file, at(path, 'id'), `連番を 01 から順に付ける。${i + 1}問目なので ${set.id}-${expected} にする`);
+  }
+  checkDivisionField(r, file, path, q, ctx);
+  field(r, file, path, q, 'question', is.str);
+  field(r, file, path, q, 'explanation', is.str);
+  if (field(r, file, path, q, 'answer', is.int) && (q.answer < 0 || q.answer >= QUIZ_CHOICES)) {
+    r.error(file, at(path, 'answer'), `0 から ${QUIZ_CHOICES - 1} の整数にする`);
+  }
+  if (field(r, file, path, q, 'choices', is.strings)) {
+    if (q.choices.length !== QUIZ_CHOICES) r.error(file, at(path, 'choices'), `ちょうど${QUIZ_CHOICES}つにする (今は ${q.choices.length}つ)`);
+    if (new Set(q.choices.map((c) => c.trim())).size !== q.choices.length) r.error(file, at(path, 'choices'), '同じ文の選択肢を重ねない');
+  }
+  validateCorrections(r, file, path, q);
+
+  if (!field(r, file, path, q, 'article_ids', is.array)) return;
+  if (q.article_ids.length === 0) r.error(file, at(path, 'article_ids'), '出題のもとにした記事の ID を1件以上入れる');
+  q.article_ids.forEach((id, j) => {
+    const p = at(at(path, 'article_ids'), j);
+    const result = is.articleId(id);
+    if (result !== true) {
+      r.error(file, p, result);
+      return;
+    }
+    if (!ctx.indexArticles.has(id)) {
+      r.error(file, p, `記事「${id}」が index.json にない`);
+      return;
+    }
+    const date = id.slice(0, 10);
+    if (isDate(set.from) && isDate(set.to) && (date < set.from || date > set.to)) {
+      r.error(file, p, `対象の週 (${set.from}〜${set.to}) の号の記事にする (「${id}」は ${date} の号)`);
+    }
+  });
+  // 分野別の正答率を数えるため、division と field は1件目の記事にそろえる
+  const first = ctx.indexArticles.get(q.article_ids[0]);
+  if (!first) return;
+  for (const key of ['division', 'field']) {
+    if (typeof q[key] === 'string' && q[key] !== first[key]) {
+      r.error(file, at(path, key), `article_ids の1件目の記事 (${q.article_ids[0]}) と同じ「${first[key]}」にする`);
+    }
+  }
+}
+
+function validateQuizSet(r, file, name, data, ctx) {
+  const nameId = QUIZ_NAME_RE.exec(name)?.[1] ?? null;
+  if (!nameId) r.error(file, '', 'ファイル名を YYYY-Www.json (例: 2026-W49.json) にする');
+  if (!object(r, file, '', data)) return;
+
+  field(r, file, '', data, 'schema_version', is.quizSchema);
+  if (field(r, file, '', data, 'id', is.quizSetId) && nameId && data.id !== nameId) {
+    r.error(file, 'id', `ファイル名のセット ID (${nameId}) と一致させる`);
+  }
+  if (field(r, file, '', data, 'from', is.date)) {
+    if (weekdayFromMonday(data.from) !== 0) r.error(file, 'from', '対象の週の月曜の日付にする');
+    else if (typeof data.id === 'string' && isoWeekId(data.from) !== data.id) {
+      r.error(file, 'id', `from (${data.from}) の週番号 ${isoWeekId(data.from)} にする`);
+    }
+  }
+  if (field(r, file, '', data, 'to', is.date) && isDate(data.from) && data.to !== addDays(data.from, 6)) {
+    r.error(file, 'to', `from の6日後 (${addDays(data.from, 6)}) にする`);
+  }
+  field(r, file, '', data, 'generated_at', is.datetime);
+  field(r, file, '', data, 'updated_at', is.nullable(is.datetime));
+  field(r, file, '', data, 'notes', is.text);
+  if (!field(r, file, '', data, 'questions', is.array)) return;
+  if (data.questions.length === 0) r.error(file, 'questions', '問題を1問以上入れる。問題がない週はセットのファイルを作らない');
+
+  const divisionOrder = [...ctx.fields.divisions.keys()];
+  let prevRank = -1;
+  data.questions.forEach((q, i) => {
+    const path = at('questions', i);
+    validateQuizQuestion(r, file, path, q, i, data, ctx);
+    const rank = divisionOrder.indexOf(q?.division);
+    if (rank < 0) return;
+    if (rank < prevRank) r.error(file, at(path, 'division'), `区分の順 (${divisionOrder.join(' → ')}) に並べる`);
+    prevRank = Math.max(prevRank, rank);
+  });
+
+  const corrected = data.questions.some((q) => Array.isArray(q?.corrections) && q.corrections.length > 0);
+  if (corrected && data.updated_at === null) r.error(file, 'updated_at', '訂正した問題があるので、直した日時にする');
+}
+
+function validateQuizIndex(r, file, data, setsById, setNames) {
+  if (!object(r, file, '', data)) return;
+  field(r, file, '', data, 'schema_version', is.quizSchema);
+  field(r, file, '', data, 'latest', is.nullable(is.quizSetId));
+  if (!field(r, file, '', data, 'sets', is.array)) return;
+
+  const sets = data.sets;
+  if (sets.length === 0) {
+    if (data.latest != null) r.error(file, 'latest', 'sets が空なので null にする');
+  } else if (data.latest !== sets[0]?.id) {
+    r.error(file, 'latest', `sets の先頭のセット ID (${sets[0]?.id}) と一致させる`);
+  }
+
+  const seen = new Set();
+  sets.forEach((entry, i) => {
+    const path = at('sets', i);
+    if (!object(r, file, path, entry)) return;
+    field(r, file, path, entry, 'id', is.quizSetId);
+    field(r, file, path, entry, 'from', is.date);
+    field(r, file, path, entry, 'to', is.date);
+    field(r, file, path, entry, 'generated_at', is.datetime);
+    field(r, file, path, entry, 'updated_at', is.nullable(is.datetime));
+    field(r, file, path, entry, 'count', is.count);
+    const hasQuestions = field(r, file, path, entry, 'questions', is.array);
+    if (hasQuestions) {
+      if (Number.isInteger(entry.count) && entry.count !== entry.questions.length) {
+        r.error(file, at(path, 'count'), `questions の数 (${entry.questions.length}) と一致させる`);
+      }
+      entry.questions.forEach((q, j) => {
+        const p = at(at(path, 'questions'), j);
+        if (!object(r, file, p, q)) return;
+        field(r, file, p, q, 'id', is.quizQuestionId);
+        field(r, file, p, q, 'division', is.str);
+        field(r, file, p, q, 'field', is.str);
+        field(r, file, p, q, 'answer', is.int);
+      });
+    }
+
+    if (typeof entry.id !== 'string') return;
+    if (seen.has(entry.id)) r.error(file, at(path, 'id'), `セット ID「${entry.id}」が重複している`);
+    seen.add(entry.id);
+    const prev = sets[i - 1]?.id;
+    if (i > 0 && typeof prev === 'string' && prev <= entry.id) r.error(file, at(path, 'id'), `新しいセットの順に並べる (前の項目は ${prev})`);
+
+    // セットのファイルとの突き合わせ
+    const set = setsById.get(entry.id);
+    if (!set) {
+      if (!setNames.has(entry.id)) r.error(file, at(path, 'id'), `セットのファイル quiz/${entry.id}.json がない`);
+      return;
+    }
+    for (const key of ['from', 'to', 'generated_at', 'updated_at']) {
+      if (Object.hasOwn(entry, key) && entry[key] !== set[key]) {
+        r.error(file, at(path, key), `セットのファイルと一致させる (索引: ${JSON.stringify(entry[key])}、セットのファイル: ${JSON.stringify(set[key])})`);
+      }
+    }
+    if (!hasQuestions || !Array.isArray(set.questions)) return;
+    if (entry.questions.length !== set.questions.length) {
+      r.error(file, at(path, 'questions'), `問題の数をセットのファイル (${set.questions.length}問) と一致させる (今は ${entry.questions.length}問)`);
+    }
+    const n = Math.min(entry.questions.length, set.questions.length);
+    for (let j = 0; j < n; j += 1) {
+      const a = entry.questions[j];
+      const b = set.questions[j];
+      if (kindOf(a) !== 'object' || kindOf(b) !== 'object') continue;
+      for (const key of ['id', 'division', 'field', 'answer']) {
+        if (a[key] !== b[key]) r.error(file, at(at(at(path, 'questions'), j), key), `セットのファイルの問題と一致させる (セットのファイル: ${JSON.stringify(b[key])})`);
+      }
+    }
+  });
+
+  for (const id of setNames) {
+    if (!seen.has(id)) r.error(file, 'sets', `セットのファイル quiz/${id}.json が索引にない`);
+  }
+}
+
+/** クイズを確かめる。index.json を読んだあとに行う (出題のもとにした記事を索引で探すため) */
+function validateQuiz(r, quiz, ctx) {
+  const setsById = new Map();
+  const setNames = new Set();
+  const sorted = [...(quiz.sets ?? [])].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  for (const { name, text } of sorted) {
+    const file = `quiz/${name}`;
+    const id = QUIZ_NAME_RE.exec(name)?.[1];
+    if (id) setNames.add(id);
+    const data = parse(r, file, text);
+    if (data === undefined) continue;
+    validateQuizSet(r, file, name, data, ctx);
+    checkParens(r, file, data);
+    if (id && kindOf(data) === 'object') {
+      setsById.set(id, data);
+      ctx.quizQuestions += Array.isArray(data.questions) ? data.questions.length : 0;
+    }
+  }
+  const indexData = parse(r, 'quiz/index.json', quiz.index);
+  if (indexData !== undefined) {
+    validateQuizIndex(r, 'quiz/index.json', indexData, setsById, setNames);
+    checkParens(r, 'quiz/index.json', indexData);
+  }
+  return setsById.size;
+}
+
 // ---- 全体 ----
 
 /**
  * データ一式を確かめる。ファイルの読み込みはしない (テストから中身を渡せるように) 。
- * dataset: { fields, index, history, daily: [{ name, text }] }。fields、index、history はファイルの中身 (なければ null)
- * 戻り値: { errors: [{ file, path, message }], stats: { days, articles } }
+ * dataset: { fields, index, history, daily: [{ name, text }], quiz }。fields、index、history はファイルの中身 (なければ null)
+ * quiz: { index, sets: [{ name, text }] }。index はクイズの索引の中身 (なければ null) 。quiz/ がなければ quiz を null にし、クイズの検証を飛ばす
+ * 戻り値: { errors: [{ file, path, message }], stats: { days, articles, quizSets, quizQuestions } }
  */
-export function validateDataset({ fields, index, history, daily = [] }) {
+export function validateDataset({ fields, index, history, daily = [], quiz = null }) {
   const r = new Report();
   const ctx = {
     fields: { divisions: new Map(), fields: new Map() },
@@ -497,6 +702,7 @@ export function validateDataset({ fields, index, history, daily = [] }) {
     indexArticles: new Map(),
     dailyByDate: new Map(),
     dailyNames: new Set(),
+    quizQuestions: 0,
   };
 
   const fieldsData = parse(r, 'fields.json', fields);
@@ -530,17 +736,20 @@ export function validateDataset({ fields, index, history, daily = [] }) {
     checkParens(r, 'history.json', historyData);
   }
 
-  return { errors: r.errors, stats: { days: ctx.dailyByDate.size, articles: ctx.articles.size } };
+  const quizSets = quiz ? validateQuiz(r, quiz, ctx) : 0;
+
+  return { errors: r.errors, stats: { days: ctx.dailyByDate.size, articles: ctx.articles.size, quizSets, quizQuestions: ctx.quizQuestions } };
 }
 
-/** フォルダからデータ一式を読む。daily/ がなければ日次ファイルは0件とする */
+/** フォルダからデータ一式を読む。daily/ がなければ日次ファイルは0件、quiz/ がなければ quiz を null とする */
 export function readDataset(dir) {
   const read = (name) => (existsSync(join(dir, name)) ? readFileSync(join(dir, name), 'utf8') : null);
-  const dailyDir = join(dir, 'daily');
-  const daily = existsSync(dailyDir)
-    ? readdirSync(dailyDir).filter((name) => name.endsWith('.json')).map((name) => ({ name, text: readFileSync(join(dailyDir, name), 'utf8') }))
-    : [];
-  return { fields: read('fields.json'), index: read('index.json'), history: read('history.json'), daily };
+  const readJsonFiles = (sub) => readdirSync(join(dir, sub))
+    .filter((name) => name.endsWith('.json') && name !== 'index.json')
+    .map((name) => ({ name, text: readFileSync(join(dir, sub, name), 'utf8') }));
+  const daily = existsSync(join(dir, 'daily')) ? readJsonFiles('daily') : [];
+  const quiz = existsSync(join(dir, 'quiz')) ? { index: read(join('quiz', 'index.json')), sets: readJsonFiles('quiz') } : null;
+  return { fields: read('fields.json'), index: read('index.json'), history: read('history.json'), daily, quiz };
 }
 
 function parseArgs(argv) {
@@ -574,7 +783,8 @@ function main() {
 
   const { errors, stats } = validateDataset(readDataset(args.dir));
   if (errors.length === 0) {
-    console.log(`${label}: 問題は見つからなかった (日次ファイル ${stats.days}件、記事 ${stats.articles}件) 。`);
+    const quiz = stats.quizSets > 0 ? `、クイズ ${stats.quizSets}セット ${stats.quizQuestions}問` : '';
+    console.log(`${label}: 問題は見つからなかった (日次ファイル ${stats.days}件、記事 ${stats.articles}件${quiz}) 。`);
     return;
   }
   const byFile = new Map();

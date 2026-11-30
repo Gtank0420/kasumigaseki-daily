@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "date": "2026-11-20",
+  "generated_at": "2026-11-20T06:22:30+09:00",
+  "updated_at": null,
+  "headline": "郵便の配達日数の基準を見直す議論が始まった。成長戦略の改訂案には、行政手続きでのAIの活用が盛り込まれた。いずれも架空の記事である。",
+  "articles": [
+    {
+      "id": "2026-11-20-01",
+      "division": "ict",
+      "field": "ict-postal",
+      "title": "【サンプル】郵便の配達日数の基準を見直す議論が、審議会の部会で始まる",
+      "why_important": "郵便のユニバーサルサービスをどう維持するかは、郵政行政の中心にある課題である",
+      "summary": "郵便物を届けるまでの日数の基準を見直す議論が、審議会の部会で始まった (架空) 。郵便物の数が減り続けるなかで、全国の配達の体制を維持する費用が課題になっている。部会は来年春をめどに考え方をまとめる予定である。",
+      "explainer": {
+        "background": "郵便は全国どこでも同じ条件で利用できるユニバーサルサービスとして、提供が義務づけられている。電子メールなどの普及で郵便物の数は減り続けており、配達の体制を維持する費用が重くなっている (サンプルの設定) 。",
+        "points": [
+          "配達日数の基準を緩めることによる利用者への影響",
+          "ユニバーサルサービスを維持する費用を誰が負担するか"
+        ],
+        "policy_stage": {
+          "stage": "study",
+          "note": "審議会の部会で議論が始まった段階。"
+        },
+        "legal_basis": {
+          "levels": [
+            "law",
+            "ministerial_ordinance"
+          ],
+          "laws": [
+            "郵便法",
+            "郵便法施行規則"
+          ],
+          "note": "提供の義務は法律に、配達日数の基準は省令に定められている (サンプルの設定) 。"
+        },
+        "jurisdiction": "総務省 情報流通行政局 郵政行政部が所管する。",
+        "stakeholders": [
+          {
+            "name": "郵便事業を担う会社",
+            "position": "配達の体制を効率化するため、基準の緩和を求める"
+          },
+          {
+            "name": "利用者の団体",
+            "position": "サービスの水準を下げることには慎重な検討を求める"
+          }
+        ],
+        "tech_view": "区分機による仕分けの自動化や、配達の経路の見直しで費用を抑える余地がある。ただし、配達員が1軒ずつ届ける部分は自動化しにくく、費用の多くを占める。",
+        "media_tone": null,
+        "next": "部会での議論を経て、来年春をめどに考え方がまとめられる見込みである。"
+      },
+      "terms": [
+        {
+          "term": "ユニバーサルサービス",
+          "description": "全国どこでも、誰もが同じ条件で利用できるよう、提供が義務づけられたサービス。郵便のほか、固定電話などにも定めがある。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "(サンプル) 郵便のサービス水準に関する部会 第1回",
+          "publisher": "総務省 情報流通行政局 (サンプル)",
+          "url": "https://example.com/sample/soumu/yubin-bukai",
+          "kind": "primary",
+          "access": "full",
+          "published_at": "2026-11-19"
+        },
+        {
+          "title": "(サンプル) 郵便の配達日数、見直しの議論始まる",
+          "publisher": "サンプル新聞",
+          "url": "https://example.com/sample/news/yubin",
+          "kind": "news",
+          "access": "full",
+          "published_at": "2026-11-20"
+        }
+      ],
+      "follow_up_of": null,
+      "read_minutes": 5
+    },
+    {
+      "id": "2026-11-20-02",
+      "division": "gov",
+      "field": "gov-civil-service",
+      "title": "【サンプル】国家公務員の勤務時間の調査結果が公表され、国会対応の時期に超過勤務が長くなる傾向が示される",
+      "why_important": "公務の働き方は、人材の確保と行政の質を左右する",
+      "summary": "国家公務員の勤務時間を調べた結果が公表された (架空) 。国会対応の業務が集中する時期に、超過勤務が長くなる傾向が示された。政府は国会対応の業務の見直しを進めるとしている。",
+      "explainer": {
+        "background": "国家公務員の志望者が減るなかで、長時間労働の是正が人材の確保の課題とされてきた。超過勤務の上限は人事院の規則で定められている (サンプルの設定) 。",
+        "points": [
+          "国会対応の業務を、国会の側の協力も得てどう減らすか",
+          "超過勤務の上限を超えた場合の扱い"
+        ],
+        "policy_stage": null,
+        "legal_basis": null,
+        "jurisdiction": "国家公務員の勤務条件は人事院が、働き方改革の取組は内閣人事局が担う。",
+        "stakeholders": null,
+        "tech_view": null,
+        "media_tone": null,
+        "next": "業務の見直しの具体策と、来年度の調査での変化が注目点である。"
+      },
+      "terms": [
+        {
+          "term": "超過勤務",
+          "description": "正規の勤務時間を超えて行う勤務。いわゆる残業である。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "(サンプル) 国家公務員の勤務時間の調査結果",
+          "publisher": "内閣人事局 (サンプル)",
+          "url": "https://example.com/sample/cas/kinmu-chosa",
+          "kind": "primary",
+          "access": "full",
+          "published_at": "2026-11-19"
+        }
+      ],
+      "follow_up_of": null,
+      "read_minutes": 3
+    },
+    {
+      "id": "2026-11-20-03",
+      "division": "gov",
+      "field": "gov-digital-growth",
+      "title": "【サンプル】成長戦略の改訂案に、行政手続きでのAIの活用が盛り込まれる",
+      "why_important": "政府全体の方針は、各省の施策と予算要求の前提になる",
+      "summary": "政府の成長戦略の改訂案が示され、行政手続きでAIを活用する方針が盛り込まれた (架空) 。申請の審査の補助などにAIを使い、手続きにかかる時間を短くすることを目指す。改訂案は年内に閣議決定される見込みである。",
+      "explainer": {
+        "background": "成長戦略は、政府が経済成長に向けた施策をまとめた方針で、毎年改訂されている。各省はこの方針をもとに具体的な施策を進める。",
+        "points": [
+          "AIの判断の誤りに、行政がどう責任を持つか",
+          "各省の手続きでの活用の進め方"
+        ],
+        "policy_stage": {
+          "stage": "cabinet",
+          "note": "改訂案が示され、閣議決定に向けて調整している段階。"
+        },
+        "legal_basis": null,
+        "jurisdiction": null,
+        "stakeholders": null,
+        "tech_view": null,
+        "media_tone": null,
+        "next": "閣議決定される改訂の内容と、各省の具体的な計画が注目点である。"
+      },
+      "terms": [
+        {
+          "term": "閣議決定",
+          "description": "内閣の意思を、閣僚が出席する閣議で決めること。政府の方針として各省の施策の前提になる。"
+        }
+      ],
+      "sources": [
+        {
+          "title": "(サンプル) 成長戦略の改訂案",
+          "publisher": "内閣官房 (サンプル)",
+          "url": "https://example.com/sample/cas/seicho-senryaku",
+          "kind": "primary",
+          "access": "full",
+          "published_at": "2026-11-19"
+        },
+        {
+          "title": "(サンプル) 成長戦略、行政でのAI活用を明記",
+          "publisher": "サンプル新聞",
+          "url": "https://example.com/sample/news/seicho",
+          "kind": "news",
+          "access": "partial",
+          "published_at": "2026-11-20"
+        }
+      ],
+      "follow_up_of": null,
+      "read_minutes": 3
+    }
+  ],
+  "weekly_materials": [],
+  "notes": "表示確認用のサンプルデータ。記事の内容はすべて架空であり、出典の URL も実在しない。"
+}

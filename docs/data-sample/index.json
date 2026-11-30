@@ -158,6 +158,43 @@
           "read_minutes": 60
         }
       ]
+    },
+    {
+      "date": "2026-11-20",
+      "generated_at": "2026-11-20T06:22:30+09:00",
+      "updated_at": null,
+      "headline": "郵便の配達日数の基準を見直す議論が始まった。成長戦略の改訂案には、行政手続きでのAIの活用が盛り込まれた。いずれも架空の記事である。",
+      "count": 3,
+      "articles": [
+        {
+          "id": "2026-11-20-01",
+          "division": "ict",
+          "field": "ict-postal",
+          "title": "【サンプル】郵便の配達日数の基準を見直す議論が、審議会の部会で始まる",
+          "why_important": "郵便のユニバーサルサービスをどう維持するかは、郵政行政の中心にある課題である",
+          "publisher": "総務省 情報流通行政局 (サンプル)",
+          "read_minutes": 5
+        },
+        {
+          "id": "2026-11-20-02",
+          "division": "gov",
+          "field": "gov-civil-service",
+          "title": "【サンプル】国家公務員の勤務時間の調査結果が公表され、国会対応の時期に超過勤務が長くなる傾向が示される",
+          "why_important": "公務の働き方は、人材の確保と行政の質を左右する",
+          "publisher": "内閣人事局 (サンプル)",
+          "read_minutes": 3
+        },
+        {
+          "id": "2026-11-20-03",
+          "division": "gov",
+          "field": "gov-digital-growth",
+          "title": "【サンプル】成長戦略の改訂案に、行政手続きでのAIの活用が盛り込まれる",
+          "why_important": "政府全体の方針は、各省の施策と予算要求の前提になる",
+          "publisher": "内閣官房 (サンプル)",
+          "read_minutes": 3
+        }
+      ],
+      "weekly_materials": []
     }
   ]
 }
