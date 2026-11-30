@@ -1,5 +1,52 @@
 {
   "schema_version": 1,
-  "latest": null,
-  "sets": []
+  "latest": "2026-W48",
+  "sets": [
+    {
+      "id": "2026-W48",
+      "from": "2026-11-23",
+      "to": "2026-11-29",
+      "generated_at": "2026-11-30T18:39:19+09:00",
+      "updated_at": null,
+      "count": 6,
+      "questions": [
+        {
+          "id": "2026-W48-01",
+          "division": "ict",
+          "field": "ict-ai-infra",
+          "answer": 1
+        },
+        {
+          "id": "2026-W48-02",
+          "division": "ict",
+          "field": "ict-telecom",
+          "answer": 3
+        },
+        {
+          "id": "2026-W48-03",
+          "division": "ict",
+          "field": "ict-spectrum",
+          "answer": 0
+        },
+        {
+          "id": "2026-W48-04",
+          "division": "gov",
+          "field": "gov-politics",
+          "answer": 2
+        },
+        {
+          "id": "2026-W48-05",
+          "division": "gov",
+          "field": "gov-mic-other",
+          "answer": 1
+        },
+        {
+          "id": "2026-W48-06",
+          "division": "gov",
+          "field": "gov-economy",
+          "answer": 0
+        }
+      ]
+    }
+  ]
 }
