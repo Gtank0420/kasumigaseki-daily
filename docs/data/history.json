@@ -93,6 +93,76 @@
         "https://www.tokyo-np.co.jp/article/528983",
         "https://www.tokyo-np.co.jp/article/529731"
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "id": "2026-12-01-01",
+      "title": "改正郵政民営化法が施行、郵便局の行政補完サービスが日本郵便の「第四の本来業務」に 総務省は窓口業務契約を認可",
+      "topic_key": "郵政民営化法改正-施行-基盤的サービス提供業務",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01ryutsu16_02000081.html",
+        "https://www.yuseimineika.go.jp/iinkai/dai287/siryou287-4-2.pdf",
+        "https://www.watch.impress.co.jp/docs/news/2159598.html",
+        "https://www.jiji.com/jc/article?k=2026061900162&g=pol",
+        "https://news.yahoo.co.jp/articles/976224a4d2ca10b8208fa612ba5e221c8a6fb3e5",
+        "https://www.lnews.jp/2026/11/s1126703.html"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "id": "2026-12-01-02",
+      "title": "海底ケーブルの陸揚げ地を地方に分散する補助事業、日本海側の府県などでKDDI・ドコモ・ソフトバンクを採択",
+      "topic_key": "海底ケーブル-地方分散-基金-採択",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban04_02000289.html",
+        "https://www.soumu.go.jp/menu_seisaku/ictseisaku/digital_infrastructure/index.html"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "id": "2026-12-01-03",
+      "title": "ブロードバンドのユニバーサルサービス制度、総務省が支援区域をいったん解除し、1万8141の町・字を特別支援区域に指定し直す",
+      "topic_key": "bbユニバ-特別支援区域-指定",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban07_02000137.html",
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban07_02000129.html",
+        "https://www.soumu.go.jp/main_content/001095736.pdf",
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban07_02000111.html"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "id": "2026-12-01-04",
+      "title": "ドコモが今日から旧料金プランなどを最大550円値上げ、ahamoは3段階制に 対象は3000万契約超",
+      "topic_key": "ドコモ-料金改定-値上げ-ahamo",
+      "urls": [
+        "https://www.docomo.ne.jp/info/news_release/2026/09/25_00.html",
+        "https://k-tai.watch.impress.co.jp/docs/news/2159630.html",
+        "https://www.itmedia.co.jp/mobile/spv/2611/04/news041.html"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "id": "2026-12-01-05",
+      "title": "衆院比例代表の定数を31減らす法案が衆院特別委で可決、今日の本会議で衆院を通過する見通し",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE378A.htm",
+        "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g22205003.htm",
+        "https://www.jiji.com/jc/article?k=2026113000856&g=pol",
+        "https://news.yahoo.co.jp/articles/ab75399c38adde0a2b807b0563cbdfb41e47fca3",
+        "https://news.yahoo.co.jp/articles/2fd53a709f51e12dbcc6a5c3a7fd042b2000696f"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "id": "2026-12-01-06",
+      "title": "租税特別措置の政策評価、総務省が37件を点検し「効果の分析・説明が不十分」なものが多いと指摘",
+      "topic_key": "租税特別措置-政策評価-点検",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/hyouka_261130000193878.html",
+        "https://www.soumu.go.jp/main_content/001103513.pdf"
+      ]
     }
   ],
   "materials": [
