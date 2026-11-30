@@ -1,7 +1,7 @@
 // 既読データと設定 (localStorage) の読み書き。キーと形式は design/architecture.md の「既読データ」に従う。
 import { isSample } from './data.js';
 import { jstIsoString } from './dates.js';
-import { mergeReads } from './transfer.js';
+import { mergeReads, mergeQuizAnswers } from './transfer.js';
 import { changesBetween } from './sync-merge.js';
 import { recordAnswer } from './quiz.js';
 
@@ -192,6 +192,31 @@ export function answerQuiz(questionId, choice, date = new Date()) {
   const result = recordAnswer(loadQuizAnswers(), questionId, choice, date);
   const saved = result.recorded ? saveQuizAnswers(result.answers) : true;
   return { ...result, saved };
+}
+
+/**
+ * 読み込んだクイズの回答を今の回答に足して保存する (同じ問題なら answeredAt の早いほうを残す) 。
+ * 戻り値: mergeQuizAnswers の結果に saved (保存できたか) を足したもの
+ */
+export function importQuizAnswers(incoming) {
+  const result = mergeQuizAnswers(loadQuizAnswers(), incoming);
+  const saved = saveQuizAnswers(result.answers);
+  return { ...result, saved };
+}
+
+/** クイズの回答をすべて消す。既読データと設定は消さない。消せたら true */
+export function clearQuizAnswers() {
+  const ls = storage();
+  try {
+    if (!ls) throw new Error('localStorage を使えません');
+    ls.removeItem(QUIZ_KEY);
+    quizMemory = null;
+    return true;
+  } catch (err) {
+    console.warn('クイズの回答を消せませんでした', err);
+    quizMemory = {};
+    return false;
+  }
 }
 
 /** 設定を読む。読めなければ空のオブジェクト */

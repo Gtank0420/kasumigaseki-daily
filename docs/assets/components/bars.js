@@ -1,4 +1,4 @@
-// SVG の棒グラフ。最近30日の既読数を描く。色は CSS の変数から取る。
+// SVG の棒グラフ。最近30日の既読数と、クイズのセットごとの得点を描く。色は CSS の変数から取る。
 import { formatDayLabel } from '../dates.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -78,6 +78,57 @@ export function dailyBars(days, { today, label }) {
       const top = y(d.count);
       g.append(svg('path', { class: 'bars-bar', d: barPath(round(x), round(top), round(barW), round(y(0) - top), 3) }));
     }
+    root.append(g);
+  });
+  return root;
+}
+
+/**
+ * クイズのセットごとの得点の棒グラフ。棒の高さは「正解の数 ÷ 問題の数」。
+ * sets: quiz.js の setResult の値 (古い順) 、label: 読み上げ用の説明。
+ * 途中のセットは棒を薄くし、日付の目盛りの下に「途中」と添える。棒の上には「正解の数/問題の数」を書く
+ */
+export function scoreBars(sets, { label }) {
+  const root = svg('svg', { class: 'bars score-bars', viewBox: `0 0 ${WIDTH} ${HEIGHT + 14}`, role: 'img', 'aria-label': label });
+  const n = sets.length;
+  if (n === 0) return root;
+
+  const left = 36; // 「100%」の目盛りが入る幅
+  const plotW = WIDTH - left - PAD.right;
+  const plotH = HEIGHT - PAD.top - PAD.bottom;
+  const band = plotW / n;
+  const barW = Math.min(36, Math.max(2, band - BAR_GAP * 4));
+  const top = PAD.top + 14; // 棒の上に得点を書く余白
+  const usable = plotH - 14;
+  const y = (ratio) => top + usable - usable * ratio;
+
+  const axis = svg('g', { class: 'bars-axis', 'aria-hidden': 'true' });
+  for (const v of [0, 0.5, 1]) {
+    axis.append(
+      svg('line', { x1: left, x2: WIDTH - PAD.right, y1: round(y(v)), y2: round(y(v)), class: v === 0 ? 'bars-base' : 'bars-grid' }),
+      svg('text', { x: left - 6, y: round(y(v)) + 4, 'text-anchor': 'end', class: 'bars-tick' }, `${v * 100}%`),
+    );
+  }
+  root.append(axis);
+
+  sets.forEach((s, i) => {
+    const cx = left + band * i + band / 2;
+    const ratio = s.count > 0 ? s.correct / s.count : 0;
+    const inProgress = s.answered < s.count;
+    const note = inProgress ? ` (途中。${s.answered}問に答えた)` : '';
+    const g = svg('g', { class: inProgress ? 'bars-day is-progress' : 'bars-day' },
+      svg('title', {}, `${formatDayLabel(s.from)}の週 ${s.correct}/${s.count}問正解${note}`),
+      svg('rect', { class: 'bars-hit', x: round(left + band * i), y: PAD.top, width: round(band), height: plotH }),
+    );
+    if (s.correct > 0) {
+      const t = y(ratio);
+      g.append(svg('path', { class: 'bars-bar', d: barPath(round(cx - barW / 2), round(t), round(barW), round(y(0) - t), 3) }));
+    }
+    g.append(
+      svg('text', { x: round(cx), y: round(y(ratio)) - 4, 'text-anchor': 'middle', class: 'bars-value', 'aria-hidden': 'true' }, `${s.correct}/${s.count}`),
+      svg('text', { x: round(cx), y: HEIGHT - 6, 'text-anchor': 'middle', class: 'bars-tick', 'aria-hidden': 'true' }, shortDate(s.from)),
+      inProgress ? svg('text', { x: round(cx), y: HEIGHT + 8, 'text-anchor': 'middle', class: 'bars-tick', 'aria-hidden': 'true' }, '途中') : null,
+    );
     root.append(g);
   });
   return root;

@@ -2,7 +2,7 @@ import { h, setChildren } from '../dom.js';
 import { isSample } from '../data.js';
 import { formatDateTime } from '../dates.js';
 import { THEMES, applyTheme } from '../theme.js';
-import { loadSettings, saveSettings, importReads, clearReads } from '../store.js';
+import { loadSettings, saveSettings, importReads, clearReads, importQuizAnswers, clearQuizAnswers } from '../store.js';
 import { buildExport, exportFileName, parseImport, ImportError } from '../transfer.js';
 import { indexArticles } from '../progress.js';
 import { showToast } from '../components/toast.js';
@@ -10,7 +10,7 @@ import { syncStatus, onSyncStatus, onRemoteReads, login, logout, syncNow } from 
 
 const num = (n) => n.toLocaleString('ja-JP');
 
-/** 設定 #/settings: 表示テーマ、既読データのエクスポート・インポート・全削除、既読の同期 */
+/** 設定 #/settings: 表示テーマ、既読データとクイズの回答のエクスポート・インポート・全削除、既読の同期 */
 export async function renderSettings(ctx) {
   const node = h('div', { class: 'settings' },
     h('h1', { class: 'page-title' }, '設定'),
@@ -67,6 +67,7 @@ function readsSection(ctx, owner) {
   const exportResult = resultArea();
   const importResult = resultArea();
   const clearResult = resultArea();
+  const quizClearResult = resultArea();
 
   const drawSummary = () => {
     const ids = Object.keys(current.reads);
@@ -76,6 +77,8 @@ function readsSection(ctx, owner) {
       'このブラウザに保存している既読は ',
       h('strong', {}, `${num(ids.length)}件`),
       outside > 0 ? ` (うち索引にない記事 ${num(outside)}件)` : null,
+      '、クイズの回答は ',
+      h('strong', {}, `${num(Object.keys(current.quizAnswers).length)}問`),
       '。',
     );
   };
@@ -91,9 +94,9 @@ function readsSection(ctx, owner) {
     class: 'button',
     onclick: () => {
       const now = new Date();
-      const data = buildExport(current.reads, now);
+      const data = buildExport(current.reads, now, { quiz: current.quizAnswers });
       download(exportFileName(now, isSample), `${JSON.stringify(data, null, 2)}\n`);
-      showResult(exportResult, 'ok', `既読 ${num(Object.keys(data.reads).length)}件をファイルに書き出した。`);
+      showResult(exportResult, 'ok', `既読 ${num(Object.keys(data.reads).length)}件とクイズの回答 ${num(Object.keys(data.quiz).length)}問をファイルに書き出した。`);
     },
   }, 'ファイルに書き出す');
 
@@ -109,13 +112,19 @@ function readsSection(ctx, owner) {
       try {
         const parsed = parseImport(await file.text());
         const merged = importReads(parsed.reads);
+        const quiz = parsed.quiz ? importQuizAnswers(parsed.quiz) : null;
         refresh();
-        showResult(importResult, merged.saved ? 'ok' : 'warn',
+        const saved = merged.saved && (quiz?.saved ?? true);
+        showResult(importResult, saved ? 'ok' : 'warn',
           `「${file.name}」を読み込んだ。`,
           `新しく既読になった記事 ${num(merged.added)}件、既読の日時を早いほうに直した記事 ${num(merged.updated)}件、変わらなかった記事 ${num(merged.unchanged)}件。`,
+          quiz
+            ? `クイズの回答は、新しく足した問題 ${num(quiz.added)}問、先に答えていた回答に直した問題 ${num(quiz.updated)}問、変わらなかった問題 ${num(quiz.unchanged)}問。`
+            : 'このファイルにはクイズの回答が入っていない (古い版で書き出したファイル) 。クイズの回答は変えていない。',
           parsed.exportedAt && !Number.isNaN(Date.parse(parsed.exportedAt)) ? `ファイルを書き出した日時: ${formatDateTime(parsed.exportedAt)}` : null,
-          parsed.skipped > 0 ? `形式が正しくない ${num(parsed.skipped)}件は読み飛ばした。` : null,
-          merged.saved ? null : 'ブラウザに保存できなかったため、このページを閉じると元に戻る。',
+          parsed.skipped > 0 ? `形式が正しくない既読 ${num(parsed.skipped)}件は読み飛ばした。` : null,
+          parsed.quizSkipped > 0 ? `形式が正しくないクイズの回答 ${num(parsed.quizSkipped)}問は読み飛ばした。` : null,
+          saved ? null : 'ブラウザに保存できなかったため、このページを閉じると元に戻る。',
         );
       } catch (err) {
         if (!(err instanceof ImportError)) console.error(err);
@@ -160,30 +169,70 @@ function readsSection(ctx, owner) {
     cancel.focus();
   };
 
+  // クイズの回答の全削除 (確認つき) 。既読データとは別に消す
+  const quizClearArea = h('div', { class: 'clear-area' });
+  const drawQuizClear = (confirming) => {
+    if (!confirming) {
+      setChildren(quizClearArea,
+        h('button', { type: 'button', class: 'button button-danger', onclick: () => drawQuizClear(true) }, 'クイズの回答をすべて消す'),
+      );
+      return;
+    }
+    const count = Object.keys(current.quizAnswers).length;
+    const cancel = h('button', { type: 'button', class: 'button button-secondary', onclick: () => {
+      drawQuizClear(false);
+      quizClearArea.querySelector('button')?.focus();
+    } }, 'やめる');
+    setChildren(quizClearArea,
+      h('div', { class: 'confirm-box', role: 'alertdialog', 'aria-labelledby': 'quiz-confirm-text' },
+        h('p', { id: 'quiz-confirm-text' },
+          `クイズの回答 ${num(count)}問をすべて消す。正答率も最初に戻り、元には戻せない。`,
+          count > 0 ? '残しておくなら、先にファイルに書き出す。' : null),
+        h('div', { class: 'confirm-actions' },
+          h('button', { type: 'button', class: 'button button-danger', onclick: () => {
+            const ok = clearQuizAnswers();
+            refresh();
+            drawQuizClear(false);
+            showResult(quizClearResult, ok ? 'ok' : 'warn', ok ? `クイズの回答 ${num(count)}問を消した。` : 'ブラウザの保存領域から消せなかった。このページを開いている間だけ、回答がない状態になる。');
+          } }, '消す'),
+          cancel,
+        ),
+      ),
+    );
+    cancel.focus();
+  };
+
   drawSummary();
   drawClear(false);
+  drawQuizClear(false);
   // 同期で既読が変わったら件数を直す
   whileShown(owner, onRemoteReads, refresh);
 
   return h('section', { class: 'settings-section', 'aria-labelledby': 'reads-head' },
-    h('h2', { class: 'section-rule', id: 'reads-head' }, '既読データ'),
+    h('h2', { class: 'section-rule', id: 'reads-head' }, '既読データとクイズの回答'),
     summary,
-    isSample ? h('p', { class: 'settings-note' }, 'サンプルを表示している間は、サンプル用の既読データを扱う。本番の既読データには触れない。') : null,
-    h('p', { class: 'settings-note' }, '既読データはこのブラウザに保存される。ほかの端末やブラウザと共有するには、下の「既読の同期」でログインする。同期を使わないときは、ファイルに書き出し、移したい先のブラウザで読み込む。'),
+    isSample ? h('p', { class: 'settings-note' }, 'サンプルを表示している間は、サンプル用の既読データとクイズの回答を扱う。本番のデータには触れない。') : null,
+    h('p', { class: 'settings-note' }, '既読データとクイズの回答はこのブラウザに保存される。既読をほかの端末やブラウザと共有するには、下の「既読の同期」でログインする。クイズの回答は同期しないので、ファイルに書き出し、移したい先のブラウザで読み込む。'),
 
     h('h3', { class: 'settings-subhead' }, 'エクスポート'),
+    h('p', { class: 'settings-note' }, '既読データとクイズの回答を1つのファイルにまとめて書き出す。'),
     h('div', { class: 'settings-actions' }, exportButton),
     exportResult,
 
     h('h3', { class: 'settings-subhead' }, 'インポート'),
-    h('p', { class: 'settings-note' }, '読み込んだ既読を今の既読に足す。同じ記事が両方にあれば、読んだ日時の早いほうを残す。このブラウザで取り消した既読も、ファイルにあれば既読に戻る。'),
+    h('p', { class: 'settings-note' }, '読み込んだ既読とクイズの回答を、今のデータに足す。同じ記事が両方にあれば、読んだ日時の早いほうを残す。このブラウザで取り消した既読も、ファイルにあれば既読に戻る。同じ問題の回答が両方にあれば、先に答えたほうを残す。'),
     h('div', { class: 'settings-actions' }, fileInput, importButton),
     importResult,
 
-    h('h3', { class: 'settings-subhead' }, '全削除'),
-    h('p', { class: 'settings-note' }, '消すのは既読データだけで、表示テーマの設定は残る。'),
+    h('h3', { class: 'settings-subhead' }, '既読データの全削除'),
+    h('p', { class: 'settings-note' }, '消すのは既読データだけで、クイズの回答と表示テーマの設定は残る。'),
     clearArea,
     clearResult,
+
+    h('h3', { class: 'settings-subhead' }, 'クイズの回答の全削除'),
+    h('p', { class: 'settings-note' }, '消すのはクイズの回答だけで、既読データと表示テーマの設定は残る。'),
+    quizClearArea,
+    quizClearResult,
   );
 }
 
