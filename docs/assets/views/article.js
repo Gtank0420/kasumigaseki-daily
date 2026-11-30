@@ -155,8 +155,8 @@ function askButton(makeText) {
 function askIcon() {
   return icon('ask-fab-icon',
     ['path', { d: 'M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 16V7A1.5 1.5 0 0 1 5 5.5z' }],
-    ['path', { d: 'M10 9.6a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.3v.3' }],
-    ['circle', { cx: '12', cy: '15', r: '0.4', class: 'dot' }],
+    ['path', { d: 'M10.4 9.5a1.6 1.6 0 1 1 2.3 1.45c-.45.25-.7.6-.7 1.1v.25' }],
+    ['circle', { cx: '12', cy: '14.3', r: '1', class: 'dot' }],
   );
 }
 

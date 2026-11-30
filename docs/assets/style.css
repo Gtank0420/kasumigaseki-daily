@@ -1430,6 +1430,7 @@ a {
 
 .ask-fab .dot {
   fill: currentColor;
+  stroke: none;
 }
 
 .ask-fab-done {
