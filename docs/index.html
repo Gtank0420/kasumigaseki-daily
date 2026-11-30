@@ -16,7 +16,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="霞が関Daily">
-  <link rel="stylesheet" href="assets/style.css?v=18367948e4">
+  <link rel="stylesheet" href="assets/style.css?v=5efc516568">
   <script>
     // 設定した表示テーマを、画面を描く前に当てる (一瞬だけ違うテーマで表示されるのを防ぐ) 。起動後は theme.js が受け持つ
     try {
@@ -82,7 +82,7 @@
   <script type="importmap">
     {
       "imports": {
-        "./assets/app.js": "./assets/app.js?v=a3974e343b",
+        "./assets/app.js": "./assets/app.js?v=58f2f1a6a1",
         "./assets/ask-prompt.js": "./assets/ask-prompt.js?v=460c2e4338",
         "./assets/components/bars.js": "./assets/components/bars.js?v=32c6136767",
         "./assets/components/illustrations.js": "./assets/components/illustrations.js?v=26cd256107",
@@ -91,7 +91,7 @@
         "./assets/components/stage.js": "./assets/components/stage.js?v=714b57f4c1",
         "./assets/components/story.js": "./assets/components/story.js?v=1935460935",
         "./assets/components/toast.js": "./assets/components/toast.js?v=dadd921748",
-        "./assets/data.js": "./assets/data.js?v=ab95af61ac",
+        "./assets/data.js": "./assets/data.js?v=7e1850b650",
         "./assets/dates.js": "./assets/dates.js?v=baf5eafa87",
         "./assets/dom.js": "./assets/dom.js?v=688b6c2a18",
         "./assets/firebase-config.js": "./assets/firebase-config.js?v=b11b7e3107",
@@ -100,7 +100,7 @@
         "./assets/news-list.js": "./assets/news-list.js?v=fac20672d3",
         "./assets/progress.js": "./assets/progress.js?v=76a3954ae0",
         "./assets/quiz.js": "./assets/quiz.js?v=5a0c3f6b80",
-        "./assets/store.js": "./assets/store.js?v=3aec1fee15",
+        "./assets/store.js": "./assets/store.js?v=fdbb6c8537",
         "./assets/sync-api.js": "./assets/sync-api.js?v=7dcbe002e1",
         "./assets/sync-engine.js": "./assets/sync-engine.js?v=f22b293833",
         "./assets/sync-merge.js": "./assets/sync-merge.js?v=613aaaf3f0",
@@ -110,12 +110,14 @@
         "./assets/views/article.js": "./assets/views/article.js?v=03e75a7379",
         "./assets/views/materials.js": "./assets/views/materials.js?v=3b7944c93a",
         "./assets/views/news.js": "./assets/views/news.js?v=64ce8c7032",
+        "./assets/views/quiz-set.js": "./assets/views/quiz-set.js?v=37caf28c86",
+        "./assets/views/quiz.js": "./assets/views/quiz.js?v=166003ea94",
         "./assets/views/settings.js": "./assets/views/settings.js?v=eb363906a3",
         "./assets/views/stats.js": "./assets/views/stats.js?v=3371ed519b"
       }
     }
   </script>
-  <script type="module" src="assets/app.js?v=a3974e343b" onerror="kdBoot.fail('assets/app.js か、そこから読み込むファイルを取得できませんでした')"></script>
+  <script type="module" src="assets/app.js?v=58f2f1a6a1" onerror="kdBoot.fail('assets/app.js か、そこから読み込むファイルを取得できませんでした')"></script>
 </head>
 <body>
   <header class="masthead" id="masthead">
@@ -137,6 +139,12 @@
     <a class="tab" href="#/news/all" data-tab="news">
       <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h11v15h-10a1 1 0 0 1-1-1z"/><path d="M15.5 8.5h4v10a1 1 0 0 1-1 1h-3"/><path d="M7.5 8h5M7.5 11.5h5M7.5 15h5"/></svg>
       <span class="tab-label">ニュース</span>
+    </a>
+    <a class="tab" href="#/quiz" data-tab="quiz">
+      <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="2.5"/><path d="M8.5 12.2l2.5 2.5 4.6-5.2"/></svg>
+      <span class="tab-label">クイズ</span>
+      <!-- 最新のクイズが未着手のときだけ出す。点は style.css の .tab.has-badge が描く -->
+      <span class="visually-hidden tab-badge-label" hidden>新しいクイズあり</span>
     </a>
     <a class="tab" href="#/stats" data-tab="stats">
       <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M7 16.5V12M12 16.5V6M17 16.5V9.5"/></svg>

@@ -1,15 +1,18 @@
 // エントリポイント。ハッシュルーティングと初期化を受け持つ。
 import { h, setChildren } from './dom.js';
-import { isSample, loadFields, loadIndex, indexFields } from './data.js';
+import { isSample, loadFields, loadIndex, loadQuizIndex, indexFields } from './data.js';
 import { renderNews } from './views/news.js';
 import { renderArticle } from './views/article.js';
 import { renderStats } from './views/stats.js';
 import { renderSettings } from './views/settings.js';
 import { renderMaterials } from './views/materials.js';
-import { loadReads, loadSettings } from './store.js';
+import { renderQuizList } from './views/quiz.js';
+import { renderQuizSet } from './views/quiz-set.js';
+import { loadReads, loadQuizAnswers, loadSettings } from './store.js';
 import { startSync, onRemoteReads } from './sync.js';
 import { applyTheme } from './theme.js';
 import { computeProgress } from './progress.js';
+import { computeQuizStats } from './quiz.js';
 import { jstDate, formatDayLabel } from './dates.js';
 
 // index.html の起動を確かめるスクリプトに、モジュールをすべて読み込めたことを知らせる
@@ -35,6 +38,8 @@ const routes = {
   materials: { render: renderMaterials, title: '今週読むべき資料' },
   stats: { render: renderStats, title: '記録' },
   settings: { render: renderSettings, title: '設定' },
+  quiz: { render: renderQuizList, title: 'クイズ' },
+  quizSet: { render: renderQuizSet, title: 'クイズ' },
 };
 
 /** 最初に開く画面。旧 URL (#/today、#/archive) と、どの画面にも当たらない URL もここへ移す */
@@ -59,6 +64,12 @@ function parseRoute(hash) {
   // 今週読むべき資料はニュース画面から移るので、下部のタブは「ニュース」を選んだままにする
   if (parts.length === 1 && parts[0] === 'materials') return { name: 'materials', tab: 'news' };
   if (parts.length === 1 && (parts[0] === 'stats' || parts[0] === 'settings')) return { name: parts[0], tab: parts[0] };
+  if (parts[0] === 'quiz') {
+    if (parts.length === 1) return { name: 'quiz', tab: 'quiz' };
+    const id = decodeURIComponent(parts[1]);
+    if (parts.length === 2) return { name: 'quizSet', id, practice: false, tab: 'quiz' };
+    if (parts.length === 3 && parts[2] === 'practice') return { name: 'quizSet', id, practice: true, tab: 'quiz' };
+  }
   return null;
 }
 
@@ -92,9 +103,34 @@ function updateTabs(activeTab) {
   }
 }
 
+/**
+ * 下部の「クイズ」のタブの点。最新のクイズが未着手のときに付ける。
+ * quiz が null (クイズの索引を読めなかったとき) は付けない
+ */
+function updateQuizBadge(quiz) {
+  const tab = document.querySelector('.tab[data-tab="quiz"]');
+  if (!tab) return;
+  const show = Boolean(quiz?.hasNew);
+  tab.classList.toggle('has-badge', show);
+  tab.querySelector('.tab-badge-label').hidden = !show;
+}
+
+/**
+ * クイズの索引を読む。読めなくてもニュースの画面は使えるよう、エラーは投げずに quizError に入れる。
+ * 索引のファイルがないときは、セットがないものとして扱う (data.js の loadQuizIndex)
+ */
+async function loadQuizState() {
+  try {
+    return { quizIndex: await loadQuizIndex(), quizError: null };
+  } catch (err) {
+    console.error(err);
+    return { quizIndex: null, quizError: err };
+  }
+}
+
 async function loadBase() {
-  const [fields, index] = await Promise.all([loadFields(), loadIndex()]);
-  return { index, fields: indexFields(fields) };
+  const [fields, index, quizState] = await Promise.all([loadFields(), loadIndex(), loadQuizState()]);
+  return { index, fields: indexFields(fields), ...quizState };
 }
 
 /**
@@ -105,16 +141,26 @@ async function loadBase() {
 function makeContext(b) {
   const reads = loadReads();
   const progress = computeProgress({ reads, index: b.index, fields: b.fields, today: jstDate() });
+  const quizAnswers = loadQuizAnswers();
+  const quiz = b.quizIndex ? computeQuizStats({ answers: quizAnswers, quizIndex: b.quizIndex, fields: b.fields }) : null;
   return {
     ...b,
     reads,
     progress,
+    quizAnswers,
+    quiz,
     isRead: (id) => progress.readIds.has(id),
     isRecommended: (article) => progress.recommendedIds.has(article.id),
     refresh: () => {
       const next = makeContext(b);
       updateMasthead(next.progress);
+      updateQuizBadge(next.quiz);
       return next;
+    },
+    // クイズの索引を読み直して、今の画面を描き直す (クイズの画面の「もう一度読み込む」)
+    reloadQuiz: async () => {
+      Object.assign(b, await loadQuizState());
+      render();
     },
   };
 }
@@ -148,6 +194,7 @@ async function render({ rerender = false } = {}) {
     base ??= await loadBase();
     const ctx = makeContext(base);
     progress = ctx.progress;
+    updateQuizBadge(ctx.quiz);
     node = await routes[route.name].render(ctx, route, { canGoBack: renderCount > 1, from: previousRoute, snapshot });
   } catch (err) {
     console.error(err);

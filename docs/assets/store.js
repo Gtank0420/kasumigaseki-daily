@@ -3,9 +3,13 @@ import { isSample } from './data.js';
 import { jstIsoString } from './dates.js';
 import { mergeReads } from './transfer.js';
 import { changesBetween } from './sync-merge.js';
+import { recordAnswer } from './quiz.js';
 
 /** 既読データのキー。サンプルを表示している間は別のキーを使い、本番の記録に混ぜない */
 export const READS_KEY = isSample ? 'kd:v1:sample:reads' : 'kd:v1:reads';
+
+/** クイズの回答のキー。既読データと同じく、サンプルを表示している間は別のキーを使う */
+export const QUIZ_KEY = isSample ? 'kd:v1:sample:quiz' : 'kd:v1:quiz';
 
 /** 設定のキー。本番とサンプルで共通にする */
 export const SETTINGS_KEY = 'kd:v1:settings';
@@ -133,6 +137,61 @@ export function clearReads() {
   }
   notify(before, {});
   return ok;
+}
+
+// ---- クイズの回答 (design/architecture.md の「クイズの回答」) ----
+
+// localStorage に書けないときは、このページを開いている間だけメモリに残す
+let quizMemory = null;
+
+/** クイズの回答を読む。{ 問題ID: { choice, answeredAt } } */
+export function loadQuizAnswers() {
+  if (quizMemory) return { ...quizMemory };
+  const ls = storage();
+  let raw = null;
+  try {
+    raw = ls?.getItem(QUIZ_KEY) ?? null;
+  } catch {
+    raw = null;
+  }
+  if (raw == null) return {};
+  try {
+    const data = JSON.parse(raw);
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+  } catch {
+    // 下で退避する
+  }
+  try {
+    ls.setItem(`${QUIZ_KEY}:broken`, raw);
+    ls.removeItem(QUIZ_KEY);
+  } catch {
+    // 退避できなくても回答は空として扱う
+  }
+  return {};
+}
+
+function saveQuizAnswers(answers) {
+  const ls = storage();
+  try {
+    if (!ls) throw new Error('localStorage を使えません');
+    ls.setItem(QUIZ_KEY, JSON.stringify(answers));
+    quizMemory = null;
+    return true;
+  } catch (err) {
+    console.warn('クイズの回答を保存できませんでした', err);
+    quizMemory = { ...answers };
+    return false;
+  }
+}
+
+/**
+ * 問題に初めて答えたときの回答を保存する。すでに回答がある問題は変えない。
+ * 戻り値: { answers, recorded, saved }。saved は localStorage に保存できたか
+ */
+export function answerQuiz(questionId, choice, date = new Date()) {
+  const result = recordAnswer(loadQuizAnswers(), questionId, choice, date);
+  const saved = result.recorded ? saveQuizAnswers(result.answers) : true;
+  return { ...result, saved };
 }
 
 /** 設定を読む。読めなければ空のオブジェクト */
