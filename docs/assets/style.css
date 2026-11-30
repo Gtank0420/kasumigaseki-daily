@@ -1391,6 +1391,60 @@ a {
   font-weight: 700;
 }
 
+/* 記事詳細の「Claude に質問する」: 記事の内容をコピーするボタンと、Claude を開くリンク */
+
+.ask-panel {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.ask-lead {
+  margin: 0 0 0.75rem;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.ask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ask-copy,
+.ask-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ask-open {
+  border-color: var(--line);
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+.ask-open::after {
+  content: "↗";
+  margin-left: 0.35rem;
+}
+
+.ask-panel + .read-panel {
+  margin-top: 1.5rem;
+}
+
 /* 記事詳細の「読んだ」: 既読にすると「済」の朱印を押す (朱を使うのはここだけ) */
 
 .read-panel {

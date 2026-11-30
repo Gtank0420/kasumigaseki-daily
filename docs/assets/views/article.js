@@ -9,6 +9,7 @@ import { showToast } from '../components/toast.js';
 import { markRead, unmarkRead } from '../store.js';
 import { indexArticles, articleXp, xpOfRead, diffProgress } from '../progress.js';
 import { jstIsoString } from '../dates.js';
+import { buildAskPrompt, CLAUDE_URL } from '../ask-prompt.js';
 
 /** 記事詳細 #/article/<記事ID> */
 export async function renderArticle(ctx, route, nav) {
@@ -56,6 +57,13 @@ export async function renderArticle(ctx, route, nav) {
     hasCorrections ? section('訂正',
       h('ul', { class: 'corrections' }, article.corrections.map((c) =>
         h('li', {}, h('span', { class: 'correction-at' }, formatDateTime(c.at)), c.note)))) : null,
+    askPanel(() => buildAskPrompt({
+      article,
+      date: daily.date,
+      divisionName: division ? `${division.label} ${division.short}` : article.division,
+      fieldName: field?.name ?? article.field,
+      previousTitle: previous?.article.title ?? null,
+    })),
     readPanel(ctx, article),
   );
   node.dataset.title = article.title;
@@ -115,6 +123,50 @@ function readPanel(ctx, article) {
 
   update();
   return panel;
+}
+
+/**
+ * 「Claude に質問する」の欄。記事の内容を Claude に渡すためのテキストをコピーするボタンと、Claude を開くリンクを並べる。
+ * makeText はボタンを押したときに呼ぶ。
+ */
+function askPanel(makeText) {
+  const copy = h('button', {
+    type: 'button',
+    class: 'ask-copy',
+    onclick: async () => {
+      const ok = await copyText(makeText());
+      showToast(ok ? '質問用のテキストをコピーした' : 'コピーできなかった', { kind: 'info' });
+    },
+  }, '質問用にコピー');
+  return h('section', { class: 'ask-panel', 'aria-label': 'Claude に質問する' },
+    h('p', { class: 'ask-lead' }, 'この記事の要約と解説をコピーして Claude に貼ると、そのまま質問できる。'),
+    h('div', { class: 'ask-actions' },
+      copy,
+      externalLink(CLAUDE_URL, 'Claude を開く', { class: 'ask-open' }),
+    ),
+  );
+}
+
+/** クリップボードに書く。Clipboard API が使えなければ、選択してコピーする方法を試す */
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = h('textarea', { readonly: true, class: 'visually-hidden' });
+    area.value = text;
+    document.body.append(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  }
 }
 
 function section(title, ...body) {
