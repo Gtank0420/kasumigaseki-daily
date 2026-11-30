@@ -4,4 +4,4 @@
 //
 // 書き方の例:
 //   export const FIREBASE_CONFIG = { apiKey: 'AIza...', projectId: 'kasumigaseki-daily' };
-export const FIREBASE_CONFIG = null;
+export const FIREBASE_CONFIG = { apiKey: 'AIzaSyA5KrCs8mH_dEyWT7kRYjIbyFR3OVAYmq0', projectId: 'kasumigaseki-daily' };
