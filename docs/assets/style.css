@@ -1391,58 +1391,82 @@ a {
   font-weight: 700;
 }
 
-/* 記事詳細の「Claude に質問する」: 記事の内容をコピーするボタンと、Claude を開くリンク */
+/* 記事詳細の右下に固定する丸いボタン: 記事の内容を Claude に質問するためにコピーする */
 
-.ask-panel {
-  margin-top: 3rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line-strong);
-}
-
-.ask-lead {
-  margin: 0 0 0.75rem;
-  color: var(--text-2);
-  font-size: var(--fs-sm);
-  line-height: 1.6;
-}
-
-.ask-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.ask-copy,
-.ask-open {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.1rem;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--accent);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  text-decoration: none;
+.ask-fab {
+  position: fixed;
+  right: max(1rem, calc((100% - var(--page-w)) / 2 + 1rem));
+  bottom: calc(var(--tabbar-h) + 1rem + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--paper);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18), 0 6px 16px rgb(0 0 0 / 0.12);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.ask-open {
-  border-color: var(--line);
-  color: var(--text-2);
-  font-weight: 400;
+.ask-fab:active {
+  transform: scale(0.94);
 }
 
-.ask-open::after {
+.ask-fab svg {
+  grid-area: 1 / 1;
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.ask-fab .dot {
+  fill: currentColor;
+}
+
+.ask-fab-done {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.ask-fab.is-done .ask-fab-icon {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.ask-fab.is-done .ask-fab-done {
+  opacity: 1;
+  transform: none;
+}
+
+/* 本文の末尾と「読んだ」ボタンが丸いボタンに隠れないよう、記事の下に余白を取る */
+.article {
+  padding-bottom: 4.5rem;
+}
+
+/* 記事詳細では、通知を丸いボタンの上に出す */
+body:has(.ask-fab) .toast-region {
+  bottom: calc(var(--tabbar-h) + 5.25rem + env(safe-area-inset-bottom));
+}
+
+.toast-action {
+  color: inherit;
+  white-space: nowrap;
+  font-weight: 700;
+  pointer-events: auto;
+}
+
+.toast-action::after {
   content: "↗";
-  margin-left: 0.35rem;
-}
-
-.ask-panel + .read-panel {
-  margin-top: 1.5rem;
+  margin-left: 0.25rem;
 }
 
 /* 記事詳細の「読んだ」: 既読にすると「済」の朱印を押す (朱を使うのはここだけ) */

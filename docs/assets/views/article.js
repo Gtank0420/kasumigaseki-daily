@@ -57,7 +57,7 @@ export async function renderArticle(ctx, route, nav) {
     hasCorrections ? section('訂正',
       h('ul', { class: 'corrections' }, article.corrections.map((c) =>
         h('li', {}, h('span', { class: 'correction-at' }, formatDateTime(c.at)), c.note)))) : null,
-    askPanel(() => buildAskPrompt({
+    askButton(() => buildAskPrompt({
       article,
       date: daily.date,
       divisionName: division ? `${division.label} ${division.short}` : article.division,
@@ -126,25 +126,55 @@ function readPanel(ctx, article) {
 }
 
 /**
- * 「Claude に質問する」の欄。記事の内容を Claude に渡すためのテキストをコピーするボタンと、Claude を開くリンクを並べる。
+ * 右下に固定する丸いボタン。押すと、記事の内容を Claude に渡すためのテキストをコピーする。
+ * コピーできたら、アイコンをしばらくチェックの印に変え、Claude を開くリンク付きの通知を出す。
  * makeText はボタンを押したときに呼ぶ。
  */
-function askPanel(makeText) {
-  const copy = h('button', {
-    type: 'button',
-    class: 'ask-copy',
-    onclick: async () => {
-      const ok = await copyText(makeText());
-      showToast(ok ? '質問用のテキストをコピーした' : 'コピーできなかった', { kind: 'info' });
-    },
-  }, '質問用にコピー');
-  return h('section', { class: 'ask-panel', 'aria-label': 'Claude に質問する' },
-    h('p', { class: 'ask-lead' }, 'この記事の要約と解説をコピーして Claude に貼ると、そのまま質問できる。'),
-    h('div', { class: 'ask-actions' },
-      copy,
-      externalLink(CLAUDE_URL, 'Claude を開く', { class: 'ask-open' }),
-    ),
+function askButton(makeText) {
+  const label = 'Claude に質問するためにコピー';
+  const button = h('button', { type: 'button', class: 'ask-fab', 'aria-label': label, title: label }, askIcon(), doneIcon());
+  let timer = null;
+  button.addEventListener('click', async () => {
+    const ok = await copyText(makeText());
+    if (!ok) {
+      showToast('コピーできなかった', { kind: 'info' });
+      return;
+    }
+    button.classList.add('is-done');
+    clearTimeout(timer);
+    timer = setTimeout(() => button.classList.remove('is-done'), 2000);
+    showToast(h('span', { class: 'toast-head' },
+      'コピーした',
+      externalLink(CLAUDE_URL, 'Claude を開く', { class: 'toast-action' }),
+    ), { kind: 'info', duration: 6000 });
+  });
+  return button;
+}
+
+/** 質問のアイコン: 吹き出しの中に「?」 */
+function askIcon() {
+  return icon('ask-fab-icon',
+    ['path', { d: 'M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 16V7A1.5 1.5 0 0 1 5 5.5z' }],
+    ['path', { d: 'M10 9.6a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.3v.3' }],
+    ['circle', { cx: '12', cy: '15', r: '0.4', class: 'dot' }],
   );
+}
+
+/** コピーしたあとのアイコン: チェックの印 */
+function doneIcon() {
+  return icon('ask-fab-done', ['path', { d: 'M6 12.5l4 4 8-9' }]);
+}
+
+function icon(className, ...shapes) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = document.createElementNS(ns, 'svg');
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', class: className, 'aria-hidden': 'true', focusable: 'false' })) el.setAttribute(k, v);
+  for (const [tag, attrs] of shapes) {
+    const shape = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) shape.setAttribute(k, v);
+    el.append(shape);
+  }
+  return el;
 }
 
 /** クリップボードに書く。Clipboard API が使えなければ、選択してコピーする方法を試す */
