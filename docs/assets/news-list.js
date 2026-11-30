@@ -32,6 +32,40 @@ export function newsTabOfField(fieldId) {
   return NEWS_TABS.find((tab) => tab.fields.includes(fieldId)) ?? null;
 }
 
+/**
+ * 分野タブの並び。「すべて」→ 区分①のタブ → 区分②のタブ (区分の順は fields.json の divisions) 。
+ * 分野タブの列と、横に払ったときに移る先の両方がこの並びを使う
+ */
+export function newsTabOrder(divisions) {
+  return [ALL, ...divisions.flatMap((d) => NEWS_TABS.filter((tab) => tab.division === d.id).map((tab) => tab.id))];
+}
+
+/** 並び order の中で、id のタブから step (1 で右隣、-1 で左隣) だけ進んだタブ ID。端を越えるときや id がないときは null */
+export function adjacentNewsTab(order, id, step) {
+  const i = order.indexOf(id);
+  if (i < 0) return null;
+  return order[i + step] ?? null;
+}
+
+/**
+ * 横に払ってタブを切り替える操作の数値 (px) 。
+ * lock: 縦か横かを決めるまでに指が動く距離。distance: 切り替えるのに要る横の距離。
+ * ratio: 横の移動が縦の移動の何倍以上なら切り替えるか。edge: 画面の左右の端から何 px の内側で始めた操作を除くか
+ */
+export const SWIPE = Object.freeze({ lock: 10, distance: 64, ratio: 2, edge: 24 });
+
+/** 指の移動量 (dx, dy) から、動かしている向きを決める。まだ決められないときは null、横なら 'x'、縦なら 'y' */
+export function swipeAxis(dx, dy) {
+  if (Math.hypot(dx, dy) < SWIPE.lock) return null;
+  return Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+}
+
+/** 指を離したときの移動量から、切り替える向きを返す。左へ払ったら 1 (右隣) 、右へ払ったら -1 (左隣) 、切り替えないなら 0 */
+export function swipeStep(dx, dy) {
+  if (Math.abs(dx) < SWIPE.distance || Math.abs(dx) < Math.abs(dy) * SWIPE.ratio) return 0;
+  return dx < 0 ? 1 : -1;
+}
+
 /** 絞り込みの初期値 */
 export const DEFAULT_FILTER = Object.freeze({ unreadOnly: false, query: '' });
 

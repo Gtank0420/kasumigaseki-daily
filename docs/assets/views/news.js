@@ -2,8 +2,8 @@ import { h, setChildren } from '../dom.js';
 import { jstDate } from '../dates.js';
 import { storyItem } from '../components/story.js';
 import {
-  ALL, NEWS_TABS, PAGE_SIZE, DEFAULT_FILTER, findNewsTab, newsTabOfField, isFiltered, queryTerms, listArticles, groupByDay,
-  splitContinuation, dayHeading, weeklyMaterials,
+  ALL, PAGE_SIZE, DEFAULT_FILTER, SWIPE, findNewsTab, newsTabOfField, newsTabOrder, adjacentNewsTab, swipeAxis, swipeStep,
+  isFiltered, queryTerms, listArticles, groupByDay, splitContinuation, dayHeading, weeklyMaterials,
 } from '../news-list.js';
 
 // ページを開いている間だけ覚えておく値。ページを開き直すと初期値に戻る
@@ -16,6 +16,8 @@ const state = {
   tabsScrollLeft: 0,
   /** タブを押して切り替えたか。描き直したあと、押したタブにフォーカスを戻す */
   focusTab: false,
+  /** 横に払ってタブを切り替えたときの向き (1 で右隣へ、-1 で左隣へ、0 は払っていない) 。描き直したあと、その向きから一覧を滑り込ませる */
+  swipeIn: 0,
 };
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,6 +38,7 @@ export async function renderNews(ctx, route, nav) {
     return h('p', { class: 'status' }, '読み込んでいます');
   }
   const fieldIds = tab ? tab.fields : ALL;
+  const order = newsTabOrder(fields.divisions);
 
   const today = jstDate();
   // 同期で描き直したときは nav.snapshot を、記事詳細から戻ったときは記事へ移る直前に覚えた値を使う
@@ -160,20 +163,28 @@ export async function renderNews(ctx, route, nav) {
           window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
           return;
         }
-        state.tabsScrollLeft = scroller.scrollLeft;
-        state.focusTab = true;
-        // タブの切り替えは履歴に積まない。ブラウザの「戻る」で分野タブを1つずつさかのぼらないようにするため
-        location.replace(`#/news/${id}`);
+        switchTab(id, { focus: true });
       },
     }, label);
   }
 
+  /** 別のタブに切り替える。focus: 描き直したあと、そのタブにフォーカスを移すか。swipe: 横に払って切り替えたときの向き */
+  function switchTab(id, { focus = false, swipe = 0 } = {}) {
+    state.tabsScrollLeft = scroller.scrollLeft;
+    state.focusTab = focus;
+    state.swipeIn = swipe;
+    // タブの切り替えは履歴に積まない。ブラウザの「戻る」で分野タブを1つずつさかのぼらないようにするため
+    location.replace(`#/news/${id}`);
+  }
+
   setChildren(scroller,
     tabLink(ALL, 'すべて', null),
-    fields.divisions.map((d, i) => [
-      i > 0 ? h('span', { class: 'field-tabs-sep', 'aria-hidden': 'true' }) : null,
-      NEWS_TABS.filter((t) => t.division === d.id).map((t) => tabLink(t.id, t.label, d.id)),
-    ]),
+    order.slice(1).map((id, i, ids) => {
+      const t = findNewsTab(id);
+      // 区分が変わる所に区切りの罫線を入れる
+      const sep = i > 0 && findNewsTab(ids[i - 1]).division !== t.division;
+      return [sep ? h('span', { class: 'field-tabs-sep', 'aria-hidden': 'true' }) : null, tabLink(t.id, t.label, t.division)];
+    }),
   );
 
   // 列の端に隠れたタブがあることを、端を薄くして示す
@@ -208,6 +219,69 @@ export async function renderNews(ctx, route, nav) {
     else if (right + pad > target + scroller.clientWidth) target = right + pad - scroller.clientWidth;
     scroller.scrollTo({ left: Math.max(0, target), behavior: smooth && !reducedMotion() ? 'smooth' : 'auto' });
   }
+
+  // ---- 横に払ってタブを切り替える ----
+
+  /** 払っている最中の { x, y (触れ始めた位置), axis (swipeAxis の値), dx, dy } 。払う操作として扱わないときは null */
+  let gesture = null;
+
+  function moveList(dx) {
+    if (reducedMotion()) return;
+    // 移る先のタブがない端では、ずらす幅を小さくして、これ以上進めないことを示す
+    const hasTarget = adjacentNewsTab(order, tabId, dx < 0 ? 1 : -1) !== null;
+    node.style.transform = `translateX(${(dx * (hasTarget ? 1 / 3 : 1 / 10)).toFixed(1)}px)`;
+  }
+
+  function releaseList() {
+    node.classList.remove('is-dragging');
+    node.style.transform = '';
+  }
+
+  node.addEventListener('touchstart', (event) => {
+    gesture = null;
+    if (event.touches.length !== 1) return;
+    const { clientX: x, clientY: y } = event.touches[0];
+    if (x < SWIPE.edge || x > window.innerWidth - SWIPE.edge) return;
+    if (document.getSelection()?.isCollapsed === false) return;
+    gesture = { x, y, axis: null, dx: 0, dy: 0 };
+  }, { passive: true });
+
+  // 横と決めたあとに縦のスクロールを止めるため、passive にしない
+  node.addEventListener('touchmove', (event) => {
+    if (!gesture) return;
+    if (event.touches.length !== 1) {
+      gesture = null;
+      releaseList();
+      return;
+    }
+    const { clientX, clientY } = event.touches[0];
+    gesture.dx = clientX - gesture.x;
+    gesture.dy = clientY - gesture.y;
+    gesture.axis ??= swipeAxis(gesture.dx, gesture.dy);
+    if (gesture.axis === 'y') {
+      gesture = null;
+      return;
+    }
+    if (gesture.axis !== 'x') return;
+    if (event.cancelable) event.preventDefault();
+    node.classList.add('is-dragging');
+    moveList(gesture.dx);
+  }, { passive: false });
+
+  node.addEventListener('touchend', () => {
+    const g = gesture;
+    gesture = null;
+    if (g?.axis !== 'x') return;
+    const step = swipeStep(g.dx, g.dy);
+    const target = step === 0 ? null : adjacentNewsTab(order, tabId, step);
+    if (target) switchTab(target, { swipe: step });
+    else releaseList();
+  });
+
+  node.addEventListener('touchcancel', () => {
+    gesture = null;
+    releaseList();
+  });
 
   // ---- 一覧 ----
 
@@ -333,6 +407,10 @@ export async function renderNews(ctx, route, nav) {
     scroller.scrollLeft = state.tabsScrollLeft;
     revealCurrentTab(nav.from === 'news');
     updateEdges();
+    if (state.swipeIn !== 0) {
+      node.classList.add(state.swipeIn > 0 ? 'swipe-in-next' : 'swipe-in-prev');
+      state.swipeIn = 0;
+    }
     if (state.focusTab) {
       state.focusTab = false;
       scroller.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });

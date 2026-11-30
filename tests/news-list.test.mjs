@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  ALL, DEFAULT_FILTER, NEWS_TABS, PAGE_SIZE, dayHeading, findNewsTab, groupByDay, isFiltered, listArticles, newsTabOfField,
-  normalizeText, queryTerms, splitContinuation, weeklyMaterials,
+  ALL, DEFAULT_FILTER, NEWS_TABS, PAGE_SIZE, SWIPE, adjacentNewsTab, dayHeading, findNewsTab, groupByDay, isFiltered,
+  listArticles, newsTabOfField, newsTabOrder, normalizeText, queryTerms, splitContinuation, swipeAxis, swipeStep, weeklyMaterials,
 } from '../docs/assets/news-list.js';
 
 // 同じ日の中の記事は、わざと ID の順に並べていない
@@ -84,6 +84,43 @@ test('タブ ID と分野 ID からタブを引く', () => {
   assert.equal(newsTabOfField('ict-postal').id, 'telecom-postal');
   assert.equal(newsTabOfField('gov-digital-growth').id, 'economy-finance');
   assert.equal(newsTabOfField('unknown'), null);
+});
+
+test('タブの並びは「すべて」→ 区分①のタブ → 区分②のタブ', () => {
+  const fieldsJson = JSON.parse(readFileSync(new URL('../docs/data/fields.json', import.meta.url), 'utf8'));
+  assert.deepEqual(newsTabOrder(fieldsJson.divisions), [
+    ALL, 'telecom-postal', 'spectrum-broadcast', 'net-ai', 'research-intl', 'politics-admin', 'economy-finance', 'diplomacy',
+  ]);
+  // 区分の順を入れ替えると、タブの並びも入れ替わる
+  assert.deepEqual(newsTabOrder([{ id: 'gov' }, { id: 'ict' }]).slice(0, 2), [ALL, 'politics-admin']);
+});
+
+test('横に払って移る先は隣のタブで、端からは回り込まない', () => {
+  const order = [ALL, 'a', 'b'];
+  assert.equal(adjacentNewsTab(order, ALL, 1), 'a');
+  assert.equal(adjacentNewsTab(order, 'a', -1), ALL);
+  assert.equal(adjacentNewsTab(order, 'a', 1), 'b');
+  assert.equal(adjacentNewsTab(order, ALL, -1), null);
+  assert.equal(adjacentNewsTab(order, 'b', 1), null);
+  assert.equal(adjacentNewsTab(order, 'unknown', 1), null);
+});
+
+test('指が少し動くまでは向きを決めず、決めたら大きく動いた方を向きにする', () => {
+  assert.equal(swipeAxis(3, 4), null);
+  assert.equal(swipeAxis(SWIPE.lock, 0), 'x');
+  assert.equal(swipeAxis(-8, 7), 'x');
+  assert.equal(swipeAxis(6, -9), 'y');
+  // 斜め45度ちょうどは縦とみなし、スクロールを止めない
+  assert.equal(swipeAxis(10, 10), 'y');
+});
+
+test('横に十分動き、横の移動が縦の2倍以上のときだけ切り替える', () => {
+  assert.equal(swipeStep(-SWIPE.distance, 0), 1);
+  assert.equal(swipeStep(SWIPE.distance, 0), -1);
+  assert.equal(swipeStep(-(SWIPE.distance - 1), 0), 0);
+  assert.equal(swipeStep(-100, 50), 1);
+  assert.equal(swipeStep(-100, 51), 0);
+  assert.equal(swipeStep(100, -51), 0);
 });
 
 test('未読のみに絞り込む。total は絞り込む前のタブの記事数', () => {

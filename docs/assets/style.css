@@ -519,6 +519,41 @@ a {
   }
 }
 
+/*
+ * 横に払ってタブを切り替える (views/news.js) 。払っている間は一覧を指に合わせてずらし、離したら元の位置に戻す。
+ * 記事が少ないタブでも下の方で払えるよう、画面の高さまで伸ばす (.view の上下の余白と固定ヘッダーの分を引く) 。
+ * ずらした一覧で画面が横にスクロールしないよう、.view からはみ出た分を切る (clip は sticky の見出しを壊さない)
+ */
+:root[data-route="news"] .view {
+  overflow-x: clip;
+}
+
+.news {
+  min-height: calc(100dvh - var(--masthead-h, 0px) - var(--tabbar-h) - 4rem - env(safe-area-inset-bottom));
+  transition: transform 0.2s ease-out;
+}
+
+.news.is-dragging {
+  transition: none;
+}
+
+.news.swipe-in-next {
+  animation: news-swipe-in 0.22s ease-out;
+  --swipe-from: 2.5rem;
+}
+
+.news.swipe-in-prev {
+  animation: news-swipe-in 0.22s ease-out;
+  --swipe-from: -2.5rem;
+}
+
+@keyframes news-swipe-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--swipe-from));
+  }
+}
+
 /* 分野タブに入れた分野の名前 */
 .news-tab-fields {
   margin-bottom: 0.75rem;
