@@ -1,5 +1,6 @@
 /* Kasumigaseki Daily
    新聞社のニュースアプリを下敷きにする。影、色付きの左線、色を敷いたタグは使わない。
+   ただし、画面に浮かせる部品 (下部のタブ、記事詳細の丸いボタン) には影を付ける。
    朱は記事詳細の「読んだ」の印と、既読データを消す操作・エラーの表示にだけ使う。
    色は白・黒・グレー (--paper、--text、--line など) を基本にし、区分の色 (--ict、--gov) はイラスト、分野名、図にだけ使う。 */
 
@@ -28,7 +29,10 @@
   --fs-sm: 0.8125rem;
   --fs-body: 1rem;
 
-  --tabbar-h: 3.5rem;
+  /* 下部のタブ。高さ、画面の下端 (ホームバーの分を含む) からの距離、画面の下端からタブの上端までの距離 */
+  --tabbar-h: 3.75rem;
+  --tabbar-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  --tabbar-top: calc(var(--tabbar-h) + var(--tabbar-bottom));
   --page-w: 40rem;
 
   color-scheme: light;
@@ -218,25 +222,77 @@ a {
 .view {
   max-width: var(--page-w);
   margin: 0 auto;
-  padding: 1.5rem 1rem calc(var(--tabbar-h) + 2.5rem + env(safe-area-inset-bottom));
+  padding: 1.5rem 1rem calc(var(--tabbar-top) + 2.5rem);
 }
 
 .view:focus {
   outline: none;
 }
 
-/* 下部のタブ。アイコンの線の太さはすべて 1.6 */
+/* 下部のタブ: Liquid Glass 風に、画面の下に浮かせたカプセル形のガラスにする。
+   後ろの記事をぼかして透かし、選んでいるタブの下にはガラスのつまみを敷いて、タブを切り替えると横に滑らせる。
+   アイコンの線の太さはすべて 1.6 */
 
 .tabbar {
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-rim: rgb(0 0 0 / 0.08);
+  --glass-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 0.14), 0 0.125rem 0.375rem rgb(0 0 0 / 0.08);
+  --glass-knob: rgb(0 0 0 / 0.065);
+  --glass-knob-edge: rgb(255 255 255 / 0.55);
+  --active: 0; /* 選んでいるタブの番号 (0 から) 。つまみの位置に使う */
+
   position: fixed;
-  inset: auto 0 0 0;
+  inset-inline: 0;
+  bottom: var(--tabbar-bottom);
   z-index: 10;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-inline: max(0px, calc((100% - 40rem) / 2)); /* 広い画面でもタブを中央に寄せる */
-  border-top: 1px solid var(--line);
-  background: var(--paper);
+  width: min(100% - 2rem, 24rem);
+  height: var(--tabbar-h);
+  margin-inline: auto;
+  padding: 0.3125rem;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 55%),
+    var(--glass-bg);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-rim),
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 rgb(255 255 255 / 0.18),
+    var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  isolation: isolate;
+}
+
+/* 選んでいるタブの下に敷くつまみ */
+.tabbar::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.3125rem;
+  left: 0.3125rem;
+  z-index: -1;
+  width: calc((100% - 0.625rem) / 3);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0)),
+    var(--glass-knob);
+  box-shadow: inset 0 1px 0 var(--glass-knob-edge), inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  transform: translateX(calc(var(--active) * 100%));
+  transition: transform 0.38s cubic-bezier(0.3, 1.35, 0.5, 1); /* 少し行き過ぎて戻る */
+}
+
+.tabbar:not(:has(.tab[aria-current]))::before {
+  opacity: 0;
+}
+
+.tabbar:has(.tab:nth-child(2)[aria-current]) {
+  --active: 1;
+}
+
+.tabbar:has(.tab:nth-child(3)[aria-current]) {
+  --active: 2;
 }
 
 .tab {
@@ -244,12 +300,18 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem;
-  min-height: var(--tabbar-h);
-  color: var(--text-3);
+  gap: 0.125rem;
+  border-radius: 999px;
+  color: var(--text-2);
   font-size: 0.6875rem;
   line-height: 1.2;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s, transform 0.2s ease-out;
+}
+
+.tab:active {
+  transform: scale(0.92);
 }
 
 .tab-icon {
@@ -265,6 +327,48 @@ a {
 .tab[aria-current="page"] {
   color: var(--text);
   font-weight: 700;
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+/* ダークモードのガラス。光の当たる縁は弱め、影は濃くする */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tabbar {
+    --glass-bg: rgb(40 40 40 / 0.55);
+    --glass-edge: rgb(255 255 255 / 0.16);
+    --glass-rim: rgb(255 255 255 / 0.08);
+    --glass-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 0.5), 0 0.125rem 0.375rem rgb(0 0 0 / 0.3);
+    --glass-knob: rgb(255 255 255 / 0.12);
+    --glass-knob-edge: rgb(255 255 255 / 0.18);
+  }
+}
+
+:root[data-theme="dark"] .tabbar {
+  --glass-bg: rgb(40 40 40 / 0.55);
+  --glass-edge: rgb(255 255 255 / 0.16);
+  --glass-rim: rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 0.5), 0 0.125rem 0.375rem rgb(0 0 0 / 0.3);
+  --glass-knob: rgb(255 255 255 / 0.12);
+  --glass-knob-edge: rgb(255 255 255 / 0.18);
+}
+
+/* 背景をぼかせないブラウザと、透明度を下げる設定・コントラストを上げる設定では、透かさずに地の色で塗る */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tabbar {
+    --glass-bg: var(--paper);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .tabbar {
+    --glass-bg: var(--paper);
+    --glass-rim: var(--line-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .status {
@@ -529,7 +633,7 @@ a {
 }
 
 .news {
-  min-height: calc(100dvh - var(--masthead-h, 0px) - var(--tabbar-h) - 4rem - env(safe-area-inset-bottom));
+  min-height: calc(100dvh - var(--masthead-h, 0px) - var(--tabbar-top) - 4rem);
   transition: transform 0.2s ease-out;
 }
 
@@ -1396,7 +1500,7 @@ a {
 .ask-fab {
   position: fixed;
   right: max(1rem, calc((100% - var(--page-w)) / 2 + 1rem));
-  bottom: calc(var(--tabbar-h) + 1rem + env(safe-area-inset-bottom));
+  bottom: calc(var(--tabbar-top) + 1rem);
   z-index: 20;
   display: grid;
   place-items: center;
@@ -1455,7 +1559,7 @@ a {
 
 /* 記事詳細では、通知を丸いボタンの上に出す */
 body:has(.ask-fab) .toast-region {
-  bottom: calc(var(--tabbar-h) + 5.25rem + env(safe-area-inset-bottom));
+  bottom: calc(var(--tabbar-top) + 5.25rem);
 }
 
 .toast-action {
@@ -1550,7 +1654,7 @@ body:has(.ask-fab) .toast-region {
 .toast-region {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--tabbar-h) + 0.75rem + env(safe-area-inset-bottom));
+  bottom: calc(var(--tabbar-top) + 0.75rem);
   z-index: 30;
   width: max-content;
   min-width: min(18rem, calc(100% - 2rem));
