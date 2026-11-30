@@ -1,6 +1,6 @@
 # データ形式
 
-すべて UTF-8 の JSON。日付は日本時間の `YYYY-MM-DD`、日時は `+09:00` 付きの ISO 8601 で書く。現在の `schema_version` は 2。`fields.json`、`index.json`、`history.json`、日次ファイルのすべてに同じ値を書く。
+すべて UTF-8 の JSON。日付は日本時間の `YYYY-MM-DD`、日時は `+09:00` 付きの ISO 8601 で書く。現在の `schema_version` は 2。`fields.json`、`index.json`、`history.json`、日次ファイルのすべてに同じ値を書く。クイズのファイルは別に数える (「9. クイズ」を参照) 。
 
 本番のデータは `docs/data/`、画面確認用のサンプルデータは `docs/data-sample/` に置き、どちらも同じ形式で書く。
 
@@ -231,3 +231,114 @@
 - `fields.json` の区分 ID と分野 ID が重複せず、分野の区分が `divisions` にある
 
 問題があれば、ファイルと JSON の中の位置 (`articles[0].explainer.points` など) と直し方を表示し、終了コード 1 で終わる。
+
+## 9. クイズ
+
+ニュースの理解度を確かめる選択式のクイズ。毎週の定期タスクが前の週 (月曜〜日曜) の号の記事から作る。手順は `prompts/weekly-quiz.md` にある。
+
+クイズのファイルは `docs/data/quiz/` (サンプルは `docs/data-sample/quiz/`) に置く。ニュースのファイルとは別に `schema_version` を数え、現在の値は 1 とする。ニュースのファイル (`fields.json`、`index.json`、`history.json`、日次ファイル) の `schema_version` は変えない。
+
+### ID
+
+- セット ID: `YYYY-Www`。対象の週の ISO 8601 の週番号である (例: `2026-W49`) 。週は月曜に始まり日曜に終わる。年の境目の週は ISO 8601 の年を使う (2027年1月1日を含む週は `2026-W53`)
+- 問題 ID: `YYYY-Www-NN`。NN は 01 から始まる2桁の連番
+- 一度公開したセット ID と問題 ID は変えない。回答の記録がこの ID に紐づいているため
+
+### セットのファイル `docs/data/quiz/YYYY-Www.json`
+
+```json
+{
+  "schema_version": 1,
+  "id": "2026-W49",
+  "from": "2026-11-30",
+  "to": "2026-12-06",
+  "generated_at": "2026-12-07T06:41:12+09:00",
+  "updated_at": null,
+  "questions": [ /* 問題。区分① → 区分② の順 */ ],
+  "notes": "生成時の注意。なければ空文字"
+}
+```
+
+- `from` と `to` は対象の週の月曜と日曜の日付。`from` から求めた週番号を `id` にする
+- `updated_at` は訂正した日時。訂正していなければ `null` にする
+
+### 問題 (questions の要素)
+
+```json
+{
+  "id": "2026-W49-01",
+  "division": "ict",
+  "field": "ict-spectrum",
+  "article_ids": ["2026-12-01-02"],
+  "question": "問題文",
+  "choices": ["選択肢1", "選択肢2", "選択肢3", "選択肢4"],
+  "answer": 2,
+  "explanation": "解説"
+}
+```
+
+| 項目 | 型 | 必須 | 内容 |
+| --- | --- | --- | --- |
+| `id` | string | ○ | 問題 ID |
+| `division` | `"ict"` \| `"gov"` | ○ | `article_ids` の1件目の記事の区分 |
+| `field` | string | ○ | `article_ids` の1件目の記事の分野 ID |
+| `article_ids` | string[] | ○ | 出題のもとにした記事の ID。1件以上。どれも `from` から `to` までの号の記事にする |
+| `question` | string | ○ | 問題文 |
+| `choices` | string[] | ○ | 選択肢。ちょうど4つで、同じ文を重ねない |
+| `answer` | number | ○ | 正解の選択肢の位置。0 から 3 |
+| `explanation` | string | ○ | 解説。正解の根拠と、ほかの選択肢が誤りである理由を2〜4文で書く |
+| `corrections` | array | | 訂正の記録。`{ "at": "<日時>", "note": "何をどう直したか" }` |
+
+- 分野別の正答率は `field` で数える。複数の記事にまたがる問題も、1件目の記事の分野に数える
+- 画面では選択肢の順番を並べ替えて出す。`answer` と回答の記録はファイルに書いた順番での位置で表す
+
+### クイズの索引 `docs/data/quiz/index.json`
+
+クイズの一覧、下部のタブに付ける点、記録の画面の正答率に使う。どれもセットのファイルを読まずにこのファイルだけで描く。新しいセットを先頭に置く。
+
+```json
+{
+  "schema_version": 1,
+  "latest": "2026-W49",
+  "sets": [
+    {
+      "id": "2026-W49",
+      "from": "2026-11-30",
+      "to": "2026-12-06",
+      "generated_at": "2026-12-07T06:41:12+09:00",
+      "updated_at": null,
+      "count": 10,
+      "questions": [
+        { "id": "2026-W49-01", "division": "ict", "field": "ict-spectrum", "answer": 2 }
+      ]
+    }
+  ]
+}
+```
+
+- セットの `id`、`from`、`to`、`generated_at`、`updated_at` は、セットのファイルと同じ値にする。`count` は問題の数
+- 問題の項目はセットのファイルの問題から `id`、`division`、`field`、`answer` を同じ値で写す
+- セットがまだないときは `"latest": null`、`"sets": []` にする
+
+### 訂正
+
+- 問題に誤りが見つかったら、問題 ID を変えず、問題も削除しない。直した箇所と日時を問題の `corrections` に追記し、セットのファイルとクイズの索引の `updated_at` を直した日時にする
+- 選択肢の順番は変えない。回答の記録が位置で選択肢を指しているため。正解を直すときは `answer` を直し、索引の `answer` も直す
+- 出題のもとにした記事を訂正したときは、その記事を `article_ids` に含む問題も見直し、影響があれば同じように直す
+
+### 検証
+
+`scripts/validate-data.mjs` は、クイズのファイルも確かめる。`quiz/` がないときは、クイズの検証を飛ばす。
+
+- JSON として読め、必須項目がそろい、型と書式が表どおりである
+- `schema_version` がクイズの現在の値 (1) である
+- セット ID がファイル名と一致し、`from` から求めた週番号と一致する。`from` が月曜で、`to` がその6日後である
+- 問題 ID が形式どおりで、セット ID で始まり、NN が 01 からの連番になっている
+- `article_ids` の記事が `index.json` にあり、その号の日付が `from` から `to` までに入っている
+- `division` と `field` が `article_ids` の1件目の記事と一致する
+- `choices` がちょうど4つで、空の文や重複がない。`answer` が 0 から 3 の整数である
+- 問題が区分① → 区分② の順に並んでいる
+- クイズの索引とセットのファイルで、セットの数・ID・日付・`count`・問題の `id`、`division`、`field`、`answer` が一致する
+- 索引の `sets` が新しい順に並び、`latest` が先頭のセット ID と一致する。`quiz/` にあるすべてのセットのファイルが索引にある
+- 訂正した問題があるセットは、`updated_at` が `null` でない
+- 文章の項目に全角の括弧「（」「）」がない

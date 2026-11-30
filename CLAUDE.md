@@ -3,6 +3,7 @@
 総務省 総合職技術系 (情報通信行政) の入省予定者が、毎朝読むべきニュースを読むための個人用ニュースアプリ。
 
 - 毎朝、Claude Code の定期タスクがニュースを調べて選び、要約と解説を JSON で書き出してこのリポジトリにコミットする
+- 毎週月曜、別の定期タスクが前の週の記事から選択式のクイズを作ってコミットする
 - GitHub Pages (main ブランチの `/docs`) が JSON を読み込んで表示する
 - 読んだ記事にチェックを付けると経験値がたまり、総合レベルと分野別レベルが上がる
 
@@ -17,6 +18,7 @@
 | `config/selection-criteria.md` | ニュースの選定基準と解説の観点 (利用者が書いたもの) |
 | `config/sources.md` | 参照する情報源の URL とドメイン |
 | `prompts/daily-routine.md` | 毎朝の定期タスクが従う手順 |
+| `prompts/weekly-quiz.md` | 毎週のクイズを作る定期タスクが従う手順 |
 
 ## ディレクトリ
 
@@ -33,7 +35,7 @@ docs/        GitHub Pages で公開するサイト本体
   manifest.webmanifest  ホーム画面に追加したときの設定
   assets/    CSS と JavaScript
   icons/     ファビコンとホーム画面のアイコン (scripts/make-icons.mjs で作る)
-  data/      本番のデータ: fields.json, index.json, history.json, daily/YYYY-MM-DD.json
+  data/      本番のデータ: fields.json, index.json, history.json, daily/YYYY-MM-DD.json, quiz/
   data-sample/  画面確認用のサンプルデータ (data/ と同じ構成)
 ```
 
@@ -61,6 +63,7 @@ python3 -m http.server 8000 -d docs
 - JSON の形式は `design/data-schema.md` に従う。形式を変えるときは、先に設計書を更新し、`schema_version` を上げる
 - 分野 ID は `docs/data/fields.json` にあるものだけを使う。一度使った分野 ID は変えない。過去の日次ファイルと索引がこの ID を使っているため
 - 記事 ID は `YYYY-MM-DD-NN` (NN は 01 から始まる2桁の連番) 。一度公開した ID は変えない。既読データがこの ID に紐づいているため
+- クイズのセット ID (`YYYY-Www`) と問題 ID (`YYYY-Www-NN`) も、一度公開したら変えない。クイズの回答がこの ID に紐づいているため
 - 公開した記事を直すときは、ID を変えず、`design/data-schema.md` の「訂正」に従う
 - `docs/data/` には本番のデータだけを置く。画面確認用のデータは `docs/data-sample/` に置く
 - 日付はすべて日本時間 (Asia/Tokyo) で扱う
@@ -78,5 +81,5 @@ python3 -m http.server 8000 -d docs
 - `config/selection-criteria.md` は利用者が書いた基準である。明示的に頼まれない限り内容を変えない
 - 機能は小さく分けて作り、1機能ごとに動作を確認してからコミットする
 - `docs/assets/` のファイルを変えたら、コミットの前に `node scripts/stamp-assets.mjs` を実行する。`index.html` に書いた URL のハッシュを更新するためで、忘れると `node --test` が失敗する
-- コミットメッセージは日本語でよい。ニュース生成のコミットは `news: YYYY-MM-DD` とする
+- コミットメッセージは日本語でよい。ニュース生成のコミットは `news: YYYY-MM-DD`、クイズ生成のコミットは `quiz: YYYY-Www` とする
 - 定期タスクは main ブランチに直接コミットしてプッシュする
