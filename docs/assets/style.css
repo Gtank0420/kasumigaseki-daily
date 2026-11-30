@@ -35,6 +35,16 @@
   --tabbar-top: calc(var(--tabbar-h) + var(--tabbar-bottom));
   --page-w: 40rem;
 
+  /* Liquid Glass 風の部品 (下部のタブ、ヘッダー、分野タブのつまみ) の色。
+     --glass-bg は浮かせた部品の地、--glass-bar は画面の幅いっぱいのヘッダーの地、--glass-knob は選んでいるタブの下に敷くつまみ */
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-bar: rgb(255 255 255 / 0.8);
+  --glass-rim: rgb(0 0 0 / 0.08);
+  --glass-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 0.14), 0 0.125rem 0.375rem rgb(0 0 0 / 0.08);
+  --glass-knob: rgb(0 0 0 / 0.065);
+  --glass-knob-edge: rgb(255 255 255 / 0.55);
+
   color-scheme: light;
 }
 
@@ -54,6 +64,13 @@
     --line: #2b2b2b;
     --line-strong: #dcdcdc;
     --accent-main: #86b3e6;
+    --glass-bg: rgb(40 40 40 / 0.55);
+    --glass-edge: rgb(255 255 255 / 0.16);
+    --glass-bar: rgb(17 17 17 / 0.74);
+    --glass-rim: rgb(255 255 255 / 0.08);
+    --glass-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 0.5), 0 0.125rem 0.375rem rgb(0 0 0 / 0.3);
+    --glass-knob: rgb(255 255 255 / 0.12);
+    --glass-knob-edge: rgb(255 255 255 / 0.18);
     color-scheme: dark;
   }
 }
@@ -73,6 +90,13 @@
   --line: #2b2b2b;
   --line-strong: #dcdcdc;
   --accent-main: #86b3e6;
+  --glass-bg: rgb(40 40 40 / 0.55);
+  --glass-edge: rgb(255 255 255 / 0.16);
+  --glass-bar: rgb(17 17 17 / 0.74);
+  --glass-rim: rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 0.5), 0 0.125rem 0.375rem rgb(0 0 0 / 0.3);
+  --glass-knob: rgb(255 255 255 / 0.12);
+  --glass-knob-edge: rgb(255 255 255 / 0.18);
   color-scheme: dark;
 }
 
@@ -143,16 +167,19 @@ a {
 
 /* 枠組み */
 
-/* ヘッダー: 題字、日付、総合レベル。スクロールしても上に残す */
+/* ヘッダー: 題字、日付、総合レベル。スクロールしても上に残す。
+   下部のタブと同じく Liquid Glass 風にし、後ろを流れる記事をぼかして透かす */
 
 .masthead {
   position: sticky;
   top: 0;
   z-index: 20;
   padding-top: env(safe-area-inset-top);
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--glass-bar);
+  box-shadow: inset 0 -1px 0 var(--glass-rim);
   color: var(--text);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
 }
 
 .sample-banner {
@@ -234,12 +261,6 @@ a {
    アイコンの線の太さはすべて 1.6 */
 
 .tabbar {
-  --glass-bg: rgb(255 255 255 / 0.62);
-  --glass-edge: rgb(255 255 255 / 0.7);
-  --glass-rim: rgb(0 0 0 / 0.08);
-  --glass-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 0.14), 0 0.125rem 0.375rem rgb(0 0 0 / 0.08);
-  --glass-knob: rgb(0 0 0 / 0.065);
-  --glass-knob-edge: rgb(255 255 255 / 0.55);
   --active: 0; /* 選んでいるタブの番号 (0 から) 。つまみの位置に使う */
 
   position: fixed;
@@ -334,37 +355,20 @@ a {
   border-radius: 999px;
 }
 
-/* ダークモードのガラス。光の当たる縁は弱め、影は濃くする */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tabbar {
-    --glass-bg: rgb(40 40 40 / 0.55);
-    --glass-edge: rgb(255 255 255 / 0.16);
-    --glass-rim: rgb(255 255 255 / 0.08);
-    --glass-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 0.5), 0 0.125rem 0.375rem rgb(0 0 0 / 0.3);
-    --glass-knob: rgb(255 255 255 / 0.12);
-    --glass-knob-edge: rgb(255 255 255 / 0.18);
-  }
-}
-
-:root[data-theme="dark"] .tabbar {
-  --glass-bg: rgb(40 40 40 / 0.55);
-  --glass-edge: rgb(255 255 255 / 0.16);
-  --glass-rim: rgb(255 255 255 / 0.08);
-  --glass-shadow: 0 0.5rem 1.75rem rgb(0 0 0 / 0.5), 0 0.125rem 0.375rem rgb(0 0 0 / 0.3);
-  --glass-knob: rgb(255 255 255 / 0.12);
-  --glass-knob-edge: rgb(255 255 255 / 0.18);
-}
-
-/* 背景をぼかせないブラウザと、透明度を下げる設定・コントラストを上げる設定では、透かさずに地の色で塗る */
+/* 背景をぼかせないブラウザと、透明度を下げる設定・コントラストを上げる設定では、下部のタブもヘッダーも透かさずに地の色で塗る */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .tabbar {
+  .tabbar,
+  .masthead {
     --glass-bg: var(--paper);
+    --glass-bar: var(--paper);
   }
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .tabbar {
+  .tabbar,
+  .masthead {
     --glass-bg: var(--paper);
+    --glass-bar: var(--paper);
     --glass-rim: var(--line-strong);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -441,7 +445,7 @@ a {
   padding: 0.25rem 0.65rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--paper);
+  background: transparent;
   color: var(--text-2);
   font: inherit;
   font-size: var(--fs-xs);
@@ -526,20 +530,35 @@ a {
   flex: none;
 }
 
-/* 分野タブ: 横にスクロールする。選んだタブは文字を太くし、下線を引く (「すべて」は黒、分野は区分の色) */
+/* 分野タブ: 横にスクロールする。選んだタブは文字を太くし、下にガラスのつまみを敷く (「すべて」は無彩色、分野は区分の色を薄く混ぜる) */
 
 .field-tabs {
   position: relative;
 }
 
 .field-tabs-scroll {
+  --fade-start: 0px;
+  --fade-end: 0px;
+
   position: relative;
   display: flex;
   align-items: center;
+  gap: 0.125rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  padding: 0 0.4rem;
+  padding: 0.25rem 0.5rem 0.5rem;
   scrollbar-width: none;
+  /* 列の端に隠れたタブがあるときは、その端を透かして薄くする */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+
+.field-tabs.has-before .field-tabs-scroll {
+  --fade-start: 1.75rem;
+}
+
+.field-tabs.has-after .field-tabs-scroll {
+  --fade-end: 1.75rem;
 }
 
 .field-tabs-scroll::-webkit-scrollbar {
@@ -548,22 +567,53 @@ a {
 
 .field-tab {
   flex: none;
-  padding: 0.5rem 0.6rem 0.55rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
   color: var(--text-3);
   font-size: 0.9375rem;
   line-height: 1.5;
   white-space: nowrap;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s, transform 0.2s ease-out;
+}
+
+.field-tab:active {
+  transform: scale(0.94);
 }
 
 .field-tab[aria-current="page"] {
+  --knob: var(--glass-knob);
+
   color: var(--text);
   font-weight: 700;
-  box-shadow: inset 0 -2px 0 var(--accent, var(--text));
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0)),
+    var(--knob);
+  box-shadow: inset 0 1px 0 var(--glass-knob-edge), inset 0 0 0 1px var(--glass-rim);
+  animation: knob-in 0.32s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+/* 分野のタブは、つまみに区分の色を薄く混ぜる */
+.field-tab[aria-current="page"][class*="division-"] {
+  --knob: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+@keyframes knob-in {
+  from {
+    opacity: 0.4;
+    transform: scale(0.86);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .field-tab:focus-visible {
   outline-offset: -2px;
+  border-radius: 999px;
 }
 
 @media (hover: hover) {
@@ -579,35 +629,6 @@ a {
   height: 1.1rem;
   margin: 0 0.4rem;
   background: var(--text-3);
-}
-
-/* 列の端に隠れたタブがあるときは、その端を薄くする */
-.field-tabs::before,
-.field-tabs::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 1.75rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s;
-}
-
-.field-tabs::before {
-  left: 0;
-  background: linear-gradient(to right, var(--paper), transparent);
-}
-
-.field-tabs::after {
-  right: 0;
-  background: linear-gradient(to left, var(--paper), transparent);
-}
-
-.field-tabs.has-before::before,
-.field-tabs.has-after::after {
-  opacity: 1;
 }
 
 /* ニュース: 「すべて」タブの最上部 (最新の号の総括と今週読むべき資料への入口) と、日付ごとの一覧 */
