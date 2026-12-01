@@ -163,6 +163,75 @@
         "https://www.soumu.go.jp/menu_news/s-news/hyouka_261130000193878.html",
         "https://www.soumu.go.jp/main_content/001103513.pdf"
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "id": "2026-12-02-01",
+      "title": "IIJがISP・ケーブルテレビ向けに提供するメール基盤に不正アクセス、最大13事業者・約31万件のメールアドレスとパスワードが漏えいのおそれ",
+      "topic_key": "iij-ispメール基盤-不正アクセス",
+      "urls": [
+        "https://www.iij.ad.jp/news/pressrelease/2026/1130.html",
+        "https://internet.watch.impress.co.jp/docs/news/2160549.html",
+        "https://www.itmedia.co.jp/news/article/2612/01/2000003581/",
+        "https://www.nikkei.com/article/DGXZQOUC306FZ0Q6A131C2000000/",
+        "https://www.soumu.go.jp/main_sosiki/kenkyu/data_protection/index.html"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "id": "2026-12-02-02",
+      "title": "米Anthropicが次世代AIの事前学習を6週間以上延期、CEOはリスク評価の義務化や開発速度の制限を含む連邦規制を提案",
+      "topic_key": "anthropic-学習延期-規制提案",
+      "urls": [
+        "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+        "https://www.watch.impress.co.jp/docs/news/2160837.html",
+        "https://www.itmedia.co.jp/news/article/2612/01/2000003577/",
+        "https://www.yomiuri.co.jp/economy/20261201-GYT1T00116/"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "id": "2026-12-02-03",
+      "title": "NTT・1FINITY・NECが異なるメーカーの光伝送装置をまとめて管理する技術を開発、100万パス規模で災害時の自動復旧を実証 NICTの助成事業",
+      "topic_key": "open-apn-光ネットワークコントローラ",
+      "urls": [
+        "https://group.ntt/jp/newsrelease/2026/12/01/261201a.html",
+        "https://internet.watch.impress.co.jp/docs/news/2160866.html"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "id": "2026-12-02-04",
+      "title": "衆院比例代表の定数を31減らす法案が衆院本会議で可決、参院へ 消費税減税法案との審議順と会期延長が焦点に",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE378A.htm",
+        "https://www.jiji.com/jc/article?k=2026120100570&g=pol",
+        "https://mainichi.jp/articles/20261201/k00/00m/010/228000c",
+        "https://www.sankei.com/article/20261201-CKQMVGIHOBLJLB7AFKX5AE4XGM/",
+        "https://www.yomiuri.co.jp/politics/20261201-GYT1T00380/"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "id": "2026-12-02-05",
+      "title": "政府の「人口総合戦略」決定は年明け以降に先送り 首相は自民党提言の「第3子以降に1000万円規模の給付」に慎重",
+      "topic_key": "人口総合戦略-先送り-第3子給付",
+      "urls": [
+        "https://mainichi.jp/articles/20261201/k00/00m/010/268000c",
+        "https://www.sankei.com/article/20261201-QRV2KPECGJNYRKUHNNYAHE4SYE/",
+        "https://www.jiji.com/jc/article?k=2026120100940&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "id": "2026-12-02-06",
+      "title": "導管でガスを供給する事業者の法人事業税、政府・与党が収入への課税から所得への課税に改める検討 年100億円超の減収見込み",
+      "topic_key": "法人事業税-収入割-ガス事業者",
+      "urls": [
+        "https://laws.e-gov.go.jp/law/325AC0000000226",
+        "https://www.jiji.com/jc/article?k=2026113000628&g=pol"
+      ]
     }
   ],
   "materials": [

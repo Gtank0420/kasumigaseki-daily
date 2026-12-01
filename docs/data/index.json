@@ -1,8 +1,72 @@
 {
   "schema_version": 2,
-  "latest": "2026-12-01",
-  "last_generated_at": "2026-12-01T06:14:34+09:00",
+  "latest": "2026-12-02",
+  "last_generated_at": "2026-12-02T06:16:46+09:00",
   "days": [
+    {
+      "date": "2026-12-02",
+      "generated_at": "2026-12-02T06:16:46+09:00",
+      "updated_at": null,
+      "headline": "ISP・ケーブルテレビ事業者向けにIIJが提供するメール基盤が不正アクセスを受け、最大13事業者・約31万件のメールアドレスとパスワードが漏えいしたおそれがある。AIでは米Anthropicが次世代モデルの学習を延期し、開発速度の制限を含む連邦規制を提案した。政治では衆院比例定数を31減らす法案が衆院を通過して参院に移り、首相は政府の人口総合戦略の決定を年明け以降に先送りする考えを示した。",
+      "count": 6,
+      "articles": [
+        {
+          "id": "2026-12-02-01",
+          "division": "ict",
+          "field": "ict-security",
+          "title": "IIJがISP・ケーブルテレビ向けに提供するメール基盤に不正アクセス、最大13事業者・約31万件のメールアドレスとパスワードが漏えいのおそれ",
+          "why_important": "通信事業者が他の事業者に提供する共通基盤が破られると、被害は委託元の利用者に連鎖する",
+          "publisher": "インターネットイニシアティブ (IIJ)",
+          "read_minutes": 7
+        },
+        {
+          "id": "2026-12-02-02",
+          "division": "ict",
+          "field": "ict-ai-infra",
+          "title": "米Anthropicが次世代AIの事前学習を6週間以上延期、CEOはリスク評価の義務化や開発速度の制限を含む連邦規制を提案",
+          "why_important": "最先端のAI開発企業が自ら規制の枠組みを示し、日本のAI法見直しの議論にも論点を投げかける",
+          "publisher": "Dario Amodei (Anthropic CEO)",
+          "read_minutes": 6
+        },
+        {
+          "id": "2026-12-02-03",
+          "division": "ict",
+          "field": "ict-rd-intl",
+          "title": "NTT・1FINITY・NECが異なるメーカーの光伝送装置をまとめて管理する技術を開発、100万パス規模で災害時の自動復旧を実証 NICTの助成事業",
+          "why_important": "光ネットワークのマルチベンダー化と災害時の早期復旧という、通信インフラ政策の2つの課題に関わる",
+          "publisher": "NTT・1FINITY・NEC",
+          "read_minutes": 5
+        },
+        {
+          "id": "2026-12-02-04",
+          "division": "gov",
+          "field": "gov-politics",
+          "title": "衆院比例代表の定数を31減らす法案が衆院本会議で可決、参院へ 消費税減税法案との審議順と会期延長が焦点に",
+          "why_important": "戦後最大の定数削減が参院の審議に移り、会期末の国会運営を左右する",
+          "publisher": "衆議院",
+          "read_minutes": 4
+        },
+        {
+          "id": "2026-12-02-05",
+          "division": "gov",
+          "field": "gov-economy",
+          "title": "政府の「人口総合戦略」決定は年明け以降に先送り 首相は自民党提言の「第3子以降に1000万円規模の給付」に慎重",
+          "why_important": "骨太の方針で年内策定を掲げた人口減少対策の司令塔の戦略が、外国人人口の推計の遅れで先送りになった",
+          "publisher": "毎日新聞",
+          "read_minutes": 5
+        },
+        {
+          "id": "2026-12-02-06",
+          "division": "gov",
+          "field": "gov-mic-other",
+          "title": "導管でガスを供給する事業者の法人事業税、政府・与党が収入への課税から所得への課税に改める検討 年100億円超の減収見込み",
+          "why_important": "総務省が所管する地方税の課税方式の見直しで、都道府県の税収の安定と競争の公平がぶつかる",
+          "publisher": "e-Gov法令検索",
+          "read_minutes": 5
+        }
+      ],
+      "weekly_materials": []
+    },
     {
       "date": "2026-12-01",
       "generated_at": "2026-12-01T06:14:34+09:00",
