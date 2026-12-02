@@ -232,6 +232,74 @@
         "https://laws.e-gov.go.jp/law/325AC0000000226",
         "https://www.jiji.com/jc/article?k=2026113000628&g=pol"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "id": "2026-12-03-01",
+      "title": "警察が通信回線経由で犯罪グループのスマホに接続しデータを複写する「被害防止電子計算機調査」、改正警察官職務執行法が成立",
+      "topic_key": "警職法改正-遠隔解析-被害防止電子計算機調査",
+      "urls": [
+        "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/houan/g22209015.htm",
+        "https://www.npa.go.jp/laws/kokkai/20261016/01_youkou.pdf",
+        "https://www.jiji.com/jc/article?k=2026120200555&g=pol",
+        "https://www.tokyo-np.co.jp/article/532169",
+        "https://www.itmedia.co.jp/news/article/2612/02/2000003647/"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "id": "2026-12-03-02",
+      "title": "自民党の情報通信戦略調査会がSNS中傷対策の緊急提言の骨子、発信者情報の開示に応じない事業者へのペナルティや開示請求の手数料制度を求める",
+      "topic_key": "情プラ法-発信者情報開示-自民提言",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/ff5367605782e9f2dbaccb8f8c0d356fce4612ec",
+        "https://www.jiji.com/jc/article?k=2026120201024&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "id": "2026-12-03-03",
+      "title": "こども家庭庁、子どものSNS利用の一律の年齢制限を見送る方向 大手SNSに年齢確認とリスク評価の公表を義務付け、通常国会に法改正案",
+      "topic_key": "青少年ネット環境整備法-sns年齢制限-年齢確認",
+      "urls": [
+        "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/7ce4fa4b-f167-4913-970e-d2fb48108e32/8e1e92bc/20260731_councils_internet-kaigi_39.pdf",
+        "https://www.tokyo-np.co.jp/article/532260",
+        "https://www.jiji.com/jc/article?k=2026120201033&g=eco",
+        "https://news.web.nhk/newsweb/na/nd-20261203de85365"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "id": "2026-12-03-04",
+      "title": "政府がGX実行会議でAIデータセンター向けの電力確保策を策定、発電所や変電所の近くに「優先誘導エリア」を設け系統への優先接続も検討",
+      "topic_key": "データセンター-電力-優先誘導エリア",
+      "urls": [
+        "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd222430.html",
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban04_02000254.html",
+        "https://news.yahoo.co.jp/articles/c5fd4a32555f29c8b871724b16ff3db202759908",
+        "https://news.yahoo.co.jp/articles/790266acb652e2b5c5eaba2e3b2236a522522d76",
+        "https://www.jiji.com/jc/article?k=2026120201016&g=eco"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "id": "2026-12-03-05",
+      "title": "円相場が1ドル=160円台後半と4か月ぶりの安値、片山財務相は「断固たる措置」に言及 3日夜に日米財務相がオンライン会談へ",
+      "topic_key": "円安-為替介入-日米財務相",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026120200809&g=eco",
+        "https://www.jiji.com/jc/article?k=2026120201133&g=eco"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "id": "2026-12-03-06",
+      "title": "ふるさと納税の返礼品に航空券・鉄道乗車券を単独で認める方向 対象は「ふるさと住民」のプレミアム登録者に限定、政府・与党が調整",
+      "topic_key": "ふるさと納税-返礼品-ふるさと住民登録",
+      "urls": [
+        "https://www.soumu.go.jp/furusatojuumin/about.html",
+        "https://www.jiji.com/jc/article?k=2026120100626&g=pol"
+      ]
     }
   ],
   "materials": [
