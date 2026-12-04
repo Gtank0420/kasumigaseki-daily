@@ -300,6 +300,93 @@
         "https://www.soumu.go.jp/furusatojuumin/about.html",
         "https://www.jiji.com/jc/article?k=2026120100626&g=pol"
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "id": "2026-12-05-01",
+      "title": "米NSAが耐量子暗号への移行を直ちに加速するよう勧告、AI企業の暗号研究の成果が契機 AnthropicやOpenAIなど米大手8社が支持を表明",
+      "topic_key": "pqc-移行-nsa勧告-ai暗号研究",
+      "urls": [
+        "https://www.cas.go.jp/jp/seisaku/pqc/index.html",
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban18_01000296.html",
+        "https://www.itmedia.co.jp/news/article/2612/03/2000003670/",
+        "https://www.jiji.com/jc/article?k=2026120404244",
+        "https://www.itmedia.co.jp/news/article/2612/04/2000003719/",
+        "https://www.jiji.com/jc/article?k=2026120403672",
+        "https://atmarkit.itmedia.co.jp/ait/articles/2512/08/news045.html"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "id": "2026-12-05-02",
+      "title": "総務省が日本郵政と日本郵便の合併は「検討が望ましい」との見解、郵政民営化委員会に示す",
+      "topic_key": "日本郵政-日本郵便-合併",
+      "urls": [
+        "https://www.yuseimineika.go.jp/iinkai/dai308/gijishidai.html",
+        "https://www.yuseimineika.go.jp/iinkai/dai307/shiryo307-1-1.pdf",
+        "https://news.yahoo.co.jp/articles/b34b1dd0eb196cd527eac591636827692318a71d",
+        "https://www.nikkei.com/article/DGXZQOUA039JU0T01C26A2000000/",
+        "https://www.nikkei.com/article/DGXZQOUA062VM0W6A101C2000000/"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "id": "2026-12-05-03",
+      "title": "欧州委員会、Metaの詐欺広告対策はDSA違反と暫定判断 フェイスブックとインスタグラムで数百万件の偽広告",
+      "topic_key": "dsa-meta-詐欺広告",
+      "urls": [
+        "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failure-protect-instagram-and",
+        "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-digital-services-act",
+        "https://www.jiji.com/jc/article?k=2026120304344",
+        "https://www.jiji.com/jc/article?k=2026111000693"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "id": "2026-12-05-04",
+      "title": "電波有効利用委員会で携帯4社が制度見直しを要望、基地局の定期検査の緩和、包括免許の届出の廃止、電波利用料の負担配分の見直しなど",
+      "topic_key": "電波有効利用委員会-免許制度-定期検査-電波利用料",
+      "urls": [
+        "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/denpa_yukoriyo/02kiban09_04000752.html",
+        "https://www.soumu.go.jp/main_content/001104350.pdf",
+        "https://www.soumu.go.jp/main_content/001104345.pdf",
+        "https://www.soumu.go.jp/main_content/001104346.pdf",
+        "https://www.soumu.go.jp/main_content/001104347.pdf",
+        "https://www.soumu.go.jp/main_content/001104348.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "id": "2026-12-05-05",
+      "title": "政府が2027年度予算編成の基本方針を閣議決定、「強く豊かな日本」投資枠の具体化と補正予算依存からの脱却を掲げる",
+      "topic_key": "予算編成の基本方針-2027年度",
+      "urls": [
+        "https://www5.cao.go.jp/keizai1/yokihoushin/r9_yosanhensei.pdf",
+        "https://www.jiji.com/jc/article?k=2026120403819",
+        "https://www.jiji.com/jc/article?k=2026120404372",
+        "https://www.jiji.com/jc/article?k=2026120404479"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "id": "2026-12-05-06",
+      "title": "「ふるさと住民登録制度」に全国の自治体の約8割、1427団体が参加の見込み 総務相が会見で発表",
+      "topic_key": "ふるさと住民登録-参加意向",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001598.html",
+        "https://www.jiji.com/jc/article?k=2026120403728"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "id": "2026-12-05-07",
+      "title": "古川デジタル相、法令約1万6000件を総点検しAIが代替できる人の作業をリスト化すると表明",
+      "topic_key": "アナログ規制-ai代替-法令総点検",
+      "urls": [
+        "https://www.digital.go.jp/speech/minister-261204-01",
+        "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1029shiryo_05.pdf",
+        "https://www.jiji.com/jc/article?k=2026120404416"
+      ]
     }
   ],
   "materials": [
@@ -317,6 +404,11 @@
       "date": "2026-11-30",
       "title": "情報通信審議会 一部答申「周波数割当の在り方」(携帯電話等周波数の有効利用)",
       "url": "https://www.soumu.go.jp/main_content/001100841.pdf"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "令和9年度予算編成の基本方針",
+      "url": "https://www5.cao.go.jp/keizai1/yokihoushin/r9_yosanhensei.pdf"
     }
   ]
 }
