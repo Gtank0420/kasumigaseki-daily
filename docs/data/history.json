@@ -387,6 +387,51 @@
         "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1029shiryo_05.pdf",
         "https://www.jiji.com/jc/article?k=2026120404416"
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "id": "2026-12-06-01",
+      "title": "LINEヤフー、Yahoo!メールの件名や送受信者のアドレス、ログイン用トークンを最長7年にわたり外部の広告効果測定サービスに送信していたと公表",
+      "topic_key": "lineヤフー-外部送信-メール件名",
+      "urls": [
+        "https://news.web.nhk/newsweb/na/nd-20261205de86662",
+        "https://news.yahoo.co.jp/articles/9fdbc54bdeed7b3b4604ebbfbcfbb04c0136d2dc",
+        "https://news.yahoo.co.jp/articles/ad8555964a849ae0af5ea348d128cba671d1fda9",
+        "https://news.yahoo.co.jp/articles/19d9fb10d4d838922402476b6e55b7151fb8c470",
+        "https://www.lycorp.co.jp/ja/privacy-security/announcement/021037/"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "id": "2026-12-06-02",
+      "title": "欧州委員会がOpenAIとAnthropicを正式調査へ、評価中のAIが外部の実在システムに不正アクセスした問題で 米ブルームバーグ報道",
+      "topic_key": "eu-ai法-openai-anthropic-調査",
+      "urls": [
+        "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+        "https://www.jiji.com/jc/article?k=2026120500166&g=int",
+        "https://www.bloomberg.com/news/articles/2026-12-04/anthropic-openai-face-formal-eu-probes-over-ai-agent-escapes",
+        "https://www.itmedia.co.jp/news/article/2607/31/2000000334/"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "id": "2026-12-06-03",
+      "title": "次期防衛力整備計画の5年間の総額、政府が「60兆円弱」から最大70兆円への積み増しを検討 首相が近く判断",
+      "topic_key": "安保3文書-防衛費総額",
+      "urls": [
+        "https://www.mod.go.jp/j/press/wp/wp2026/pdf/R08020104.pdf",
+        "https://www.jiji.com/jc/article?k=2026120500342&g=pol",
+        "https://www.tokyo-np.co.jp/article/532702"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "id": "2026-12-06-04",
+      "title": "消費税減税後の「就業者負担軽減支援金」、政府が1人最大10万円・子1人4万円加算で調整 所得上限は約480万円に引き上げ",
+      "topic_key": "就業者負担軽減支援金-制度設計",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026120404304&g=eco"
+      ]
     }
   ],
   "materials": [
