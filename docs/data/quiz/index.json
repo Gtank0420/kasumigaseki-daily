@@ -1,7 +1,77 @@
 {
   "schema_version": 1,
-  "latest": "2026-W48",
+  "latest": "2026-W49",
   "sets": [
+    {
+      "id": "2026-W49",
+      "from": "2026-11-30",
+      "to": "2026-12-06",
+      "generated_at": "2026-12-07T06:39:45+09:00",
+      "updated_at": null,
+      "count": 10,
+      "questions": [
+        {
+          "id": "2026-W49-01",
+          "division": "ict",
+          "field": "ict-security",
+          "answer": 2
+        },
+        {
+          "id": "2026-W49-02",
+          "division": "ict",
+          "field": "ict-telecom",
+          "answer": 0
+        },
+        {
+          "id": "2026-W49-03",
+          "division": "ict",
+          "field": "ict-postal",
+          "answer": 3
+        },
+        {
+          "id": "2026-W49-04",
+          "division": "ict",
+          "field": "ict-platform",
+          "answer": 1
+        },
+        {
+          "id": "2026-W49-05",
+          "division": "ict",
+          "field": "ict-spectrum",
+          "answer": 2
+        },
+        {
+          "id": "2026-W49-06",
+          "division": "ict",
+          "field": "ict-ai-infra",
+          "answer": 0
+        },
+        {
+          "id": "2026-W49-07",
+          "division": "gov",
+          "field": "gov-politics",
+          "answer": 3
+        },
+        {
+          "id": "2026-W49-08",
+          "division": "gov",
+          "field": "gov-budget",
+          "answer": 1
+        },
+        {
+          "id": "2026-W49-09",
+          "division": "gov",
+          "field": "gov-mic-other",
+          "answer": 2
+        },
+        {
+          "id": "2026-W49-10",
+          "division": "gov",
+          "field": "gov-diplomacy",
+          "answer": 0
+        }
+      ]
+    },
     {
       "id": "2026-W48",
       "from": "2026-11-23",
