@@ -432,6 +432,37 @@
       "urls": [
         "https://www.jiji.com/jc/article?k=2026120404304&g=eco"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "id": "2026-12-07-01",
+      "title": "欧州委員会、デジタルサービス法 (DSA) の評価に向けた意見募集を開始 対象サービスの範囲や通報・苦情処理の仕組みを点検し、2027年11月までに評価",
+      "topic_key": "eu-dsa-評価-意見募集",
+      "urls": [
+        "https://digital-strategy.ec.europa.eu/en/news/commission-seeks-feedback-digital-services-act"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "id": "2026-12-07-02",
+      "title": "国会は12月12日の会期末へ、消費税減税関連法案の11日成立を目指す与党と修正を求める野党の攻防が大詰め 会期延長が焦点に",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026120500344&g=pol",
+        "https://news.web.nhk/newsweb/na/nd-20261207de87403"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "id": "2026-12-07-03",
+      "title": "九州北部で12月として観測史上最大の大雨、佐世保市の全域や朝倉市などに避難指示 8日にかけて前線が停滞",
+      "topic_key": "九州北部-大雨-2026年12月",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/520d3687a0e9c06320f0b100228f6f5a7a9d12aa",
+        "https://news.web.nhk/newsweb/na/nd-20261206de87160",
+        "https://news.web.nhk/newsweb/na/nd-20261206de86923",
+        "https://news.web.nhk/newsweb/na/nd-20261207de87443"
+      ]
     }
   ],
   "materials": [
@@ -454,6 +485,11 @@
       "date": "2026-12-05",
       "title": "令和9年度予算編成の基本方針",
       "url": "https://www5.cao.go.jp/keizai1/yokihoushin/r9_yosanhensei.pdf"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "放送インフラに係る論点 (案) (情報通信審議会 放送政策委員会 第6回 資料6-5)",
+      "url": "https://www.soumu.go.jp/main_content/001102063.pdf"
     }
   ]
 }
