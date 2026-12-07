@@ -463,6 +463,65 @@
         "https://news.web.nhk/newsweb/na/nd-20261206de86923",
         "https://news.web.nhk/newsweb/na/nd-20261207de87443"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "id": "2026-12-08-01",
+      "title": "発信者情報開示の見直しで総務省の作業部会が報告書案、裁判所の提供命令に従わないプロバイダへの過料と、大量請求者への費用負担の仕組みを提言",
+      "topic_key": "情プラ法-発信者情報開示-提供命令-過料",
+      "urls": [
+        "https://www.soumu.go.jp/main_sosiki/kenkyu/digital_shokadai/02ryutsu02_04000615.html",
+        "https://www.soumu.go.jp/main_content/001104849.pdf",
+        "https://www.soumu.go.jp/main_content/001104852.pdf",
+        "https://www.tokyo-np.co.jp/article/533414"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "id": "2026-12-08-02",
+      "title": "固定電話の国際電話を既存の利用者も「希望者だけ」に、総務省の作業部会が中間とりまとめの方向性案 特殊詐欺対策で民法の約款変更規定を使う案",
+      "topic_key": "固定電話-国際電話-オプション化-特殊詐欺",
+      "urls": [
+        "https://www.soumu.go.jp/main_sosiki/kenkyu/ICT_services/02kiban18_02000530.html",
+        "https://www.soumu.go.jp/main_content/001104658.pdf",
+        "https://www.soumu.go.jp/main_content/001104656.pdf",
+        "https://www.soumu.go.jp/main_content/001104657.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "id": "2026-12-08-03",
+      "title": "テレビ局のスタジオと送信所を結ぶマイクロ波回線の高度化、情報通信審議会の委員会が技術的条件の報告案 伝送容量を最大約3〜5倍に",
+      "topic_key": "stl-ttl-tsl-高度化-技術的条件",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01ryutsu08_02000336.html",
+        "https://www.soumu.go.jp/main_content/001104493.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "id": "2026-12-08-04",
+      "title": "政府のAI・デジタル改革推進会議が中間整理、「AI・デジタル改革原則」を策定 人を前提とした規制の見直し方針を2027年3月までに、AIエージェントの責任の整理を6月までに",
+      "topic_key": "ai・デジタル改革推進会議-中間整理-改革原則",
+      "urls": [
+        "https://www.digital.go.jp/councils/ai_digital",
+        "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/03da50b9-b871-4a47-bfd3-0ac2fc9b21a3/1ad561b4/20261207_meeting_ai-digital_decision-doc_01.pdf",
+        "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/03da50b9-b871-4a47-bfd3-0ac2fc9b21a3/facaca37/20261207_meeting_ai-digital_decision-doc_02.pdf",
+        "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/03da50b9-b871-4a47-bfd3-0ac2fc9b21a3/a54ba97a/20261207_meeting_ai-digital_decision-doc_03.pdf",
+        "https://www.jiji.com/jc/article?k=2026120700887&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "id": "2026-12-08-05",
+      "title": "高市首相が参院特別委で「就業者負担軽減支援金」の制度像を説明、本格導入時の所要額は年2兆円台後半 関文科相の罷免は否定",
+      "topic_key": "就業者負担軽減支援金-制度設計",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/67fa8c234c00b76b87427d5a6080dbd84dfe06e4",
+        "https://www.jiji.com/jc/article?k=2026120700300&g=pol",
+        "https://www.jiji.com/jc/article?k=2026120700735&g=flash",
+        "https://www.tokyo-np.co.jp/article/533419"
+      ]
     }
   ],
   "materials": [
@@ -490,6 +549,16 @@
       "date": "2026-12-07",
       "title": "放送インフラに係る論点 (案) (情報通信審議会 放送政策委員会 第6回 資料6-5)",
       "url": "https://www.soumu.go.jp/main_content/001102063.pdf"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "AI・デジタル改革中間整理 / AI・デジタル改革原則 (AI・デジタル改革推進会議 第2回)",
+      "url": "https://www.digital.go.jp/councils/ai_digital"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "発信者情報開示ワーキンググループ 報告書 (案)",
+      "url": "https://www.soumu.go.jp/main_content/001104849.pdf"
     }
   ]
 }
