@@ -522,6 +522,56 @@
         "https://www.jiji.com/jc/article?k=2026120700735&g=flash",
         "https://www.tokyo-np.co.jp/article/533419"
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "id": "2026-12-09-01",
+      "title": "欧州委員会、AWSとMicrosoft Azureをデジタル市場法の「ゲートキーパー」に指定 クラウドで初、数値基準に届かないまま質的な評価で指定",
+      "topic_key": "eu-dma-クラウド-aws-azure-指定",
+      "urls": [
+        "https://digital-markets-act.ec.europa.eu/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act-2026-12-08_en",
+        "https://digital-markets-act.ec.europa.eu/commission-reaches-preliminary-position-amazons-and-microsofts-market-leading-cloud-services-should-2026-06-25_en",
+        "https://www.jiji.com/jc/article?k=2026120800665&g=int"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "id": "2026-12-09-02",
+      "title": "郵便のサービス水準の見直し、総務省の委員会が意見募集の結果とデンマークの制度改革を報告 書状の配達を市場に委ねた国では料金が2倍超に",
+      "topic_key": "郵便-ユニバーサルサービス水準-郵便事業政策委員会",
+      "urls": [
+        "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/yuseijigyo_seisakuiinkai/02ryutsu14_04000234.html",
+        "https://www.soumu.go.jp/main_content/001104985.pdf",
+        "https://www.soumu.go.jp/main_content/001104987.pdf",
+        "https://www.soumu.go.jp/main_content/001104982.pdf",
+        "https://www.soumu.go.jp/main_content/001088874.pdf",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001599.html",
+        "https://news.web.nhk/newsweb/na/nd-20261208de88306"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "id": "2026-12-09-03",
+      "title": "公明党が参院でも消費税減税関連法案に反対する方向、国民民主党も賛成に転じず 参院本会議は無所属を含めた僅差の攻防に",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026120700780&g=pol&m=rss",
+        "https://www.tokyo-np.co.jp/article/533644",
+        "https://news.web.nhk/newsweb/na/nd-20261208de88202"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "id": "2026-12-09-04",
+      "title": "7〜9月期のGDP改定値は年率0.8%減に下方修正、4四半期ぶりのマイナス成長 10月の家計の消費支出も実質1.4%減で11か月連続の減少",
+      "topic_key": "gdp-2026年7-9月期-改定値",
+      "urls": [
+        "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/gdemenuja.html",
+        "https://www.soumu.go.jp/menu_news/s-news/01toukei07_01000297.html",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001599.html",
+        "https://www.tokyo-np.co.jp/article/533526",
+        "https://news.web.nhk/newsweb/na/nd-20261208de88105"
+      ]
     }
   ],
   "materials": [
