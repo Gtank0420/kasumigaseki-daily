@@ -572,6 +572,61 @@
         "https://www.tokyo-np.co.jp/article/533526",
         "https://news.web.nhk/newsweb/na/nd-20261208de88105"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026-12-10-01",
+      "title": "総務省、端末値引き規制に関わる携帯事業者の報告を大幅に削減する省令案 経済的利益の提供状況など9種類の報告を廃止",
+      "topic_key": "端末値引き規制-報告規則-省令改正",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban03_02001033.html",
+        "https://www.soumu.go.jp/main_content/001105476.pdf",
+        "https://www.soumu.go.jp/main_content/001105475.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026-12-10-02",
+      "title": "英国、16歳未満のSNS利用を2027年5月26日から禁止へ 約200のサービスに年齢確認を義務付け、違反には世界売上高の10%の罰金",
+      "topic_key": "英国-sns-16歳未満-禁止",
+      "urls": [
+        "https://www.ofcom.org.uk/online-safety/protecting-children/ofcom-statement-on-social-media-restrictions-for-under-16s",
+        "https://www.itmedia.co.jp/news/article/2612/09/2000003879/",
+        "https://www.nikkei.com/article/DGXZQOGR08BZM0Y6A201C2000000/"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026-12-10-03",
+      "title": "TBS系の東北放送・テレビユー福島・テレビユー山形が経営統合へ 2027年4月に共同持ち株会社、隣接県の局どうしの統合は初",
+      "topic_key": "ローカル局-経営統合-tbs系-南東北",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026120901120&g=eco",
+        "https://www.tokyo-np.co.jp/article/533848",
+        "https://news.web.nhk/newsweb/na/nd-20261209de89152"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026-12-10-04",
+      "title": "消費税減税関連法案、野党6党が参院特別委での否決を目指すことで一致 自民は11日採決を提案し立民は拒否、会期延長の公算",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026120901152&g=pol",
+        "https://www.jiji.com/jc/article?k=2026120901137&g=pol",
+        "https://www.jiji.com/jc/article?k=2026120901255&g=eco",
+        "https://www.tokyo-np.co.jp/article/533884"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026-12-10-05",
+      "title": "就業者負担軽減支援金の財源、政府が自治体に「3分の1」の負担を要請 国と地方の協議の場で、都道府県と市町村が折半する案",
+      "topic_key": "就業者負担軽減支援金-地方負担",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026120900915&g=eco",
+        "https://www.tokyo-np.co.jp/article/533831"
+      ]
     }
   ],
   "materials": [
