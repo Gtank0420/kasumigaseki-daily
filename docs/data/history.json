@@ -627,6 +627,51 @@
         "https://www.jiji.com/jc/article?k=2026120900915&g=eco",
         "https://www.tokyo-np.co.jp/article/533831"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "id": "2026-12-11-01",
+      "title": "政府が重要インフラ16分野と「全分野一斉演習」、参加は過去最多の千を超える事業者・約9000人 攻撃が波状的に起き停電や通信障害が他分野に広がる想定",
+      "topic_key": "重要インフラ-全分野一斉演習-2026",
+      "urls": [
+        "https://www.tokyo-np.co.jp/article/534081",
+        "https://www.jiji.com/jc/article?k=2026121001035&g=pol",
+        "https://news.yahoo.co.jp/articles/9cc70c5986b055635ed90e96397709601da1bf38",
+        "https://www.nikkei.com/article/DGXZQOUA081DC0Y6A201C2000000/",
+        "https://news.web.nhk/newsweb/na/nd-20261210de89606"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "id": "2026-12-11-02",
+      "title": "テレビ朝日が社内業務システムへの不正アクセスを公表、個人情報を含む情報の一部が流出した恐れ 件数や手口は未公表、放送への影響は確認されず",
+      "topic_key": "テレビ朝日-不正アクセス-2026-12",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/8169c8565878f5ecb557e8db7888791b7c9383e1",
+        "https://news.yahoo.co.jp/articles/b18c1ea915ce6c231242eca4fb66868b3c17ee15",
+        "https://www.nikkei.com/article/DGXZQOUC10BH20Q6A211C2000000/"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "id": "2026-12-11-03",
+      "title": "地方財政審議会が2027年度の地方財政への意見を総務相に提出 一般財源総額の「実質同水準」確保を求め、補正予算依存の見直しで地方負担が増えないよう注文",
+      "topic_key": "地方財政審議会-意見-令和9年度",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01zaisei02_02000429.html",
+        "https://www.soumu.go.jp/main_content/001105610.pdf",
+        "https://www.soumu.go.jp/main_content/001105609.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "id": "2026-12-11-04",
+      "title": "10〜12月期の法人企業景気予測調査、大企業の景況判断は5.3ポイントで2期連続の「上昇」超 中小企業は「下降」超が続き、2026年度の設備投資は9.8%増の見込み",
+      "topic_key": "法人企業景気予測調査-2026q4",
+      "urls": [
+        "https://www.mof.go.jp/pri/reference/bos/results/1c202603.pdf",
+        "https://news.web.nhk/newsweb/na/nd-20261210de89463"
+      ]
     }
   ],
   "materials": [
@@ -664,6 +709,11 @@
       "date": "2026-12-08",
       "title": "発信者情報開示ワーキンググループ 報告書 (案)",
       "url": "https://www.soumu.go.jp/main_content/001104849.pdf"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "今後目指すべき地方財政の姿と令和9年度の地方財政への対応等についての意見",
+      "url": "https://www.soumu.go.jp/main_content/001105610.pdf"
     }
   ]
 }
