@@ -672,6 +672,74 @@
         "https://www.mof.go.jp/pri/reference/bos/results/1c202603.pdf",
         "https://news.web.nhk/newsweb/na/nd-20261210de89463"
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "id": "2026-12-12-01",
+      "title": "総務省統計局の「e-Micro」に不正アクセス、利用者のアカウント情報2274件が漏えい 認証ソフトウェアの脆弱性を悪用され、調査票情報の漏えいはなし",
+      "topic_key": "e-micro-不正アクセス-統計局",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01toukei10_01000001_00001.html",
+        "https://www.soumu.go.jp/main_content/001105835.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "id": "2026-12-12-02",
+      "title": "NHKの2025年度業務報告書に総務大臣意見、2027年度以降の収支均衡と更なる改革を求める 事業収支は318億円の赤字、「NHK ONE」のテレビを持たない人の契約は約7千件",
+      "topic_key": "nhk-業務報告-令和7年度-総務大臣意見",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01ryutsu07_02000339.html",
+        "https://www.soumu.go.jp/main_content/001104919.pdf",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001600.html",
+        "https://www.hokkaido-np.co.jp/article/1328647/"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "id": "2026-12-12-03",
+      "title": "グーグルマップの悪質な口コミに約140万円の賠償命令、投稿者の特定にかかった約60万円を全額損害と認定 大阪地裁",
+      "topic_key": "グーグルマップ口コミ-賠償-発信者情報開示費用",
+      "urls": [
+        "https://www.itmedia.co.jp/news/article/2612/11/2000003947/"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "id": "2026-12-12-04",
+      "title": "消費税減税関連法案が参院特別委で19対20で否決、国会は23日まで11日間延長 与党は14日の参院本会議で「逆転可決」を目指す",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121100174&g=pol",
+        "https://news.yahoo.co.jp/articles/e5ce2b40c20571d37d0630e9e13ba5c795a39ca2",
+        "https://news.yahoo.co.jp/articles/0774359894af1112e2344eb828f612031e46c77b",
+        "https://www.jiji.com/jc/article?k=2026121101198&g=eco",
+        "https://news.web.nhk/newsweb/na/nd-20261212de90494"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "id": "2026-12-12-05",
+      "title": "高市首相、次期防衛力整備計画を5年で66.3兆円程度と表明 安全保障関連の経費は2031年度に約20兆円・GDP比約3%、追加財源の5分の1は法人課税を含む税制措置で来年末に検討",
+      "topic_key": "安保3文書-防衛費総額",
+      "urls": [
+        "https://www.kantei.go.jp/jp/105/statement/2026/1211kaiken.html",
+        "https://www.kantei.go.jp/contents/pdf/20261211shiryo.pdf",
+        "https://www.kantei.go.jp/jp/105/actions/202612/11sougouanzenhosyou.html",
+        "https://www.jiji.com/jc/article?k=2026121101145&g=pol",
+        "https://www.jiji.com/jc/article?k=2026121101345&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "id": "2026-12-12-06",
+      "title": "除排雪の経費に地方債を充てられる特例が議員立法で成立、総務省は特別交付税の算定も実績に基づく方式に見直し",
+      "topic_key": "除排雪-地方債特例-特別交付税",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001600.html",
+        "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222090222006.htm",
+        "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/pdf/t0902220062220.pdf"
+      ]
     }
   ],
   "materials": [
