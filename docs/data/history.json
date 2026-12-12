@@ -740,6 +740,38 @@
         "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222090222006.htm",
         "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/pdf/t0902220062220.pdf"
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "id": "2026-12-13-01",
+      "title": "米カリフォルニア州知事がAIの新たな行政命令、州機関に緊急停止の手順と自己改善 (RSI) の開示指標、暗号の更新を準備させる 州法の成立を待たずに体制づくり",
+      "topic_key": "カリフォルニア州-ai行政命令-緊急停止-rsi",
+      "urls": [
+        "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+        "https://news.yahoo.co.jp/articles/a2cdf9f7c5c793023d318c7363bd6680318c95a4",
+        "https://www.jiji.com/jc/article?k=2026091900380&g=int"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "id": "2026-12-13-02",
+      "title": "高市首相が今日からG20サミット出席で訪米、マイアミで14・15日 防衛費増額を米側は「心強い」と評価、日米首脳の接触と対中認識のすり合わせが焦点",
+      "topic_key": "g20-2026-マイアミ-首相訪米",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/d2ef3ca3a9b03b8b228e8e197994339939aac08b",
+        "https://www.jiji.com/jc/article?k=2026121200368&g=pol",
+        "https://www.hokkaido-np.co.jp/article/1425826/",
+        "https://www.jiji.com/jc/article?k=2026121001163&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "id": "2026-12-13-03",
+      "title": "外国人の受け入れの「量的管理」、4割の知事が「必要」 半数超は判断を保留、国には日本語教育と財政支援を求める声 時事通信の全知事アンケート",
+      "topic_key": "外国人-量的管理-知事アンケート",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121200139&g=pol"
+      ]
     }
   ],
   "materials": [
