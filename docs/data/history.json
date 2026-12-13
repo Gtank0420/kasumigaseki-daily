@@ -772,6 +772,70 @@
       "urls": [
         "https://www.jiji.com/jc/article?k=2026121200139&g=pol"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "id": "2026-12-14-01",
+      "title": "ANAとANAカーゴが不正アクセスの試みを検知、マイレージ会員サービスと国内貨物の受け付けを予防的に停止 宅配大手3社の荷物にも遅れ",
+      "topic_key": "ana-不正アクセス-会員サービス停止-貨物",
+      "urls": [
+        "https://www.watch.impress.co.jp/docs/news/2164360.html",
+        "https://www.jiji.com/jc/article?k=2026121300258&g=eco",
+        "https://xtech.nikkei.com/atcl/nxt/news/24/03507/"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "id": "2026-12-14-02",
+      "title": "米Anthropic、AIによるAI研究の自動化のリスク評価を「低」から「不確実」に引き上げ モデルの重みの盗難を防げないとして次期モデルの事前学習を1月まで延期",
+      "topic_key": "anthropic-リスクレポート更新-ai研究自動化",
+      "urls": [
+        "https://www.anthropic.com/responsible-scaling-policy",
+        "https://www.itmedia.co.jp/news/article/2612/13/2000003981/"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "id": "2026-12-14-03",
+      "title": "米中の「AI対話」、G20に合わせた協議の計画が頓挫と英紙報道 先端半導体の遠隔利用を制限する米国の規制強化に中国が不信感、15日夜に年内4回目の米中首脳会談",
+      "topic_key": "米中-ai対話-頓挫-g20",
+      "urls": [
+        "https://www.yomiuri.co.jp/economy/20261214-GYT1T00009/",
+        "https://www.jiji.com/jc/article?k=2026121300026&g=pol",
+        "https://www.jiji.com/jc/article?k=2026121200404&g=int"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "id": "2026-12-14-04",
+      "title": "統一地方選の前哨戦の茨城県議選、自民は公認37人のうち10人が落選し27議席 参政党が初の2議席、立憲民主と維新は議席を失う",
+      "topic_key": "茨城県議選-2026",
+      "urls": [
+        "https://www.asahi.com/articles/ASVDF4HN2VDFUJHB00LM.html",
+        "https://www.sankei.com/article/20261214-5JIZ3NLL5NJ73CN6J2AYUVMMTU/",
+        "https://www.tokyo-np.co.jp/article/534688"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "id": "2026-12-14-05",
+      "title": "中小企業の法人税の軽減税率の特例、2年延長したうえで対象を所得1億円以下に縮小へ 賃上げ促進税制も延長し要件を厳格化、2027年度税制改正",
+      "topic_key": "租税特別措置-中小企業軽減税率-賃上げ促進税制",
+      "urls": [
+        "https://www.yomiuri.co.jp/economy/20261213-GYT1T00026/",
+        "https://www.nikkei.com/article/DGXZQOUA1212F0S6A211C2000000/"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "id": "2026-12-14-06",
+      "title": "日EU首脳会談で経済安保の協力深化と、EUの「欧州製」EV優遇をめぐる協議開始に合意へ G20に合わせ、日伊首脳会談でも日本の懸念を共同声明に",
+      "topic_key": "日eu首脳会談-産業加速法-ev",
+      "urls": [
+        "https://commission.europa.eu/news-and-media/news/commission-proposes-new-measures-boost-eu-industry-and-jobs-2026-03-04_en",
+        "https://www.jiji.com/jc/article?k=2026121300362&g=pol",
+        "https://www.yomiuri.co.jp/politics/20261212-GYT1T00316/"
+      ]
     }
   ],
   "materials": [
@@ -814,6 +878,16 @@
       "date": "2026-12-11",
       "title": "今後目指すべき地方財政の姿と令和9年度の地方財政への対応等についての意見",
       "url": "https://www.soumu.go.jp/main_content/001105610.pdf"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Anthropic's Responsible Scaling Policy (2026年12月10日のリスクレポートの更新を含む)",
+      "url": "https://www.anthropic.com/responsible-scaling-policy"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Commission proposes new measures to boost EU industry and jobs (産業加速法案の公表)",
+      "url": "https://commission.europa.eu/news-and-media/news/commission-proposes-new-measures-boost-eu-industry-and-jobs-2026-03-04_en"
     }
   ]
 }

@@ -1,8 +1,89 @@
 {
   "schema_version": 2,
-  "latest": "2026-12-13",
-  "last_generated_at": "2026-12-13T06:14:37+09:00",
+  "latest": "2026-12-14",
+  "last_generated_at": "2026-12-14T06:15:23+09:00",
   "days": [
+    {
+      "date": "2026-12-14",
+      "generated_at": "2026-12-14T06:15:23+09:00",
+      "updated_at": null,
+      "headline": "ANAとANAカーゴが不正アクセスの試みを検知して会員サービスと国内貨物を止め、宅配の配送にも影響が及んだ。AIでは米Anthropicが研究自動化のリスク評価を引き上げ、米中のAI対話はG20を前に停滞している。国内では茨城県議選で自民が苦戦して参政党が初議席を得て、消費税減税関連法案は今日午後に参院本会議で採決される。",
+      "count": 6,
+      "articles": [
+        {
+          "id": "2026-12-14-01",
+          "division": "ict",
+          "field": "ict-security",
+          "title": "ANAとANAカーゴが不正アクセスの試みを検知、マイレージ会員サービスと国内貨物の受け付けを予防的に停止 宅配大手3社の荷物にも遅れ",
+          "why_important": "重要インフラの航空で、情報保護のための予防的停止が物流など他分野に波及した事例である",
+          "publisher": "Impress Watch",
+          "read_minutes": 5
+        },
+        {
+          "id": "2026-12-14-02",
+          "division": "ict",
+          "field": "ict-ai-infra",
+          "title": "米Anthropic、AIによるAI研究の自動化のリスク評価を「低」から「不確実」に引き上げ モデルの重みの盗難を防げないとして次期モデルの事前学習を1月まで延期",
+          "why_important": "先端AIの開発企業自身が危険の評価を上げ、国のAI法制で議論中の安全確保策の前提が変わりうる",
+          "publisher": "Anthropic",
+          "read_minutes": 5
+        },
+        {
+          "id": "2026-12-14-03",
+          "division": "ict",
+          "field": "ict-rd-intl",
+          "title": "米中の「AI対話」、G20に合わせた協議の計画が頓挫と英紙報道 先端半導体の遠隔利用を制限する米国の規制強化に中国が不信感、15日夜に年内4回目の米中首脳会談",
+          "why_important": "AIのリスク管理と半導体の輸出規制が、米中の首脳外交の中心議題になっている",
+          "publisher": "読売新聞",
+          "read_minutes": 4
+        },
+        {
+          "id": "2026-12-14-04",
+          "division": "gov",
+          "field": "gov-politics",
+          "title": "統一地方選の前哨戦の茨城県議選、自民は公認37人のうち10人が落選し27議席 参政党が初の2議席、立憲民主と維新は議席を失う",
+          "why_important": "来年4月の統一地方選に向け、与党の地方での地力と新興政党の伸びを測る材料になる",
+          "publisher": "朝日新聞",
+          "read_minutes": 3
+        },
+        {
+          "id": "2026-12-14-05",
+          "division": "gov",
+          "field": "gov-budget",
+          "title": "中小企業の法人税の軽減税率の特例、2年延長したうえで対象を所得1億円以下に縮小へ 賃上げ促進税制も延長し要件を厳格化、2027年度税制改正",
+          "why_important": "維新が求める租税特別措置の整理が、与党の税制改正大綱にどう反映されるかが分かる",
+          "publisher": "読売新聞",
+          "read_minutes": 3
+        },
+        {
+          "id": "2026-12-14-06",
+          "division": "gov",
+          "field": "gov-diplomacy",
+          "title": "日EU首脳会談で経済安保の協力深化と、EUの「欧州製」EV優遇をめぐる協議開始に合意へ G20に合わせ、日伊首脳会談でも日本の懸念を共同声明に",
+          "why_important": "同志国のEUの保護主義的な産業政策に、日本が経済安保の協力を足場に修正を求める構図である",
+          "publisher": "欧州委員会",
+          "read_minutes": 3
+        }
+      ],
+      "weekly_materials": [
+        {
+          "title": "Anthropic's Responsible Scaling Policy (2026年12月10日のリスクレポートの更新を含む)",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/responsible-scaling-policy",
+          "why": "先端AIの開発企業が、自社のモデルの破局的なリスクをどう評価し、どの段階でどの対策を取ると約束しているかが分かる。国のAI法制で先端AIの安全確保を議論する際の比較の材料になる。",
+          "focus": "12月10日のAI R&DとAlignmentのリスク評価の更新の記載と、方針の版ごとの変更点の一覧",
+          "read_minutes": 20
+        },
+        {
+          "title": "Commission proposes new measures to boost EU industry and jobs (産業加速法案の公表)",
+          "publisher": "欧州委員会",
+          "url": "https://commission.europa.eu/news-and-media/news/commission-proposes-new-measures-boost-eu-industry-and-jobs-2026-03-04_en",
+          "why": "日EU首脳会談の争点となるEUの産業加速法案の骨格が分かる。同志国の産業政策が経済安保と保護主義の間でどう設計されているかを知る材料になる。",
+          "focus": "「EU製」要件の対象分野、公共調達の相互主義、域外企業の投資への条件の部分",
+          "read_minutes": 10
+        }
+      ]
+    },
     {
       "date": "2026-12-13",
       "generated_at": "2026-12-13T06:14:37+09:00",
