@@ -1,7 +1,77 @@
 {
   "schema_version": 1,
-  "latest": "2026-W49",
+  "latest": "2026-W50",
   "sets": [
+    {
+      "id": "2026-W50",
+      "from": "2026-12-07",
+      "to": "2026-12-13",
+      "generated_at": "2026-12-14T06:39:20+09:00",
+      "updated_at": null,
+      "count": 10,
+      "questions": [
+        {
+          "id": "2026-W50-01",
+          "division": "ict",
+          "field": "ict-telecom",
+          "answer": 1
+        },
+        {
+          "id": "2026-W50-02",
+          "division": "ict",
+          "field": "ict-platform",
+          "answer": 2
+        },
+        {
+          "id": "2026-W50-03",
+          "division": "ict",
+          "field": "ict-broadcast",
+          "answer": 0
+        },
+        {
+          "id": "2026-W50-04",
+          "division": "ict",
+          "field": "ict-ai-infra",
+          "answer": 3
+        },
+        {
+          "id": "2026-W50-05",
+          "division": "gov",
+          "field": "gov-politics",
+          "answer": 2
+        },
+        {
+          "id": "2026-W50-06",
+          "division": "gov",
+          "field": "gov-diplomacy",
+          "answer": 0
+        },
+        {
+          "id": "2026-W50-07",
+          "division": "gov",
+          "field": "gov-mic-other",
+          "answer": 3
+        },
+        {
+          "id": "2026-W50-08",
+          "division": "gov",
+          "field": "gov-digital-growth",
+          "answer": 1
+        },
+        {
+          "id": "2026-W50-09",
+          "division": "gov",
+          "field": "gov-budget",
+          "answer": 3
+        },
+        {
+          "id": "2026-W50-10",
+          "division": "gov",
+          "field": "gov-economy",
+          "answer": 2
+        }
+      ]
+    },
     {
       "id": "2026-W49",
       "from": "2026-11-30",
