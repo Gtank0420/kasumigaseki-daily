@@ -836,6 +836,70 @@
         "https://www.jiji.com/jc/article?k=2026121300362&g=pol",
         "https://www.yomiuri.co.jp/politics/20261212-GYT1T00316/"
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "id": "2026-12-15-01",
+      "title": "総務省が周波数再編アクションプラン (令和8年度版) を公表 6G候補の3帯域で割当ての技術的検討を2027年度から始め、26GHz帯の価額競争の結果を周波数割当計画に反映へ",
+      "topic_key": "周波数再編アクションプラン-令和8年度版-26ghz価額競争",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban09_02000607.html",
+        "https://www.soumu.go.jp/main_content/001106135.pdf",
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban09_02000609.html"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "id": "2026-12-15-02",
+      "title": "セコムトラストシステムズ発行のサーバ証明書が12月19日に一斉失効へ 有効な約14万件が対象、官公庁・自治体・大学のサイトで緊急の入れ替えが必要に",
+      "topic_key": "セコムトラスト-サーバ証明書-一斉失効",
+      "urls": [
+        "https://www.itmedia.co.jp/news/article/2612/14/2000003987/"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "id": "2026-12-15-03",
+      "title": "日本を含む12か国の国際共同捜査でランサムウェア集団「Akira」のサーバー300台以上を無力化 約5億2000万円相当を差し押さえ、警察庁が発表",
+      "topic_key": "ランサムウェア-akira-国際共同捜査-テイクダウン",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121500190&g=eco",
+        "https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "id": "2026-12-15-04",
+      "title": "消費税減税関連法が成立、参院本会議で126対117の「逆転可決」 2027年4月から2年間、飲食料品の税率を1%に 委員会で否決された政府提出法案の本会議可決は47年ぶり",
+      "topic_key": "消費税減税関連法-成立-逆転可決",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121400701&g=pol",
+        "https://www.asahi.com/articles/ASVDG2RPNVDGUTFK00TM.html",
+        "https://www.yomiuri.co.jp/editorial/20261214-GYT1T00486/",
+        "https://www.sankei.com/article/20261215-IMALF3DQGNKOVLRY4QYKGF7OQU/"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "id": "2026-12-15-05",
+      "title": "12月の日銀短観、大企業製造業の景況感はプラス27で約35年ぶりの高水準 AI・半導体の需要がけん引し中小企業も改善、先行きは悪化を見込む",
+      "topic_key": "日銀短観-2026年12月",
+      "urls": [
+        "https://www.boj.or.jp/statistics/tk/gaiyo/2026/tka2612.pdf",
+        "https://www.jiji.com/jc/article?k=2026121400284&g=eco"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "id": "2026-12-15-06",
+      "title": "地方制度調査会の専門小委員会が中間報告案、国・都道府県・市町村の役割分担の見直しと国と地方の新たな協議の枠組みを提起 「特別市」は課題が多いとして検討を継続",
+      "topic_key": "地方制度調査会-第34次-中間報告案-特別市",
+      "urls": [
+        "https://www.soumu.go.jp/main_sosiki/singi/chihou_seido/singi/02gyosei01_04000511_00015.html",
+        "https://www.soumu.go.jp/main_content/001106160.pdf",
+        "https://www.soumu.go.jp/main_content/001106161.pdf",
+        "https://www.jiji.com/jc/article?k=2026121400882&g=pol"
+      ]
     }
   ],
   "materials": [
@@ -888,6 +952,16 @@
       "date": "2026-12-14",
       "title": "Commission proposes new measures to boost EU industry and jobs (産業加速法案の公表)",
       "url": "https://commission.europa.eu/news-and-media/news/commission-proposes-new-measures-boost-eu-industry-and-jobs-2026-03-04_en"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "周波数再編アクションプラン (令和8年度版)",
+      "url": "https://www.soumu.go.jp/main_content/001106133.pdf"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "第34次地方制度調査会 専門小委員会 中間報告 (案)",
+      "url": "https://www.soumu.go.jp/main_content/001106161.pdf"
     }
   ]
 }
