@@ -900,6 +900,77 @@
         "https://www.soumu.go.jp/main_content/001106161.pdf",
         "https://www.jiji.com/jc/article?k=2026121400882&g=pol"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "id": "2026-12-16-01",
+      "title": "選挙の偽・誤情報対策、総務省が大規模SNS事業者向けの指針を確定 意見6132件を受け救済手段と公平性の記述を追加、1月上旬に告示し3月1日の改正法施行へ",
+      "topic_key": "情プラ法-選挙-軽減措置-指針",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01ryutsu02_02000505.html",
+        "https://www.soumu.go.jp/main_content/001106451.pdf",
+        "https://www.soumu.go.jp/main_content/001106450.pdf",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001601.html",
+        "https://news.yahoo.co.jp/articles/3636ad936f248bfdb2ba2e0651755ada7897a1d3"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "id": "2026-12-16-02",
+      "title": "携帯の乗り換え特典を最長1年の分割で付与可能に、総務省が電気通信事業法第27条の3の運用ガイドライン改正案 ホッピング対策と規律対象MVNOの見直しを反映",
+      "topic_key": "端末値引き規制-27条の3-ガイドライン-分割付与",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban03_02001035.html",
+        "https://www.soumu.go.jp/main_content/001106397.pdf",
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban03_02001031.html",
+        "https://www.soumu.go.jp/main_content/001101700.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "id": "2026-12-16-03",
+      "title": "ブロードバンドのユニバーサルサービス交付金、NTT東西などに約12億3千万円の交付を認可へ 審議会が答申、負担金は事業者91社から年1回まとめて徴収",
+      "topic_key": "bbユニバ-交付金-負担金-認可",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban07_02000136.html",
+        "https://www.soumu.go.jp/main_content/001104511.pdf",
+        "https://www.soumu.go.jp/main_content/001106652.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "id": "2026-12-16-04",
+      "title": "データセンター・クラウドの安全性認証、総務省と経済産業省が検討会を開始 資本関係・委託先・機器の調達先を届け出させ、2028年度中の運用開始を目指す",
+      "topic_key": "データセンター-クラウド-安全性認証-検討会",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01cyber01_02000001_00314.html",
+        "https://www.soumu.go.jp/main_content/001106465.pdf",
+        "https://www.soumu.go.jp/main_content/001106238.pdf",
+        "https://www.nikkei.com/article/DGXZQOUA171BY0X11C26A0000000/"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "id": "2026-12-16-05",
+      "title": "次期防衛費の追加財源16兆円程度、政府が内訳案を自民税調に提示 補正予算依存を改める予算編成改革で7.5兆円、不足分は法人課税を含む税制措置を来年末に検討",
+      "topic_key": "安保3文書-防衛費-追加財源",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/2190c183161bcfe8e2df4287c51600ef5470a14f",
+        "https://news.yahoo.co.jp/articles/035353d0e80f3dfb50c9a715ea00b6825b62cb8b",
+        "https://news.web.nhk/newsweb/na/nd-20261215de91862"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "id": "2026-12-16-06",
+      "title": "G20マイアミ・サミットが閉幕、トランプ大統領は首脳宣言の採択を発表 案には日本の提案を受けた「不要な輸出規制の回避」とAIを「超知能」と表記する脚注",
+      "topic_key": "g20-2026-マイアミ-首脳宣言",
+      "urls": [
+        "https://news.web.nhk/newsweb/na/nd-20261216de92176",
+        "https://news.yahoo.co.jp/articles/2f396be6ec7e03f7f91c3739df47accc429eb717",
+        "https://news.yahoo.co.jp/articles/054756d6e5f319a1b0b735a3a2e61177d10e4ddd",
+        "https://news.yahoo.co.jp/articles/e5bd457dff7fd9698c03d2d22f93ca9f2de164cd"
+      ]
     }
   ],
   "materials": [
@@ -962,6 +1033,11 @@
       "date": "2026-12-15",
       "title": "第34次地方制度調査会 専門小委員会 中間報告 (案)",
       "url": "https://www.soumu.go.jp/main_content/001106161.pdf"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "選挙の公正に対する悪影響を軽減するための措置の適切かつ有効な実施に関する指針 (意見募集の結果を踏まえた案)",
+      "url": "https://www.soumu.go.jp/main_content/001106451.pdf"
     }
   ]
 }
