@@ -971,6 +971,79 @@
         "https://news.yahoo.co.jp/articles/054756d6e5f319a1b0b735a3a2e61177d10e4ddd",
         "https://news.yahoo.co.jp/articles/e5bd457dff7fd9698c03d2d22f93ca9f2de164cd"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "id": "2026-12-17-01",
+      "title": "個人情報保護委員会がパーク24とタイムズモビリティを指導 約679万人分の漏えい等、サポート切れの基盤の脆弱性を4年近く放置し、免許証画像を退会後7年保存",
+      "topic_key": "ppc-パーク24-指導-免許証画像",
+      "urls": [
+        "https://www.ppc.go.jp/files/pdf/261216_houdou.pdf",
+        "https://www.ppc.go.jp/news/press/2026/261216_houdou",
+        "https://www.47news.jp/15388901.html"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "id": "2026-12-17-02",
+      "title": "GMOインターネットのレンタルサーバー「お名前.com」「ConoHa WING」、不正アクセスで全Webサーバー停止が4日目に 再開予定を延期し、一部顧客のデータ閲覧のおそれを公表",
+      "topic_key": "gmo-お名前com-conoha-不正アクセス",
+      "urls": [
+        "https://www.onamae.com/news/article/11713",
+        "https://www.itmedia.co.jp/news/article/2612/16/2000004067/",
+        "https://www.itmedia.co.jp/news/article/2612/15/2000004026/",
+        "https://www.itmedia.co.jp/news/article/2612/14/2000003995/",
+        "https://news.yahoo.co.jp/articles/61cfa36d624673d8f9641489e1bba8ff9a779dd1",
+        "https://www.itmedia.co.jp/news/article/2611/30/2000003538/"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "id": "2026-12-17-03",
+      "title": "英政府、BBCの受信料を2028年から全世帯が払う「国民メディア・ライセンス」に改める方針 年150ポンドに引き下げ、テレビを見ない世帯も対象",
+      "topic_key": "英国-bbc-受信料-全世帯",
+      "urls": [
+        "https://www.bbc.com/news/articles/cq782p35yp4ko",
+        "https://www.bbc.com/news/articles/cz9k27yy839o",
+        "https://www.jiji.com/jc/article?k=2026121601289&g=int",
+        "https://news.web.nhk/newsweb/na/nd-20261217de92773"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "id": "2026-12-17-04",
+      "title": "東京と地方の税収格差の是正、法人事業税の国税化の割合を約3割から5割台に引き上げる案を軸に調整 高市首相が小池都知事と17日にも会談、18日にも税制改正大綱",
+      "topic_key": "偏在是正-法人事業税-国税化",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121601336&g=eco",
+        "https://www.jiji.com/jc/article?k=2026121501327&g=eco",
+        "https://www.jiji.com/jc/article?k=2026120801916&g=pol",
+        "https://www.jiji.com/jc/article?k=2026121601228&g=pol",
+        "https://www.jiji.com/jc/article?k=2026121600631&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "id": "2026-12-17-05",
+      "title": "陸自3尉が「私的訓練」で死亡した事件、首相への報告は2か月半後 首相は防衛省に「反省」を求め、警察は元隊員ら5人を傷害容疑で逮捕へ",
+      "topic_key": "陸自-私的訓練-死亡事件",
+      "urls": [
+        "https://news.web.nhk/newsweb/na/nd-20261217de92764",
+        "https://www.jiji.com/jc/article?k=2026121501218&g=pol",
+        "https://www.jiji.com/jc/article?k=2026121600407&g=pol",
+        "https://www.jiji.com/jc/article?k=2026121600993&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "id": "2026-12-17-06",
+      "title": "トランプ大統領と習主席がマイアミで今年4回目の首脳会談 中国側の発表では、台湾の頼総統の「考えや行動を支持しない」と言及し、半導体の対中輸出の拡大にも前向き",
+      "topic_key": "米中首脳会談-2026-12-マイアミ",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121600270&g=int",
+        "https://www.47news.jp/15389023.html",
+        "https://www.jiji.com/jc/article?k=2026121601032&g=pol"
+      ]
     }
   ],
   "materials": [
