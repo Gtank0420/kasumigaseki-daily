@@ -1044,6 +1044,79 @@
         "https://www.47news.jp/15389023.html",
         "https://www.jiji.com/jc/article?k=2026121601032&g=pol"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "2026-12-18-01",
+      "title": "ドコモが11月の5G SA障害3件の「重大な事故」報告書を総務省に提出 制御装置の2つのソフトウェアバグと作業判断の誤りが重なり、最大170万人に影響",
+      "topic_key": "ドコモ-5gsa-障害-重大事故報告",
+      "urls": [
+        "https://www.itmedia.co.jp/mobile/articles/2612/17/news057.html",
+        "https://www.itmedia.co.jp/mobile/articles/2612/17/news076.html"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "2026-12-18-02",
+      "title": "欧州委員会、TikTokに19億1千万ユーロの制裁金 無限スクロールなど中毒性のある設計のリスク評価と軽減を怠ったとしてDSA違反を認定、夜間の未成年の利用防止も求める",
+      "topic_key": "dsa-tiktok-中毒性設計-制裁金",
+      "urls": [
+        "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2854",
+        "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "2026-12-18-03",
+      "title": "PHPに3か月連続で「緊急」の脆弱性、17日深夜の修正版公開に合わせて国税庁や県立図書館、消防本部のサイトなど官民のサービスが一斉に一時停止",
+      "topic_key": "php-緊急脆弱性-2026-12-サービス停止",
+      "urls": [
+        "https://www.ipa.go.jp/security/security-alert/2026/index.html",
+        "https://www.itmedia.co.jp/news/article/2612/17/2000004135/",
+        "https://www.itmedia.co.jp/news/article/2612/17/2000004148/"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "2026-12-18-04",
+      "title": "総務省、ドローン探知レーダーなど陸上に置くレーダーの技術的条件を情報通信審議会に諮問 空港や原発を狙う不審なドローンを数km先から探知、9GHz帯と16GHz帯で検討",
+      "topic_key": "ドローン探知レーダー-技術的条件-諮問",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/02kiban12_04000439.html",
+        "https://www.soumu.go.jp/main_content/001107031.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "2026-12-18-05",
+      "title": "ブロードバンドのユニバーサルサービス料、2027年は1回線6.6円に 携帯大手4社が発表、交付金の増額で2026年の3倍に",
+      "topic_key": "bbユニバ-交付金-負担金-認可",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban07_02000136.html",
+        "https://news.yahoo.co.jp/articles/9aeefcf9ba3950fd7617541b6acf67c03d6cfca5",
+        "https://news.yahoo.co.jp/articles/39983e4033280699d333e0ef875eb5de151af764"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "2026-12-18-06",
+      "title": "東京都と地方の税収格差の是正、首相と都知事が法人事業税の再配分を約30%から約52%に引き上げることで合意 都から約4800億円が地方へ、今日の与党税制改正大綱に",
+      "topic_key": "偏在是正-法人事業税-国税化",
+      "urls": [
+        "https://sp.m.jiji.com/article/show/3934225",
+        "https://news.web.nhk/newsweb/na/nd-20261217de93020",
+        "https://www.jiji.com/jc/article?k=2026121700857&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "2026-12-18-07",
+      "title": "安保関連3文書を今日閣議決定へ、自民と維新が政府案に合意 原子力潜水艦の導入は「2027年度をめどに結論」、非核三原則は「政策上の方針として堅持」",
+      "topic_key": "安保3文書-改定-2026",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121700415&g=pol",
+        "https://news.web.nhk/newsweb/na/nd-20261217de93388"
+      ]
     }
   ],
   "materials": [
