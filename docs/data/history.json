@@ -1117,6 +1117,81 @@
         "https://www.jiji.com/jc/article?k=2026121700415&g=pol",
         "https://news.web.nhk/newsweb/na/nd-20261217de93388"
       ]
+    },
+    {
+      "date": "2026-12-19",
+      "id": "2026-12-19-01",
+      "title": "通信事業者が攻撃者の「指令サーバ」を検知して利用者を守れるように、総務省の検討会が取りまとめ案 通信の秘密の例外を設ける法制上の措置を提言",
+      "topic_key": "サイバー-攻撃基盤-フロー情報分析-通信の秘密",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01cyber01_02000001_00313.html",
+        "https://www.soumu.go.jp/main_content/001107340.pdf",
+        "https://www.jiji.com/jc/article?k=2026121801107&g=eco"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "id": "2026-12-19-02",
+      "title": "権利侵害情報への対処強化、総務省の検討会が報告書案 大規模SNSに拡散前の注意喚起などの「未然防止」を促す枠組みと、災害時に公的情報を優先表示する協力を提言",
+      "topic_key": "情プラ法-発信者情報開示-提供命令-過料",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/02ryutsu02_04000623.html",
+        "https://www.soumu.go.jp/main_content/001107286.pdf",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001602.html"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "id": "2026-12-19-03",
+      "title": "子どもの安全なネット利用、こども家庭庁の作業部会が報告書 SNS事業者に年齢確認を義務付け、オンラインゲームも対象に 生成AIのチャットも将来の制度対応を求める",
+      "topic_key": "青少年ネット環境整備法-改正-年齢確認",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121800461&g=eco",
+        "https://k-tai.watch.impress.co.jp/docs/news/2162813.html"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "id": "2026-12-19-04",
+      "title": "マイナポイント第2弾の旧事務局のシステムに不正アクセス、問い合わせ記録約5万8千件などが漏えい 第三者が利用者アカウントを作り権限設定の不備で管理者権限を取得",
+      "topic_key": "マイナポイント-事務局-不正アクセス",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01gyosei07_02000190.html",
+        "https://www.soumu.go.jp/main_content/001107676.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "id": "2026-12-19-05",
+      "title": "2027年度与党税制改正大綱が決定、法人事業税の国税化を約52%に引き上げ都の税収約4800億円を地方へ ふるさと納税の仲介手数料に上限、EVは重量に応じた課税に",
+      "topic_key": "偏在是正-法人事業税-国税化",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121800194&g=eco",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001602.html"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "id": "2026-12-19-06",
+      "title": "日銀が政策金利を1.5%程度に引き上げ、約31年ぶりの水準 年3回の利上げは37年ぶり 11月の消費者物価は生鮮食品を除き2.6%上昇",
+      "topic_key": "日銀-利上げ-2026年12月",
+      "urls": [
+        "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001602.html",
+        "https://www.jiji.com/jc/article?k=2026121800189&g=eco",
+        "https://www.jiji.com/jc/article?k=2026121800357&g=eco"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "id": "2026-12-19-07",
+      "title": "北海道東方沖でM7級の地震、別海町で震度5強 気象庁が3回目の「北海道・三陸沖後発地震注意情報」を発表し、7道県182市町村に25日夜まで備えを呼びかけ",
+      "topic_key": "北海道東方沖地震-後発地震注意情報-2026-12",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121900025&g=soc",
+        "https://www.jiji.com/jc/article?k=2026121900178&g=soc",
+        "https://www.jiji.com/jc/article?k=2026121801315&g=soc"
+      ]
     }
   ],
   "materials": [
@@ -1184,6 +1259,16 @@
       "date": "2026-12-16",
       "title": "選挙の公正に対する悪影響を軽減するための措置の適切かつ有効な実施に関する指針 (意見募集の結果を踏まえた案)",
       "url": "https://www.soumu.go.jp/main_content/001106451.pdf"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "巧妙化・複雑化するサイバー攻撃への対策の在り方に関する検討会 取りまとめ (案)",
+      "url": "https://www.soumu.go.jp/main_content/001107340.pdf"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "デジタル空間における情報流通の諸課題への対処に関する検討会 権利侵害情報への対処の強化等に関する報告書 (案)",
+      "url": "https://www.soumu.go.jp/main_content/001107286.pdf"
     }
   ]
 }
