@@ -1192,6 +1192,44 @@
         "https://www.jiji.com/jc/article?k=2026121900178&g=soc",
         "https://www.jiji.com/jc/article?k=2026121801315&g=soc"
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "id": "2026-12-20-01",
+      "title": "米商務省、AIデータセンター事業のユビタスなど日本企業3社を輸出規制の対象に 先端半導体の横流しへの関与を理由に、同社は経産省の補助事業にも採択",
+      "topic_key": "米輸出規制-エンティティリスト-ユビタス",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026121900413&g=int",
+        "https://news.yahoo.co.jp/articles/3851f065d0a18c3bcec56fcc0406f84869039807",
+        "https://news.yahoo.co.jp/articles/be1c331679a500b97e3bce06d227dba9f3acd7b0",
+        "https://news.web.nhk/newsweb/na/nd-20261219de94380",
+        "https://www.nikkei.com/article/DGXZQOGN18DK20Y6A211C2000000/"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "id": "2026-12-20-02",
+      "title": "大規模な不正アクセスの公表が相次ぐ ノジマは最大約1848万件、ドン・キホーテの電子マネーは約75万件、トーハンの通販サイトは約300万人分の漏えいの可能性",
+      "topic_key": "不正アクセス-相次ぐ-2026-12-ノジマ-majica",
+      "urls": [
+        "https://news.web.nhk/newsweb/na/nd-20261219de94198",
+        "https://www.itmedia.co.jp/news/article/2612/19/2000004205/",
+        "https://www.itmedia.co.jp/news/article/2612/19/2000004204/",
+        "https://www.itmedia.co.jp/news/article/2612/19/2000004203/",
+        "https://news.web.nhk/newsweb/na/nd-20261219de94297",
+        "https://news.web.nhk/newsweb/na/nd-20261218de94095"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "id": "2026-12-20-03",
+      "title": "会期末まで3日、衆院定数削減法案の参院審議入りのめど立たず 野党は首相出席の集中審議を条件に、陸自の私的訓練の死亡事件の追及を優先",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/0347404a530e5ad996f45aa444918ed6d9c81512",
+        "https://news.web.nhk/newsweb/na/nd-20261219de94115",
+        "https://news.yahoo.co.jp/articles/9ccb3c0ee4cfe58379c6349adcd0bdd8e20aa8af"
+      ]
     }
   ],
   "materials": [
