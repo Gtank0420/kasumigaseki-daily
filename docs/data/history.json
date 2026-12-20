@@ -1230,6 +1230,26 @@
         "https://news.web.nhk/newsweb/na/nd-20261219de94115",
         "https://news.yahoo.co.jp/articles/9ccb3c0ee4cfe58379c6349adcd0bdd8e20aa8af"
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "id": "2026-12-21-01",
+      "title": "米Anthropic、次期の最上位モデルからLLMの事前学習の研究にClaudeを使えないよう制限へ AI研究の自動化を自ら抑える措置に、米政府の関係者からは「反競争的」との批判",
+      "topic_key": "anthropic-llm研究-利用制限",
+      "urls": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "https://www.itmedia.co.jp/news/article/2612/20/2000004209/"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "id": "2026-12-21-02",
+      "title": "高市内閣の支持率50.3%で横ばい、不支持率は発足以来最高の37.2% 文民統制が「揺らいでいる」66% 共同通信の世論調査",
+      "topic_key": "世論調査-共同-2026-12",
+      "urls": [
+        "https://www.nikkei.com/article/DGXZQOUA201YO0Q6A221C2000000/",
+        "https://news.yahoo.co.jp/articles/b97986cc896de686df17a784b7da267c221153d8"
+      ]
     }
   ],
   "materials": [
@@ -1307,6 +1327,11 @@
       "date": "2026-12-19",
       "title": "デジタル空間における情報流通の諸課題への対処に関する検討会 権利侵害情報への対処の強化等に関する報告書 (案)",
       "url": "https://www.soumu.go.jp/main_content/001107286.pdf"
+    },
+    {
+      "date": "2026-12-21",
+      "title": "国家防衛戦略 (令和8年12月18日 閣議決定)",
+      "url": "https://www.mod.go.jp/j/policy/agenda/guideline/strategy/pdf/strategy.pdf"
     }
   ]
 }
