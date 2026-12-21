@@ -1250,6 +1250,91 @@
         "https://www.nikkei.com/article/DGXZQOUA201YO0Q6A221C2000000/",
         "https://news.yahoo.co.jp/articles/b97986cc896de686df17a784b7da267c221153d8"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "id": "2026-12-22-01",
+      "title": "SMS付きデータSIMにも契約時の本人確認を義務付け、総務省が省令案の意見募集を開始 個人の契約は原則5回線を超えると事業者が拒否可能に",
+      "topic_key": "携帯電話不正利用防止法-省令案-データsim-本人確認",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban18_01000312.html",
+        "https://www.soumu.go.jp/main_content/001107816.pdf",
+        "https://www.soumu.go.jp/main_content/001085244.pdf",
+        "https://k-tai.watch.impress.co.jp/docs/news/2158692.html"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "id": "2026-12-22-02",
+      "title": "「最後の受け皿」の事業者はどんな時に断れるのか 総務省がユニバーサルサービスの最終保障提供責務のガイドライン案を公表、二地点居住の拠点も原則対象に",
+      "topic_key": "最終保障提供責務-ガイドライン案",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban07_02000139.html",
+        "https://www.soumu.go.jp/main_content/001107439.pdf",
+        "https://www.soumu.go.jp/main_content/001095761.pdf",
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban07_02000134.html"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "id": "2026-12-22-03",
+      "title": "損保ジャパンの最大2757万件、三井住友信託銀行の最大377万件など漏えいの公表が続く 委託先や共通基盤が狙われ、政府は今日サイバー法改正の有識者会議",
+      "topic_key": "不正アクセス-相次ぐ-2026-12-損保ジャパン-三井住友信託",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/05c383bb32020ee5473c6fb8a741ba82a3b1f9b0",
+        "https://www.sompo-japan.co.jp/-/media/SJNK/files/news/2026/20261221_1.pdf",
+        "https://www.itmedia.co.jp/news/article/2612/21/2000004263/",
+        "https://www.itmedia.co.jp/news/article/2612/21/2000004247/",
+        "https://www.itmedia.co.jp/news/article/2612/21/2000004225/",
+        "https://www.tokyo-np.co.jp/article/536395",
+        "https://news.yahoo.co.jp/articles/71013a4084bff77aa272eabeee86e3d0fe751acb",
+        "https://www.jiji.com/jc/article?k=2026120100873&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "id": "2026-12-22-04",
+      "title": "米上院が半導体の対中輸出規制を強める包括法案を全会一致で可決 日本やオランダに製造装置の規制をそろえるよう求め、応じなければ米国の管轄を及ぼす条項も",
+      "topic_key": "米半導体輸出規制-包括法案-match法",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026122100613&g=int",
+        "https://news.yahoo.co.jp/articles/f64e9f90fe968b114427c712cbca7a8f33a53c2c",
+        "https://news.yahoo.co.jp/articles/98ab8d7c986152f8476fbe5c8cfcd1ff443e60ed",
+        "https://txbiz.tv-tokyo.co.jp/hiru/news/post_354760"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "id": "2026-12-22-05",
+      "title": "2027年度予算案、一般会計は過去最大の150兆円超で調整 地方交付税も配分額で2000年度を上回り過去最大へ、週内にも閣議決定",
+      "topic_key": "予算案-2027年度-一般会計-地方交付税",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026122101059&g=eco",
+        "https://news.yahoo.co.jp/articles/296e24ce4060bb83cc95ae1709bae468738da60a",
+        "https://news.yahoo.co.jp/articles/cbc5fc97f75d9b1113a601dc1dbc4ff5132be83b",
+        "https://www.jiji.com/jc/article?k=2026122100637&g=eco"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "id": "2026-12-22-06",
+      "title": "衆院比例の定数31削減法案、今日参院で審議入りし会期末の23日に成立する公算 与党が首相出席の集中審議を受け入れ",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026122100252&g=pol",
+        "https://www.tokyo-np.co.jp/article/536384",
+        "https://news.web.nhk/newsweb/na/nd-20261222de95435"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "id": "2026-12-22-07",
+      "title": "外国政府の指示で政策や選挙に働きかける活動に届け出義務、政府の有識者会議が提言の骨子 取材や研究の一律の除外には慎重",
+      "topic_key": "外国代理人登録制度-外国影響力活動透明化制度",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026122100834&g=pol",
+        "https://news.web.nhk/newsweb/na/nd-20261221de95052"
+      ]
     }
   ],
   "materials": [
