@@ -1335,6 +1335,99 @@
         "https://www.jiji.com/jc/article?k=2026122100834&g=pol",
         "https://news.web.nhk/newsweb/na/nd-20261221de95052"
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "id": "2026-12-23-01",
+      "title": "全ての地上波テレビ番組を遅くとも2040年までにネット配信へ、総務省の放送政策委員会が第一次報告書案の骨子 小規模な中継局の廃止も視野に",
+      "topic_key": "放送政策委員会-第一次報告書-全番組ネット配信-2040",
+      "urls": [
+        "https://www.soumu.go.jp/main_content/001107986.pdf",
+        "https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/housou_seisaku/02ryutsu07_04000612.html",
+        "https://news.yahoo.co.jp/articles/48b92596400ade812dfbd5f80ad722330150e52c",
+        "https://k-tai.watch.impress.co.jp/docs/news/2166855.html",
+        "https://news.yahoo.co.jp/articles/8686d5f288314c51a0718343cae140625c1e7757",
+        "https://news.yahoo.co.jp/expert/articles/3de1f01ae493fc9d8ee60cf87a0ffc4f8e71ba6c"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "id": "2026-12-23-02",
+      "title": "テレビ岩手と岩手めんこいテレビが2027年中に経営統合へ、同じ県の異なる系列では全国初 9月に解禁した「1局2波」が再編を後押し",
+      "topic_key": "ローカル局-経営統合-岩手-異系列-1局2波",
+      "urls": [
+        "https://www.soumu.go.jp/main_content/001075158.pdf",
+        "https://news.yahoo.co.jp/articles/e0fff07846c121bae4009c4fc0c03a4e50f74758",
+        "https://news.yahoo.co.jp/articles/1f3c42217456df003735da229d9180870bb52c98",
+        "https://news.yahoo.co.jp/articles/5f2cd660809a32bca9246ee75989da73bbd4ba0a",
+        "https://www.nikkei.com/article/DGXZQOUC200BM0Q6A221C2000000/",
+        "https://news.web.nhk/newsweb/na/nd-20261222de95960",
+        "https://www.nikkei.com/article/DGXZQOUA2565T0V20C26A9000000/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "id": "2026-12-23-03",
+      "title": "能動的サイバー防御の法改正へ有識者会議が初会合、国内で完結する通信を分析の対象に加えるかを検討 来年4月までに一定の取りまとめ",
+      "topic_key": "能動的サイバー防御-法改正-国内通信",
+      "urls": [
+        "https://www.cao.go.jp/cybersecurity/index.html",
+        "https://www.tokyo-np.co.jp/article/536478",
+        "https://news.yahoo.co.jp/articles/2f58cc284cd6441b5411ca7a5370ae255b9188ea",
+        "https://news.web.nhk/newsweb/na/nd-20261222de95780",
+        "https://txbiz.tv-tokyo.co.jp/hiru/news/post_354845"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "id": "2026-12-23-04",
+      "title": "マイナポータルにつながる電子申請システムなどに不正アクセス、引っ越しやパスポートの申請が停止 漏えいの有無も復旧の時期も調査中",
+      "topic_key": "マイナポータル-電子申請-不正アクセス",
+      "urls": [
+        "https://www.digital.go.jp/speech/minister-261222-01",
+        "https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news082.html",
+        "https://www.watch.impress.co.jp/docs/news/2167000.html",
+        "https://internet.watch.impress.co.jp/docs/news/2166841.html",
+        "https://xtech.nikkei.com/atcl/nxt/news/24/03517/"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "id": "2026-12-23-05",
+      "title": "政府がインフラ輸出戦略を改定、2030年の受注目標を45兆円から50兆円へ 海底ケーブルやオール光ネットワークを重点に、AIを分野横断の課題に追加",
+      "topic_key": "インフラシステム海外展開戦略2030-改定",
+      "urls": [
+        "https://www.cas.go.jp/jp/seisakukaigi/keikyou/dai59/infra_senryaku_r8.pdf",
+        "https://www.cas.go.jp/jp/seisakukaigi/keikyou/dai59/infra_senryaku_gaiyou_r8.pdf",
+        "https://www.cas.go.jp/jp/seisakukaigi/keikyou/dai59/shiryou4-3.pdf",
+        "https://www.kantei.go.jp/jp/pages/20261222choukan_keikyou.html",
+        "https://www.nippon.com/ja/articles/-/59383"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "id": "2026-12-23-06",
+      "title": "衆院比例の定数31削減法案、参院特別委で審議入り 今日の会期末に採決・成立の公算、比例の議席配分の計算方式も変更",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/47aad686ca77edcb70c5d211a036523d0987b7d7",
+        "https://www.jiji.com/jc/article?k=2026122200888&g=pol",
+        "https://news.yahoo.co.jp/articles/61a990eb4ce88abf5f524d6d8524efaf13a08e3c",
+        "https://www.tokyo-np.co.jp/article/536660"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "id": "2026-12-23-07",
+      "title": "地方からの提案322件の88%を実現・対応へ、政府が地方分権の対応方針を閣議決定 自治体が使える生成AI基盤「源内」の公開も盛り込む",
+      "topic_key": "地方分権-提案募集-対応方針-令和8年",
+      "urls": [
+        "https://www.cao.go.jp/bunken-suishin/doc/r08/k_tb_r8_gaiyou_1.pdf",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001603.html",
+        "https://www.cao.go.jp/bunken-suishin/doc/r08/sourishiji.pdf",
+        "https://www.soumu.go.jp/menu_news/release001.html",
+        "https://news.yahoo.co.jp/articles/6fb446c7953712abc7a63f03ce594decc5a33fca"
+      ]
     }
   ],
   "materials": [
@@ -1417,6 +1510,16 @@
       "date": "2026-12-21",
       "title": "国家防衛戦略 (令和8年12月18日 閣議決定)",
       "url": "https://www.mod.go.jp/j/policy/agenda/guideline/strategy/pdf/strategy.pdf"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "「情報空間の多様化に対応した今後の放送事業の在り方」 第一次報告書 (案) 骨子",
+      "url": "https://www.soumu.go.jp/main_content/001107986.pdf"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "インフラシステム海外展開戦略2030 (令和8年改定版)",
+      "url": "https://www.cas.go.jp/jp/seisakukaigi/keikyou/dai59/infra_senryaku_r8.pdf"
     }
   ]
 }
