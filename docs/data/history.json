@@ -1428,6 +1428,104 @@
         "https://www.soumu.go.jp/menu_news/release001.html",
         "https://news.yahoo.co.jp/articles/6fb446c7953712abc7a63f03ce594decc5a33fca"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "id": "2026-12-24-01",
+      "title": "海底ケーブルの多ルート化と陸揚局の防護に5年で最大1803億円、総務相と財務相が折衝で合意 2027年度は343億円",
+      "topic_key": "海底ケーブル-多ルート化-防護-2027年度予算",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001604.html",
+        "https://www.soumu.go.jp/main_content/001081792.pdf",
+        "https://www.soumu.go.jp/main_content/001089628.pdf",
+        "https://news.yahoo.co.jp/articles/1a15506315618b45840634d98b1ad7701caf5596",
+        "https://www.nikkei.com/article/DGXZQOUA215LV0R20C26A8000000/"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "id": "2026-12-24-02",
+      "title": "テレビ岩手と岩手めんこいテレビが統合を正式発表、2027年4月に共同持ち株会社 2つのチャンネルは残し、将来は1社化を目指す",
+      "topic_key": "ローカル局-経営統合-岩手-異系列-1局2波",
+      "urls": [
+        "https://www.soumu.go.jp/main_content/001075158.pdf",
+        "https://news.yahoo.co.jp/articles/c51eb5ca6a13f3f1a29f1a96db624b3230af4cc3",
+        "https://news.yahoo.co.jp/articles/7f9b417c550358947a0a07e2807de4c359c04f35",
+        "https://www.jiji.com/jc/article?k=2026122301116&g=eco",
+        "https://news.yahoo.co.jp/articles/0a2ef1405d9a6341362555365c36810304e7b62a",
+        "https://news.mynavi.jp/article/20261223-5590909/",
+        "https://news.web.nhk/newsweb/na/nd-20261223de96383"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "id": "2026-12-24-03",
+      "title": "「NHK ONE」のアカウント管理システムに不正アクセス、1937件のパスワードが勝手に再設定され1871件の個人情報が漏えい",
+      "topic_key": "nhk-one-不正アクセス-パスワード再設定",
+      "urls": [
+        "https://www.web.nhk/notification/xc341fin_r00",
+        "https://www.itmedia.co.jp/news/article/2612/23/2000004318/",
+        "https://news.yahoo.co.jp/articles/d7acd67ea3baa6ea048be759c62c84c8e984af66",
+        "https://www.nikkei.com/article/DGXZQOUC228VS0S6A221C2000000/",
+        "https://news.web.nhk/newsweb/na/nd-20261222de95967",
+        "https://news.web.nhk/newsweb/na/nd-20261129de83350",
+        "https://news.yahoo.co.jp/articles/4f7e3bd578e597ee4d039f861fb6da0caf738e09"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "id": "2026-12-24-04",
+      "title": "AI企業の「社内のAI」をどう監視するか 評価団体METRはAnthropicの監視に抜け穴があると指摘、OpenAIは全ての推論研究に事前審査を義務付け",
+      "topic_key": "ai企業-社内利用-第三者評価-metr-openai",
+      "urls": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+        "https://www.itmedia.co.jp/news/article/2612/23/2000004323/",
+        "https://www.itmedia.co.jp/news/article/2612/23/2000004319/",
+        "https://news.yahoo.co.jp/articles/8e5ab1deadb72db18c891df7703e7d98de63f200"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "id": "2026-12-24-05",
+      "title": "2027年度の地方交付税は過去最大の24.7兆円、総務相と財務相が合意 一般財源総額は9.8兆円増の77.3兆円",
+      "topic_key": "地方財政対策-令和9年度-地方交付税",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001604.html",
+        "https://news.yahoo.co.jp/articles/41e6b5d16c7bcc5eb3a537e531d3e584d1137d84",
+        "https://news.yahoo.co.jp/articles/f14d99f6d769b51dff6c951f4c3ad5a9d80b6ea2"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "id": "2026-12-24-06",
+      "title": "2027年度予算案は過去最大の151.7兆円、首相が閣議決定の前に表明 新規国債は39.5兆円に抑え、明日25日に決定へ",
+      "topic_key": "予算案-2027年度-一般会計-地方交付税",
+      "urls": [
+        "https://www.kantei.go.jp/jp/105/statement/2026/1223kaiken.html",
+        "https://www.jiji.com/jc/article?k=2026122300677&g=pol",
+        "https://news.yahoo.co.jp/articles/4e542bd8f2ca157cc73db8480577f4ad6abb86de",
+        "https://www.nikkei.com/article/DGXZQOUA227OZ0S6A221C2000000/",
+        "https://www.jiji.com/jc/article?k=2026122301046&g=eco",
+        "https://www.jiji.com/jc/article?k=2026122301330&g=eco",
+        "https://www.jiji.com/jc/article?k=2026122201134&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "id": "2026-12-24-07",
+      "title": "衆院比例の定数31削減法が成立、総定数は465から434に 臨時国会は閉会し、早ければ来年夏に施行",
+      "topic_key": "臨時国会-会期末-消費税減税法案-定数削減法案",
+      "urls": [
+        "https://www.shugiin.go.jp/internet/itdb_gian.nsf/HTML/gian/honbun/youkou/g22205003.htm",
+        "https://www.kantei.go.jp/jp/105/statement/2026/1223kaiken2.html",
+        "https://www.jiji.com/jc/article?k=2026122300155&g=pol",
+        "https://www.jiji.com/jc/article?k=2026122300969&g=pol",
+        "https://www.nikkei.com/article/DGXZQOUA22AFW0S6A221C2000000/",
+        "https://news.yahoo.co.jp/articles/f349aafcd965e18503e19c537b5550261c4dbcaa",
+        "https://www.yomiuri.co.jp/editorial/20261223-GYT1T00441/",
+        "https://www.sankei.com/article/20261224-USWP3WQD3JI6JGKNJZUPM6S75I/",
+        "https://www.asahi.com/articles/DA3S16613710.html"
+      ]
     }
   ],
   "materials": [
