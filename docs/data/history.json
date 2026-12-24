@@ -1526,6 +1526,95 @@
         "https://www.sankei.com/article/20261224-USWP3WQD3JI6JGKNJZUPM6S75I/",
         "https://www.asahi.com/articles/DA3S16613710.html"
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "id": "2026-12-25-01",
+      "title": "総務省がドコモを行政指導、11月の5G SA障害3件で厳重注意 組織の検証体制と緊急通報の誤った案内も問題視、来年1月末までに報告を求める",
+      "topic_key": "ドコモ-5gsa-障害-重大事故報告",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban05_02000411.html",
+        "https://www.soumu.go.jp/main_content/001108838.pdf",
+        "https://www.soumu.go.jp/main_content/001108839.pdf",
+        "https://www.jiji.com/jc/article?k=2026122401069&g=eco",
+        "https://news.yahoo.co.jp/articles/5cd7c7db7df3281923071e113f57eed8b9070951",
+        "https://news.web.nhk/newsweb/na/nd-20261224de97039"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "id": "2026-12-25-02",
+      "title": "個人の固定電話の国際電話、申し出がなければ休止へ 総務省の作業部会が中間取りまとめ案、周知期間は1年を基準に 今日から意見募集",
+      "topic_key": "固定電話-国際電話-オプション化-特殊詐欺",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban18_01000314.html",
+        "https://www.soumu.go.jp/main_content/001108984.pdf",
+        "https://laws.e-gov.go.jp/law/129AC0000000089",
+        "https://www.nikkei.com/article/DGXZQOUA04BU90U6A201C2000000/",
+        "https://news.yahoo.co.jp/articles/47b9e51a57a3efd8136bcc7b789dd4f2b9f602d5"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "id": "2026-12-25-03",
+      "title": "成長戦略の5年計画がまとまる、官民投資は160兆円 情報通信では次世代ワイヤレス7.0兆円、オール光ネットワーク1.9兆円、海底ケーブル1.1兆円を想定",
+      "topic_key": "日本成長戦略実行計画-官民投資160兆円",
+      "urls": [
+        "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224shiryo_02.pdf",
+        "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224shiryo_03.pdf",
+        "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224shiryo_05.pdf",
+        "https://www.kantei.go.jp/jp/105/actions/202612/24kaigi.html",
+        "https://www.jiji.com/jc/article?k=2026122401012&g=eco",
+        "https://news.yahoo.co.jp/articles/1b75675d9202a36faaf0ecf6cf0c6c1672a1cb23"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "id": "2026-12-25-04",
+      "title": "OpenAIのCEOが最先端AIの「賢さ」に上限を設ける連邦機関を提案 米政府は前日、既存の法律で対処できるとの文書を公表",
+      "topic_key": "米国-ai連邦機関-アルトマン提案",
+      "urls": [
+        "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224shiryo_06.pdf",
+        "https://www.itmedia.co.jp/news/article/2612/24/2000004364/",
+        "https://www.govexec.com/technology/2026/12/white-house-tells-agencies-enforce-existing-laws-ai/417964/"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "id": "2026-12-25-05",
+      "title": "自民党が首相の国会出席を減らす改革案を決定、集中審議は「厳に慎む」 野党は「首相隠し」と反発",
+      "topic_key": "国会改革-首相出席削減-自民提言",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026122401041&g=pol",
+        "https://www.jiji.com/jc/article?k=2026122201073&g=pol",
+        "https://news.yahoo.co.jp/articles/90074cd06c383297a39b489272b59e19a3cb13e5",
+        "https://www.tokyo-np.co.jp/article/537271"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "id": "2026-12-25-06",
+      "title": "2027年度の実質成長率は1.4%、政府が経済見通しを閣議了解 民間予測の平均0.9%を上回り、税収99.8兆円の土台に",
+      "topic_key": "政府経済見通し-2027年度",
+      "urls": [
+        "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224shiryo_01-2.pdf",
+        "https://www.kantei.go.jp/jp/105/actions/202612/24yotou_kondankai.html",
+        "https://www.jiji.com/jc/article?k=2026122300929&g=pol",
+        "https://news.yahoo.co.jp/articles/e3af9cd23176e3a421c0094b2ce54ec663682b25"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "id": "2026-12-25-07",
+      "title": "ゲノム・医療・金融データの提供を国が事前審査、有識者会議が新制度を提言 経済安保推進法の改正案を次の国会へ",
+      "topic_key": "経済安保推進法-改正-データセキュリティ-2026-12提言",
+      "urls": [
+        "https://www.cas.go.jp/jp/seisaku/keizai_anzen_hosyohousei/r8_dai20/r81224_teigen_gaiyo.pdf",
+        "https://www.cas.go.jp/jp/seisaku/keizai_anzen_hosyohousei/r8_dai20/r81224_teigen.pdf",
+        "https://www.nikkei.com/article/DGXZQOUA243U50U6A221C2000000/",
+        "https://news.yahoo.co.jp/articles/e8500b7a5b6bdfb2fe462a196f969d5bbe1e81df",
+        "https://www.jiji.com/jc/article?k=2026122400899&g=pol"
+      ]
     }
   ],
   "materials": [
@@ -1618,6 +1707,21 @@
       "date": "2026-12-23",
       "title": "インフラシステム海外展開戦略2030 (令和8年改定版)",
       "url": "https://www.cas.go.jp/jp/seisakukaigi/keikyou/dai59/infra_senryaku_r8.pdf"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "日本成長戦略実行計画 (案)",
+      "url": "https://www5.cao.go.jp/keizai-shimon/kaigi/minutes/2026/1224shiryo_02.pdf"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "経済安全保障をめぐる環境変化への対応に関する提言の概要",
+      "url": "https://www.cas.go.jp/jp/seisaku/keizai_anzen_hosyohousei/r8_dai20/r81224_teigen_gaiyo.pdf"
+    },
+    {
+      "date": "2026-12-25",
+      "title": "国際電話の不適正利用対策に関する中間取りまとめ (案)",
+      "url": "https://www.soumu.go.jp/main_content/001108984.pdf"
     }
   ]
 }
