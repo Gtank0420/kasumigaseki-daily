@@ -1615,6 +1615,102 @@
         "https://news.yahoo.co.jp/articles/e8500b7a5b6bdfb2fe462a196f969d5bbe1e81df",
         "https://www.jiji.com/jc/article?k=2026122400899&g=pol"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "2026-12-26-01",
+      "title": "政府調達で参照する暗号リストに、量子計算機でも破られにくい電子署名を追加 米国が2024年に標準化した3方式がそろう デジタル庁も同じ日に移行の作業部会を設置",
+      "topic_key": "cryptrec-暗号リスト-pqc署名-改定",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01cyber01_02000001_00322.html",
+        "https://www.soumu.go.jp/main_content/001109270.pdf",
+        "https://www.soumu.go.jp/main_content/001109272.pdf",
+        "https://www.soumu.go.jp/main_content/001109269.pdf",
+        "https://www.soumu.go.jp/main_content/001109273.pdf",
+        "https://www.digital.go.jp/press/2b413c2c-c76c-4b3c-a3e9-41b22beb1f1d"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "2026-12-26-02",
+      "title": "マイナポータルにつながる電子申請から約30万人分の個人情報が漏えいした可能性 申請を中断したときの下書きが中心、マイナンバーも約9千人分 復旧は来年1月を目指す",
+      "topic_key": "マイナポータル-電子申請-不正アクセス",
+      "urls": [
+        "https://www.digital.go.jp/press/20261225_01",
+        "https://www.digital.go.jp/press/20261225_01/FAQ",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001605.html",
+        "https://news.yahoo.co.jp/articles/daf5b7a1dbb0f612c42c09bf449020aafa1ffea1",
+        "https://news.yahoo.co.jp/articles/c554ef9b7c22d55e3e3615069fd18567955f281d",
+        "https://news.yahoo.co.jp/articles/e782fc8bf1723388b4c27db7a6a1ed0638ab70f2",
+        "https://news.yahoo.co.jp/articles/3a772fb587a0238556013dbd598a8a41f07f7f10"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "2026-12-26-03",
+      "title": "総務省の2027年度予算案は26.8兆円、海底ケーブルに計694億円を新規計上 敷設・保守の船団づくりにも総額990億円の枠 光通信や6Gは要求額より絞り込み",
+      "topic_key": "総務省予算案-2027年度-情報通信",
+      "urls": [
+        "https://www.soumu.go.jp/main_content/001109328.pdf",
+        "https://www.soumu.go.jp/main_content/001109329.pdf",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001605.html",
+        "https://www.soumu.go.jp/main_content/001089627.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "2026-12-26-04",
+      "title": "格安スマホ事業者も「5G SA」を自由に設計できるように、総務省がMVNOガイドラインを改定 携帯大手の中核設備と連携する機能を「開放を促進すべき機能」に追加",
+      "topic_key": "mvno-ガイドライン-5gc連携機能",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban03_02001036.html",
+        "https://www.soumu.go.jp/main_content/001108702.pdf",
+        "https://www.soumu.go.jp/main_content/001108704.pdf",
+        "https://www.soumu.go.jp/main_content/001108853.pdf",
+        "https://k-tai.watch.impress.co.jp/docs/news/2168224.html"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "2026-12-26-05",
+      "title": "151.7兆円の2027年度予算案を閣議決定、公債依存度は26% 社説は朝日が「異常な膨張」と批判、読売と産経も成果と財政規律に注文",
+      "topic_key": "予算案-2027年度-一般会計-地方交付税",
+      "urls": [
+        "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/01.pdf",
+        "https://www.mof.go.jp/policy/budget/budger_workflow/budget/fy2027/seifuan2027/02.pdf",
+        "https://www.kantei.go.jp/jp/105/statement/2026/1225kaiken.html",
+        "https://news.yahoo.co.jp/articles/02e8c95903aa6dfd2e415c15416915c29e708e09",
+        "https://news.yahoo.co.jp/articles/5d8a6ac51e2a642d2cfbf1e2c8b959ef37b302d2",
+        "https://www.asahi.com/articles/DA3S16615226.html",
+        "https://www.yomiuri.co.jp/editorial/20261225-GYT1T00423/",
+        "https://www.sankei.com/article/20261226-KL2EASTNURJ2TB5U6D5WJ4FE74/"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "2026-12-26-06",
+      "title": "総務省の家計調査で、秋田県の調査員が架空の調査票を提出 6月から11月に少なくとも2世帯分、1月8日までに集計への影響を公表へ",
+      "topic_key": "家計調査-調査員-架空調査票-秋田",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001605.html",
+        "https://www.soumu.go.jp/main_content/001108981.pdf",
+        "https://laws.e-gov.go.jp/law/419AC0000000053",
+        "https://news.yahoo.co.jp/articles/be214e7dc8ae6f47989ffb0cdef48bb4a8c17897",
+        "https://news.yahoo.co.jp/articles/c7aca509e7a0845c150ac0a0bbfa03ef228e96d1"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "2026-12-26-07",
+      "title": "トランプ大統領が半導体の対中輸出規制法案に「署名する」と表明、下院も331対0で可決済み 日本の製造装置に及ぶ条項、中国は対抗措置を警告",
+      "topic_key": "米半導体輸出規制-包括法案-match法",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/341f1a350059f48803b027d0993753ec3aea46b4",
+        "https://news.yahoo.co.jp/articles/faa446d6c9aee61a72c5d2cf07f53d27b02d2555",
+        "https://news.yahoo.co.jp/articles/5f8ca36662b30526d5b2477e9e0b9f78d5b8d602",
+        "https://news.yahoo.co.jp/articles/cd9dc35b8fb2621fbfb5336ce796bd2c5ca1f1a5",
+        "https://www.afpbb.com/articles/-/3668487"
+      ]
     }
   ],
   "materials": [
@@ -1722,6 +1818,16 @@
       "date": "2026-12-25",
       "title": "国際電話の不適正利用対策に関する中間取りまとめ (案)",
       "url": "https://www.soumu.go.jp/main_content/001108984.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "令和9年度総務省当初予算 (案) の概要",
+      "url": "https://www.soumu.go.jp/main_content/001109328.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "「統計法等に関する研究会」最終とりまとめ (概要)",
+      "url": "https://www.soumu.go.jp/main_content/001108981.pdf"
     }
   ]
 }
