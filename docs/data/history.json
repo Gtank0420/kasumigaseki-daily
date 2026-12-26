@@ -1711,6 +1711,86 @@
         "https://news.yahoo.co.jp/articles/cd9dc35b8fb2621fbfb5336ce796bd2c5ca1f1a5",
         "https://www.afpbb.com/articles/-/3668487"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "id": "2026-12-27-01",
+      "title": "首相が政府の重要システムの暗号移行を2031年までにと指示、原則2035年から前倒し 不正アクセスを受けたサイバーセキュリティ戦略本部、IoT機器の調達も点検へ",
+      "topic_key": "pqc-政府移行-2031年-サイバー戦略本部",
+      "urls": [
+        "https://www.kantei.go.jp/jp/105/actions/202612/25security.html",
+        "https://www.cyber.go.jp/pdf/council/cs/n08/08document4.pdf",
+        "https://www.cyber.go.jp/pdf/council/cs/n08/08document3.pdf",
+        "https://www.cyber.go.jp/pdf/council/cs/n08/08document2.pdf",
+        "https://www.cyber.go.jp/pdf/council/cs/n08/08document1.pdf",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001605.html",
+        "https://www.jiji.com/jc/article?k=2026122500601&g=pol",
+        "https://news.yahoo.co.jp/articles/0cd8cff7fced6c391f92be95d7c7ae716cefcaa2"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "id": "2026-12-27-02",
+      "title": "携帯の「実際の速度」の計測地点を1500から700に半減、総務省がガイドラインを改正 10年分のデータで精度を確認、地方が対象外との声は今後の検討に",
+      "topic_key": "携帯-実効速度-計測ガイドライン-改正",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban04_02000294.html",
+        "https://www.soumu.go.jp/main_content/001108842.pdf",
+        "https://www.soumu.go.jp/main_content/001108841.pdf",
+        "https://www.soumu.go.jp/main_content/001097922.pdf",
+        "https://www.soumu.go.jp/main_content/001104728.pdf"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "id": "2026-12-27-03",
+      "title": "民放207社のうち201社がガバナンス指針の取り組みを公表、総務省の円卓会議で民放連が報告 「開示」は進み、中身の検証が次の課題に",
+      "topic_key": "放送-ガバナンス-円卓会議-民放連指針",
+      "urls": [
+        "https://www.soumu.go.jp/main_sosiki/kenkyu/hosojigyosha_governance/02ryutsu09_04000318.html",
+        "https://www.soumu.go.jp/main_content/001108024.pdf",
+        "https://www.soumu.go.jp/main_content/001108025.pdf",
+        "https://www.soumu.go.jp/main_content/001073197.pdf",
+        "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd224510.html"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "id": "2026-12-27-04",
+      "title": "公正取引委員会の元事務総長3人らが再就職規制に違反、後任探しの「OBからの打診」に在職中に応じる 人事課も規定を誤解",
+      "topic_key": "公取委-再就職規制違反-2026-12",
+      "urls": [
+        "https://www5.cao.go.jp/kanshi/pdf/houdou/081225/tyosakekka.pdf",
+        "https://www5.cao.go.jp/kanshi/pdf/houdou/081225/gaiyo.pdf",
+        "https://www5.cao.go.jp/kanshi/pdf/houdou/081225/joubun.pdf",
+        "https://www.jiji.com/jc/article?k=2026122500769&g=pol",
+        "https://news.web.nhk/newsweb/na/nd-20261225de97748"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "id": "2026-12-27-05",
+      "title": "2025年の政治資金パーティー収入は全国で41.5%増の約135億円、総務省が集計を公表 企業・団体献金は約80億円に減少",
+      "topic_key": "政治資金収支報告書-2025年分-全国集計",
+      "urls": [
+        "https://www.soumu.go.jp/main_content/001108308.pdf",
+        "https://www.soumu.go.jp/main_content/001008217.pdf",
+        "https://www.tokyo-np.co.jp/article/537521",
+        "https://news.yahoo.co.jp/articles/3a176d36a70d09b0132aed27b58f9be60f870c8a"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "id": "2026-12-27-06",
+      "title": "陸自の「私的訓練」死亡事件、重要な情報が防衛相に届かず 特別防衛監察の初期報告、大臣の姿勢も問題視 通常国会は1月21日召集で調整",
+      "topic_key": "陸自-私的訓練-死亡事件",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026122500329&g=pol",
+        "https://news.yahoo.co.jp/articles/44a107c90604b4f47656b2034656b41f7fce8574",
+        "https://www.jiji.com/jc/article?k=2026122500897&g=pol",
+        "https://www.jiji.com/jc/article?k=2026122500749&g=pol",
+        "https://news.yahoo.co.jp/articles/d7ce89ffefe77ff986337bf5eac4ef17abccc3ea"
+      ]
     }
   ],
   "materials": [
