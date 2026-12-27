@@ -1791,6 +1791,96 @@
         "https://www.jiji.com/jc/article?k=2026122500749&g=pol",
         "https://news.yahoo.co.jp/articles/d7ce89ffefe77ff986337bf5eac4ef17abccc3ea"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "id": "2026-12-28-01",
+      "title": "2026年の個人情報の漏えいは延べ6億3792万件、前年の19倍で過去最多 民間調査 年末年始はサービスを止めて守る企業や自治体も",
+      "topic_key": "個人情報漏えい-2026年集計-6億件",
+      "urls": [
+        "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html",
+        "https://www.cyber.go.jp/pdf/council/cs/n08/08document1.pdf",
+        "https://www.ppc.go.jp/files/pdf/260717_kaiseihounitsuite.pdf",
+        "https://www.ppc.go.jp/files/pdf/260731_kongonotorikumi.pdf",
+        "https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001605.html",
+        "https://news.yahoo.co.jp/articles/be964379cbe250b8085123f4e86930e53b6717b2",
+        "https://news.yahoo.co.jp/articles/e2fa2a699e8e07d47fdaa5a2998fe61f9d4e44e8",
+        "https://www.watch.impress.co.jp/docs/news/2163273.html",
+        "https://news.web.nhk/newsweb/na/nd-20261226de98257"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "id": "2026-12-28-02",
+      "title": "携帯大手などの自社回線は2四半期続けて純減、MVNOは4377万契約に増加 9月末の総務省統計 ドコモのシェアは31.8%に低下",
+      "topic_key": "契約数シェア-四半期データ-2026q3",
+      "urls": [
+        "https://www.soumu.go.jp/main_content/001108853.pdf",
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban04_02000290.html",
+        "https://www.itmedia.co.jp/mobile/articles/2612/24/news081.html",
+        "https://www.itmedia.co.jp/news/article/2612/25/2000004395/"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "id": "2026-12-28-03",
+      "title": "経産省がサカナAIに最大220億円、「ポスト5G」の研究開発事業で ロボットを動かすAIの基盤モデルを事前学習から自社開発",
+      "topic_key": "サカナai-nedo-220億円-フィジカルai",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/9ea23c36497c5c19a1fd4f79add2b406776230d5",
+        "https://news.yahoo.co.jp/articles/27019cd4d8dd7abfdc9c38ff1e570c4f83f9dd70",
+        "https://news.yahoo.co.jp/articles/3c31060285db37efd89facfa6b440493bfe5b228",
+        "https://sakana.ai/nedo-sawara/"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "id": "2026-12-28-04",
+      "title": "政府が安全保障の広報動画を公開、陰謀論を扱う配信者を起用 偽情報対策との矛盾を問われ、官房長官は「有用なコンテンツ」",
+      "topic_key": "政府広報-陰謀論系配信者-起用",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/e82d5f7ee639e8f8543170d36a5b3dd1ced845dc",
+        "https://news.yahoo.co.jp/articles/7c30a7e94cef77d0178b921412b66202d34da958",
+        "https://www.jiji.com/jc/article?k=2026122500701&g=pol",
+        "https://news.yahoo.co.jp/articles/0e454135651b6dcb28558bfc5c4c15c259f05558",
+        "https://news.yahoo.co.jp/articles/e63b10694b2966bd37c4ebe815a0e5d94330d67a",
+        "https://www.nikkei.com/article/DGXZQOUA277YR0X21C26A1000000/",
+        "https://www.nikkei.com/article/DGXZQOUA25BYL0V21C26A2000000/"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "id": "2026-12-28-05",
+      "title": "宮崎県知事選で東国原英夫氏が16年ぶりに返り咲き、与野党の支援を受けた現職に約12万票差 投票率は60.52%に上昇",
+      "topic_key": "宮崎県知事選-2026-東国原",
+      "urls": [
+        "https://www.pref.miyazaki.lg.jp/documents/113304/113304_20261228003234-1.pdf",
+        "https://www.pref.miyazaki.lg.jp/documents/113304/113304_20261228001623-1.pdf",
+        "https://www.jiji.com/jc/article?k=2026122700271&g=pol",
+        "https://www.nikkei.com/article/DGXZQOJC099260Z01C26A2000000/",
+        "https://news.yahoo.co.jp/articles/eecaf66068142d23d2570d9c0c8300cd98981768",
+        "https://www.jiji.com/jc/article?k=2026122600161&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "id": "2026-12-28-06",
+      "title": "関文科相の辞任は「避けられない」との見方が政府・与党内に、通常国会への影響を懸念 維新の吉村代表は首相の続投を支持",
+      "topic_key": "関文科相-政治資金パーティー-官僚講師",
+      "urls": [
+        "https://news.web.nhk/newsweb/na/nd-20261227de98681",
+        "https://www.jiji.com/jc/article?k=2026122300985&g=pol",
+        "https://news.yahoo.co.jp/articles/cc8371b329bf4c8f5fccdaed280c04505fadff23"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "id": "2026-12-28-07",
+      "title": "出生率の数値目標を13県が取り下げ、38道府県の3割強 若い女性の転出で数字が高く出て、少子化の実態を映さない",
+      "topic_key": "出生率目標-取り下げ-13県",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/b9b308ec4dea34cc1a1197cad8fed18bb949a217"
+      ]
     }
   ],
   "materials": [
@@ -1908,6 +1998,16 @@
       "date": "2026-12-26",
       "title": "「統計法等に関する研究会」最終とりまとめ (概要)",
       "url": "https://www.soumu.go.jp/main_content/001108981.pdf"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "令和9年度地方財政対策の概要",
+      "url": "https://www.soumu.go.jp/main_content/001109335.pdf"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "耐量子計算機暗号 (PQC) 移行の加速について (サイバーセキュリティ戦略本部 第8回会合 資料4)",
+      "url": "https://www.cyber.go.jp/pdf/council/cs/n08/08document4.pdf"
     }
   ]
 }
