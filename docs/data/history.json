@@ -1881,6 +1881,101 @@
       "urls": [
         "https://news.yahoo.co.jp/articles/b9b308ec4dea34cc1a1197cad8fed18bb949a217"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "id": "2026-12-29-01",
+      "title": "政府共通基盤「GSS」のファイル共有から約6.1万件の個人情報が漏えいした可能性 不正なアクセスは3か月半続く マイナポータルの電子申請は1月4日以降も停止",
+      "topic_key": "マイナポータル-gss-不正アクセス-漏えい",
+      "urls": [
+        "https://www.digital.go.jp/press/2d392f0d-68ee-4c04-af72-9902e8dad315",
+        "https://www.digital.go.jp/press/20261228_01",
+        "https://www.soumu.go.jp/menu_kyotsuu/important/kinkyu02_000691.html",
+        "https://www.jiji.com/jc/article?k=2026122800903&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "id": "2026-12-29-02",
+      "title": "総務省が著名人の「なりすまし広告」に注意喚起、AIの偽動画は見た目で判断できず SNS型投資詐欺は11月末で1086億円、事業者5社の実績報告は来年3月",
+      "topic_key": "なりすまし詐欺広告-注意喚起-7省庁要請",
+      "urls": [
+        "https://www.soumu.go.jp/menu_kyotsuu/important/kinkyu02_000690.html",
+        "https://www.soumu.go.jp/main_content/001090953.pdf",
+        "https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/261224/01.html",
+        "https://xtech.nikkei.com/atcl/nxt/column/18/00001/11971/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "id": "2026-12-29-03",
+      "title": "グーグルが「Gemini」での暗号解読を制限、AnthropicとOpenAIに続く 耐量子計算機暗号への移行の支援は続ける 米政府は研究の規制を検討と報道",
+      "topic_key": "ai-暗号解読-利用制限-gemini",
+      "urls": [
+        "https://www.itmedia.co.jp/news/article/2612/28/2000004449/",
+        "https://www.itmedia.co.jp/news/article/2612/09/2000003849/",
+        "https://news.yahoo.co.jp/articles/0529104aabd5f8ef3ee528d4cfd944b28a94e2b8",
+        "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "id": "2026-12-29-04",
+      "title": "トランプ大統領が半導体の対中輸出規制法案に「署名しない」と撤回、それでも年明けに自動で成立へ 日本の装置規制をめぐる150日の協議が始まる見通し",
+      "topic_key": "米半導体輸出規制-包括法案-match法",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026122800114&g=int",
+        "https://www.jiji.com/jc/article?k=2026122800908&g=int",
+        "https://news.yahoo.co.jp/articles/dbd61a9d7889e4d7c51e978a87cc1273d3a6b641",
+        "https://news.yahoo.co.jp/articles/d71c78b621292a6b130483838e433acb26c811ba",
+        "https://news.yahoo.co.jp/articles/b49bfee974f49c8a7ae4afb2e3a9b49b05808f83",
+        "https://www.jiji.com/jc/article?k=2026122301242&g=int",
+        "https://www.jetro.go.jp/biz/areareports/2026/760f46d193b81181.html",
+        "https://www.afpbb.com/articles/-/3668890"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "id": "2026-12-29-05",
+      "title": "関文科相が辞任、後任に高階恵美子氏 官僚を講師にした政治資金パーティー問題で事実上の更迭 野党は首相の任命責任を通常国会で追及へ",
+      "topic_key": "関文科相-政治資金パーティー-官僚講師",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026122800189&g=pol",
+        "https://www.jiji.com/jc/article?k=2026122800678&g=pol",
+        "https://www.jiji.com/jc/article?k=2026122800732&g=pol",
+        "https://www.jiji.com/jc/article?k=2026122800921&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "id": "2026-12-29-06",
+      "title": "米軍がキューバを攻撃、キューバは国交断絶を発表 国連事務総長と仏大統領は「国際法違反」 高市首相は法的な評価を避ける",
+      "topic_key": "米国-キューバ攻撃-2026",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026122800675&g=int",
+        "https://www.jiji.com/jc/article?k=2026122800782&g=pol",
+        "https://www.jiji.com/jc/article?k=2026122801088&g=int",
+        "https://news.yahoo.co.jp/articles/4cfbaaf1872e72a986e722d1f32b4074cb041d66",
+        "https://www.jiji.com/jc/article?k=2026122801052&g=int",
+        "https://www.jiji.com/jc/article?k=2026122801069&g=int",
+        "https://www.jiji.com/jc/article?k=2026122800952&g=int",
+        "https://www.jiji.com/jc/article?k=2026122801066&g=int",
+        "https://news.web.nhk/newsweb/na/nd-20261229de99152",
+        "https://www.hokkaido-np.co.jp/article/1435033/"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "id": "2026-12-29-07",
+      "title": "民主改革の会が「政党」でなくなったと総務省が公表、所属議員が5人を下回り結党3か月で事実上解党へ 野党の衆院会派は再編",
+      "topic_key": "民主改革の会-政党要件-解党",
+      "urls": [
+        "https://www.soumu.go.jp/main_content/001109841.pdf",
+        "https://www.soumu.go.jp/main_content/001109740.pdf",
+        "https://www.jiji.com/jc/article?k=2026122800672&g=pol",
+        "https://www.tokyo-np.co.jp/article/538018",
+        "https://news.yahoo.co.jp/articles/1ede3ee2e1b1d633e02cf69eb1b1f9dc363f1253"
+      ]
     }
   ],
   "materials": [
