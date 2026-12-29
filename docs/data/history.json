@@ -1976,6 +1976,91 @@
         "https://www.tokyo-np.co.jp/article/538018",
         "https://news.yahoo.co.jp/articles/1ede3ee2e1b1d633e02cf69eb1b1f9dc363f1253"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "id": "2026-12-30-01",
+      "title": "グーグルのAI「Gemini 4」のコードが盗まれる 従業員の認証情報を突かれ、独立したテスト環境に侵入 モデルの「重み」が含まれるかは不明",
+      "topic_key": "gemini-コード窃取-テスト環境",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/0fb0c4d9ce19d7d359a5d81cee46cb09dfa9dfd4",
+        "https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights/",
+        "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "id": "2026-12-30-02",
+      "title": "中国が初の包括的なAI法案の審議を開始、全6章81条 国の調整の仕組みと「重要なAI」への特別な規定、安全義務の違反に法的責任",
+      "topic_key": "中国-ai法案-審議入り",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026122800629&g=int",
+        "https://www.tokyo-np.co.jp/article/537990",
+        "https://news.yahoo.co.jp/articles/721abad6c711b82b27ada973674c18dde77ef930",
+        "https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "id": "2026-12-30-03",
+      "title": "外務省が省内ネットワークを機密性に応じて3系統に再編、最高機密は指定の部屋と専用パソコンだけに 2027年度に約168億円で全在外公館に展開",
+      "topic_key": "外務省-情報保全-ネットワーク再編",
+      "urls": [
+        "https://www8.cao.go.jp/koubuniinkai/iinkaisai/2025/0428/shiryou3-1.pdf",
+        "https://www.mofa.go.jp/mofaj/press/release/pressit_000001_04395.html",
+        "https://www.jiji.com/jc/article?k=2026122900146&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "id": "2026-12-30-04",
+      "title": "古いiOSのiPhoneを「見ただけ」で乗っ取る攻撃が一般の利用者に拡大 日本語の不正サイトも確認、銀行アプリは古いOSを締め出しへ",
+      "topic_key": "ios-coruna-darksword-攻撃拡大",
+      "urls": [
+        "https://news.web.nhk/newsweb/na/nd-20261228de99128",
+        "https://www.itmedia.co.jp/news/article/2612/28/2000004469/",
+        "https://www.itmedia.co.jp/enterprise/articles/2612/23/news034.html",
+        "https://k-tai.watch.impress.co.jp/docs/news/2167704.html"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "id": "2026-12-30-05",
+      "title": "富山市の国勢調査の人口水増し、市が2月にも調査結果 職員21人が書類送検されたが動機は不明のまま 総務省は9月に統計法違反で告発",
+      "topic_key": "国勢調査-富山市-人口水増し",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01toukei03_01000142.html",
+        "https://www.jiji.com/jc/article?k=2026122800106&g=soc",
+        "https://news.yahoo.co.jp/articles/209736015020b41674764b365364b8cff7414549",
+        "https://www.jiji.com/jc/article?k=2026100200552&g=pol"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "id": "2026-12-30-06",
+      "title": "「防衛特別所得税」が1月1日に開始、所得税額に1%を上乗せ 復興特別所得税を同じ幅で下げて当面の負担は変えず、課税は2047年まで10年延長",
+      "topic_key": "防衛特別所得税-開始",
+      "urls": [
+        "https://www.nta.go.jp/publication/pamph/pdf/0026005-024_02.pdf",
+        "https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_06.htm",
+        "https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/explanation/PDF/p0141-0209.pdf",
+        "https://news.yahoo.co.jp/articles/de4e1ed7ba9d6e95d0924566b34afff3de02c72b"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "id": "2026-12-30-07",
+      "title": "キューバ攻撃で国連安保理が緊急会合、英国は「支持できない」、フランスは「国際法違反」 日本は外相談話で「外交による緊張緩和」を求める",
+      "topic_key": "米国-キューバ攻撃-2026",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/c0cba70aeb053b59846ba9fae256aafe302c80e3",
+        "https://www.jiji.com/jc/article?k=2026122900276&g=pol",
+        "https://www.jiji.com/jc/article?k=2026122900795&g=int",
+        "https://www.jiji.com/jc/article?k=2026122900549&g=int",
+        "https://www.nikkei.com/article/DGXZQODK283MM0Y6A221C2000000/",
+        "https://www.hokkaido-np.co.jp/article/1435033/",
+        "https://www.yomiuri.co.jp/editorial/20261228-GYT1T00380/"
+      ]
     }
   ],
   "materials": [
