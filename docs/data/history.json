@@ -2061,6 +2061,78 @@
         "https://www.hokkaido-np.co.jp/article/1435033/",
         "https://www.yomiuri.co.jp/editorial/20261228-GYT1T00380/"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "id": "2026-12-31-01",
+      "title": "米国の州政府へのサイバー攻撃が続き、ワイオミング州が今月4州目の非常事態宣言 委託先と共通のソフトウェアが弱点に、日本でも同じ月に大規模な脆弱性の悪用",
+      "topic_key": "米州政府-サイバー攻撃-非常事態宣言",
+      "urls": [
+        "https://www.ipa.go.jp/security/security-alert/2026/alert20261217.html",
+        "https://news.yahoo.co.jp/articles/c721c21b80178593cdf01e8c616097f13170a56b",
+        "https://news.yahoo.co.jp/articles/5b44a942bacd522ee3b3c061d165cd656307e11b",
+        "https://ai.watch.impress.co.jp/docs/news/2164672.html"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "id": "2026-12-31-02",
+      "title": "AI大手5社のトップが2月9日に米下院で証言へ、民主党主導の新議会が安全性を追及 ニューヨーク州では明日1日に最先端AIの規制法が施行",
+      "topic_key": "米議会-ai5社ceo-公聴会-raise法",
+      "urls": [
+        "https://www.dfs.ny.gov/digit/Frontier-Developers",
+        "https://www.jiji.com/jc/article?k=2026123000158&g=int",
+        "https://www.newsweekjapan.jp/articles/-/344729",
+        "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "id": "2026-12-31-03",
+      "title": "スナップチャットの運営会社が米国の38の司法長官と和解、最大5億ドル 10代の利用を1日90分に初期設定し、深夜の利用も制限",
+      "topic_key": "米国-snap-和解-未成年-利用時間",
+      "urls": [
+        "https://ncdoj.gov/attorney-general-jeff-jackson-reaches-settlement-with-snapchat-to-protect-children-from-online-predators-up-to-500-million-for-states/",
+        "https://www.bbc.com/news/articles/cwm22x8rrjvgo",
+        "https://thenextweb.com/news/snap-settlement-39-attorneys-general-teens-90-minute-limit"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "id": "2026-12-31-04",
+      "title": "日本郵政が楽天グループ株の下落で718億円の特別損失 2023年の850億円に続く評価損、通期の利益予想3800億円は据え置き",
+      "topic_key": "日本郵政-楽天株-評価損-2026",
+      "urls": [
+        "https://news.yahoo.co.jp/articles/a989d71b2ec0dbd3bad114f90d83fa60de925603",
+        "https://news.yahoo.co.jp/articles/91e2b51575833a37ad2af69c3cc401a095ac53a1",
+        "https://www.jiji.com/jc/article?k=2026123000717&g=eco",
+        "https://diamond.jp/articles/-/325664"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "id": "2026-12-31-05",
+      "title": "日経平均が6万1060円で2026年の取引を終了、年間の上げ幅は過去最大 1ドル162円台の円安が続き、米国でも追加利上げが議論に",
+      "topic_key": "日経平均-大納会-2026",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026123000638&g=eco",
+        "https://www.nikkei.com/article/DGXZQOUB292OKTZ21C26A2000000/",
+        "https://www.jiji.com/jc/article?k=2026123000683&g=eco",
+        "https://www.jiji.com/jc/article?k=2026123100103&g=int",
+        "https://www.jiji.com/jc/article?k=2026122800275&g=eco"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "id": "2026-12-31-06",
+      "title": "北朝鮮の金正恩氏、日本を「最も重大な脅威」と位置付け追加の部隊配備を表明 長射程ミサイルの北海道配備に反発、米国には対話の余地",
+      "topic_key": "北朝鮮-施政演説-日本-最大の脅威",
+      "urls": [
+        "https://www.jiji.com/jc/article?k=2026123000205&g=pol",
+        "https://www.nikkei.com/article/DGXZQOGM300JT0Q6A231C2000000/",
+        "https://news.yahoo.co.jp/articles/12f217e8b875f21cd8864a70ec4760b03a009cb9",
+        "https://news.yahoo.co.jp/articles/7b480ed5abdbd679882fad1793aa85dc7fd07866"
+      ]
     }
   ],
   "materials": [
