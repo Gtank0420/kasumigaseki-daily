@@ -2133,6 +2133,83 @@
         "https://news.yahoo.co.jp/articles/12f217e8b875f21cd8864a70ec4760b03a009cb9",
         "https://news.yahoo.co.jp/articles/7b480ed5abdbd679882fad1793aa85dc7fd07866"
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "id": "2027-01-01-01",
+      "title": "米政府が置き換えを急ぐ暗号を初めて名指し、広く使われる「P-256」は2027年末で使用不可に AIによる弱点の発見を受け期限を8年前倒し",
+      "topic_key": "pqc-移行-米国-アルゴリズム期限",
+      "urls": [
+        "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+        "https://news.yahoo.co.jp/articles/b9c1c3f80deacbe21fb6b2e7d4e02c32c5250b64"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "id": "2027-01-01-02",
+      "title": "郵便料金を10月にも値上げ、はがき120円・封書140円に 日本郵便が1月にも総務相へ認可を申請、新しい上限認可制度の初の適用へ",
+      "topic_key": "郵便料金-値上げ-2027年10月",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01ryutsu14_02000170.html",
+        "https://www.soumu.go.jp/main_content/001098475.pdf",
+        "https://www.soumu.go.jp/main_content/001093268.pdf",
+        "https://www.yomiuri.co.jp/national/20261231-GYT1T00200/",
+        "https://www.yomiuri.co.jp/economy/20261231-GYT1T00248/",
+        "https://www.jiji.com/jc/article?k=2026032400901&g=pol",
+        "https://www.nikkei.com/article/DGXZQOUA123920S6A610C2000000/"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "id": "2027-01-01-03",
+      "title": "米国で「コネクテッドカー安全保障法」が成立、中国車の販売・生産・輸入を15年間禁止 車載通信のソフトウェアと機器も規制の対象に",
+      "topic_key": "米国-コネクテッドカー安全保障法-中国車",
+      "urls": [
+        "https://www.jetro.go.jp/biznews/2026/07/66e795cec48497dc.html",
+        "https://www.congress.gov/bill/119th-congress/senate-bill/4429",
+        "https://www.jetro.go.jp/biz/areareports/2025/bfb93637a7ad2c6f.html",
+        "https://www.jiji.com/jc/article?k=2026123100332&g=int",
+        "https://www.yomiuri.co.jp/economy/20261231-GYT1T00129/",
+        "https://www.asahi.com/articles/ASVD05DRZVD0UHBI00XM.html",
+        "https://news.yahoo.co.jp/articles/56e4277fb555f09b0a8cdab4b1bb630cdad641f0"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "id": "2027-01-01-04",
+      "title": "高市首相が年頭所感、「確かな実りへとつなげる一年に」 4月に消費税減税と支援金を開始、同じ月に統一地方選",
+      "topic_key": "年頭所感-首相-2027",
+      "urls": [
+        "https://www.kantei.go.jp/jp/105/statement/2027/0101nentou.html",
+        "https://www.soumu.go.jp/main_content/001096558.pdf",
+        "https://www.jiji.com/jc/article?k=2027010100009&g=pol",
+        "https://www.yomiuri.co.jp/editorial/20261231-GYT1T00242/",
+        "https://www.asahi.com/news/editorial.html"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "id": "2027-01-01-05",
+      "title": "改正政治資金規正法の残る規定が今日から適用、パーティー券は「5万円超」で購入者を公開 外国人の購入は禁止、収支報告書はオンライン提出が義務に",
+      "topic_key": "政治資金規正法-改正-2027年1月施行",
+      "urls": [
+        "https://www.soumu.go.jp/main_content/001008217.pdf",
+        "https://www.yomiuri.co.jp/politics/20261231-GYT1T00255/"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "id": "2027-01-01-06",
+      "title": "能登半島地震から3年、仮設住宅などになお約1万2800人 災害公営住宅の完成は計画の5%弱、建設費の高騰も重荷に",
+      "topic_key": "能登半島地震-3年",
+      "urls": [
+        "https://www.asahi.com/articles/ASVDY04CXVDYPQIP00GM.html",
+        "https://www.yomiuri.co.jp/national/20261231-GYT1T00198/",
+        "https://www.chunichi.co.jp/article/1344660",
+        "https://www.chunichi.co.jp/article/1360522",
+        "https://www.jiji.com/jc/article?k=2026123100255&g=soc"
+      ]
     }
   ],
   "materials": [
