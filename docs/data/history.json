@@ -2210,6 +2210,89 @@
         "https://www.chunichi.co.jp/article/1360522",
         "https://www.jiji.com/jc/article?k=2026123100255&g=soc"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "id": "2027-01-02-01",
+      "title": "米下院の次期議長が最先端AIの開発の「一時停止」を求める 法的な拘束力はなく、民主党が主導する新議会は明日3日に開会",
+      "topic_key": "米議会-ai5社ceo-公聴会-raise法",
+      "urls": [
+        "https://www.dfs.ny.gov/digit/Frontier-Developers",
+        "https://www.yahoo.com/news/politics/articles/incoming-us-house-speaker-jeffries-183424753.html",
+        "https://thenextweb.com/news/jeffries-ai-pause-house-speaker-ft",
+        "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "id": "2027-01-02-02",
+      "title": "対話型AI「Claude」が会話の題名などを外部の事業者に誤って送信、2年半にわたり全プランが影響 一部で位置情報も",
+      "topic_key": "対話型ai-外部送信-claude",
+      "urls": [
+        "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+        "https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/gaibusoushin_kiritsu.html",
+        "https://laws.e-gov.go.jp/law/359AC0000000086",
+        "https://news.yahoo.co.jp/articles/997f8cf7a5e931016ffb04a15361cce973d0d31b",
+        "https://www.itmedia.co.jp/news/article/2612/29/2000004472/"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "id": "2027-01-02-03",
+      "title": "iOS 27のiPhoneを狙う開発途中の攻撃ツールを発見、攻撃コードの公開から約14時間で実際のサイトに 更新済みなら防げる",
+      "topic_key": "ios-coruna-darksword-攻撃拡大",
+      "urls": [
+        "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit",
+        "https://news.yahoo.co.jp/articles/dee2b3155cd65481b9f0e84e63dbcd83518864bb",
+        "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "id": "2027-01-02-04",
+      "title": "通信大手のトップが年頭所感、軸は「AIを動かす通信基盤」 ドコモは情報流出と5G SA障害を改めて謝罪し「経営の責任で再発防止」",
+      "topic_key": "通信大手-年頭所感-2027",
+      "urls": [
+        "https://www.soumu.go.jp/menu_news/s-news/01kiban05_02000411.html",
+        "https://k-tai.watch.impress.co.jp/docs/news/2168120.html",
+        "https://k-tai.watch.impress.co.jp/docs/news/2168279.html",
+        "https://k-tai.watch.impress.co.jp/docs/news/2168673.html",
+        "https://k-tai.watch.impress.co.jp/docs/news/2164749.html"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "id": "2027-01-02-05",
+      "title": "2027年の政局は4月の統一地方選と9月の自民党総裁選が軸に 参院は与党が過半数に届かず、法案ごとの合意づくりが続く",
+      "topic_key": "政局展望-2027-総裁選-統一地方選",
+      "urls": [
+        "https://www.soumu.go.jp/main_content/001096558.pdf",
+        "https://www.jiji.com/jc/article?k=2026123100335&g=pol",
+        "https://news.web.nhk/newsweb/na/nd-20270101de00048",
+        "https://news.web.nhk/newsweb/na/nd-20270101de00192"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "id": "2027-01-02-06",
+      "title": "米国がカナダ製の自動車と主要部品への追加関税を35%に引き上げへ 免除されていた部品も対象に、トヨタとホンダに影響",
+      "topic_key": "米国-カナダ-自動車関税-35%",
+      "urls": [
+        "https://www.whitehouse.gov/presidential-actions/2026/12/strengthening-actions-taken-to-adjust-imports-of-automobiles-and-their-parts-into-the-united-states/",
+        "https://news.yahoo.co.jp/articles/cd7395552cb06ff3bd6af4abb723a111bdf6ea46",
+        "https://www.jiji.com/jc/article?k=2027010100218&g=int"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "id": "2027-01-02-07",
+      "title": "中国が「金融法」を制定、外国の制裁に従った銀行に賠償を請求できる規定 邦銀は米中の板挟みになるおそれ、4月1日に施行",
+      "topic_key": "中国-金融法-対抗制裁",
+      "urls": [
+        "https://www.gov.cn/yaowen/liebiao/202612/content_7090259.htm",
+        "https://www.jiji.com/jc/article?k=2027010100213&g=int",
+        "https://news.yahoo.co.jp/articles/3e56f2e0cc10d2ce3a17df038567af811bfc4198"
+      ]
     }
   ],
   "materials": [
